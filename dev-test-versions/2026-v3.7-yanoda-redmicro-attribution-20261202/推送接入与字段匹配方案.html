@@ -545,7 +545,7 @@
 <td>仅匹配本项目来源，广告主之间不混用</td>
 </tr>
 </tbody></table></div>
-<p>微信字段仍按第3—4节接收。纪要将上游广告身份概括为“设备ID”；本方案不新增设备ID与订单直连逻辑，也不据此替换已有AppID＋OpenID匹配。消息由微信向我们推送；小红书提供广告监测数据并接收我们回传的转化，两者职责不混写。</p>
+<p>微信向我们推送用户OpenID及相关ClickID。我们在同一小程序内，通过OpenID找到该用户的真实支付或领券记录，按归因周期和选定策略匹配ClickID，再向小红书回传对应事件及实际发生时间。</p>
 <h3>5.2 多ClickID归因</h3>
 <p>小红书会上给出的通行做法是last click：多个候选ClickID中，选择最后一次广告触点对应的ClickID回传；具体归因策略由投放侧考虑。本方案将last click作为建议方案，投放方最终采用与“最后一次”的时间字段需落实，不再保留笼统的“一个还是全部都不知道”。</p>
 <ol>
@@ -949,7 +949,7 @@
 <td>必填字段、事件枚举、请求与响应；本期非必填字段不接入</td>
 </tr>
 </tbody></table></div>
-<p>会议纪要把广告身份、消息来源和回传地址作了口述概括。本方案保留原文三方链路：小红书向微信发送广告监测，微信向我们推送关联，我们向小红书回传行为，不改为“小红书直接向我们推送微信OpenID”。微信字段字典中仍未明确的单位、枚举，开发按适用接口说明核对，不自行补造。</p>
+<p>微信字段定义、时间单位和枚举以适用的微信接口说明为准。</p>
 <p>方案发布不代表接口实现或联调完成；当前未配置真实投放账号、未发起支付、未进行线上联调。</p>
 </div></section>
 </main><div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="接口流程图放大查看"><button class="lightbox-close" type="button" aria-label="关闭放大图">×</button><img alt="放大接口流程图"></div><button class="quick" type="button" aria-label="返回顶部">↑</button>
