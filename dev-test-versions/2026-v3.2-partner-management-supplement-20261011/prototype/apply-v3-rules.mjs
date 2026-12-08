@@ -12,7 +12,7 @@ function replace(pattern, next, label) {
   if (html === before) throw new Error(`未找到需要更新的片段：${label}`);
 }
 
-// 保留原单页 Ant Design 壳、布局、组件与所有样式；以下仅替换 V3.2 的业务数据、字段和规则。
+// 保留原单页 Ant Design 壳、布局、组件与所有样式；以下仅替换 V3.3.2 的业务数据、字段和规则。
 replace(/const initialPartners=\[.*?\];\s*const initialCredit=/s, `const initialPartners=[
   {key:"1",type:"企业",name:"三亚山海旅行服务有限公司",accountNo:"CPP202608050001",payType:"挂帐",contact:"陈晓",phone:"13800000001",owner:"张敏 13800000011",ownerId:"EMP10011",status:"enabled",updater:"当前操作员工",updatedAt:"2026-08-05 16:30:00",remark:"",hasHistory:true},
   {key:"2",type:"个人",name:"王先生",accountNo:"CPP202608050002",payType:"预付款",contact:"王先生",phone:"13800000002",owner:"李晨 13800000012",ownerId:"EMP10012",status:"enabled",updater:"当前操作员工",updatedAt:"2026-08-05 15:20:00",remark:"",hasHistory:true},
@@ -289,4 +289,4 @@ replaceAllText('</style>', '.transfer-footer-note{display:inline-flex;align-item
 function replaceAllText(from, to) { html = html.split(from).join(to); }
 
 fs.writeFileSync(target, html, 'utf8');
-console.log('applied V3.2 rules onto the approved Ant Design baseline');
+console.log('applied V3.3.2 rules onto the approved Ant Design baseline');

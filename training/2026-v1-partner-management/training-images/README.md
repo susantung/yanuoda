@@ -1,4 +1,4 @@
-# V3.2 业务培训截图
+# V3.3.1 业务培训截图
 
 本目录中的 PNG 均从本地正式方案原型 `/Users/susan/Documents/AI文稿/财务项目/散客合作伙伴管理/方案与需求/2026-v3.2-partner-management-20260805/prototype/` 用浏览器按实际页面与弹窗状态截取，供 `business-training.html` 使用。没有从测试环境或正式环境取图。
 

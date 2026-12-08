@@ -1,4 +1,4 @@
-# V3.2散客合作伙伴管理增补｜QA测试用例与缺陷台账
+# V3.3.2散客合作伙伴管理增补｜QA测试用例与缺陷台账
 
 ## 当前统计
 {
@@ -7983,7 +7983,7 @@ label：增补20号 W01
 path：../development-spec.html#W01
 label：增补20号 W05
 path：../development-spec.html#W05
-label：V3.2原版充值规则与历史回归核对
+label：V3.3.1原版充值规则与历史回归核对
 path：上版继承规则与本轮漏测核对-20261114.md
 
 ### PM-006-INH-SALE-02 售票主页面固定合作伙伴充值：继承金额组合／仅账户充值
@@ -8044,7 +8044,7 @@ label：增补20号 W01
 path：../development-spec.html#W01
 label：增补20号 W05
 path：../development-spec.html#W05
-label：V3.2原版充值规则与历史回归核对
+label：V3.3.1原版充值规则与历史回归核对
 path：上版继承规则与本轮漏测核对-20261114.md
 
 ### PM-006-INH-SALE-03 售票主页面固定合作伙伴充值：继承金额组合／仅其他收入
@@ -8129,7 +8129,7 @@ label：增补20号 W01
 path：../development-spec.html#W01
 label：增补20号 W05
 path：../development-spec.html#W05
-label：V3.2原版充值规则与历史回归核对
+label：V3.3.1原版充值规则与历史回归核对
 path：上版继承规则与本轮漏测核对-20261114.md
 
 ### PM-006-INH-SALE-04 售票主页面固定合作伙伴充值：继承金额组合／账户充值加其他收入
@@ -8215,7 +8215,7 @@ label：增补20号 W01
 path：../development-spec.html#W01
 label：增补20号 W05
 path：../development-spec.html#W05
-label：V3.2原版充值规则与历史回归核对
+label：V3.3.1原版充值规则与历史回归核对
 path：上版继承规则与本轮漏测核对-20261114.md
 
 ### PM-006-INH-LIST-01 合作伙伴列表行充值：继承金额组合／两项均0
@@ -8267,7 +8267,7 @@ label：增补20号 W01
 path：../development-spec.html#W01
 label：增补20号 W05
 path：../development-spec.html#W05
-label：V3.2原版充值规则与历史回归核对
+label：V3.3.1原版充值规则与历史回归核对
 path：上版继承规则与本轮漏测核对-20261114.md
 
 ### PM-006-INH-LIST-02 合作伙伴列表行充值：继承金额组合／仅账户充值
@@ -8328,7 +8328,7 @@ label：增补20号 W01
 path：../development-spec.html#W01
 label：增补20号 W05
 path：../development-spec.html#W05
-label：V3.2原版充值规则与历史回归核对
+label：V3.3.1原版充值规则与历史回归核对
 path：上版继承规则与本轮漏测核对-20261114.md
 
 ### PM-006-INH-LIST-03 合作伙伴列表行充值：继承金额组合／仅其他收入
@@ -8413,7 +8413,7 @@ label：增补20号 W01
 path：../development-spec.html#W01
 label：增补20号 W05
 path：../development-spec.html#W05
-label：V3.2原版充值规则与历史回归核对
+label：V3.3.1原版充值规则与历史回归核对
 path：上版继承规则与本轮漏测核对-20261114.md
 
 ### PM-006-INH-LIST-04 合作伙伴列表行充值：继承金额组合／账户充值加其他收入
@@ -8499,7 +8499,7 @@ label：增补20号 W01
 path：../development-spec.html#W01
 label：增补20号 W05
 path：../development-spec.html#W05
-label：V3.2原版充值规则与历史回归核对
+label：V3.3.1原版充值规则与历史回归核对
 path：上版继承规则与本轮漏测核对-20261114.md
 
 ## PM-007 完成入款并回查
