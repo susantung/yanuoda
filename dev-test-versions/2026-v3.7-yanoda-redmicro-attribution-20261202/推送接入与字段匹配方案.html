@@ -6,9 +6,9 @@
 .main{min-width:0;font-size:16px;line-height:1.75}.card{min-width:0}.prd-body{font-size:16px;line-height:1.75}.prd-body p{margin:0 0 16px}.prd-body h3{font-size:18px;line-height:1.5;margin:28px 0 12px}.prd-body h4{font-size:16px;line-height:1.5}.prd-body table{font-size:14px;line-height:1.7}.prd-body th,.prd-body td{padding:12px 14px;vertical-align:top}.prd-body li{margin:8px 0}.prd-body strong{font-size:inherit}.prd-body [id^="Q"]{scroll-margin-top:24px}.section h2{font-size:23px;line-height:1.45}.hero h1{font-size:30px;line-height:1.4}#section7 .table-wrap:first-of-type table{table-layout:fixed}#section7 .table-wrap:first-of-type th:nth-child(1){width:31%}#section7 .table-wrap:first-of-type th:nth-child(2){width:10%}#section7 .table-wrap:first-of-type th:nth-child(3){width:10%}#section7 .table-wrap:first-of-type th:nth-child(4){width:49%}#section7 .table-wrap:first-of-type td:nth-child(2){white-space:nowrap;overflow-wrap:normal}#section9 table{table-layout:fixed}#section9 th:first-child,#section9 td:first-child{width:18%;min-width:0}#section9 th:nth-child(2),#section9 td:nth-child(2){width:29%}#section9 th:nth-child(3),#section9 td:nth-child(3){width:53%}.table-wrap{max-width:100%;overflow-x:auto}table{min-width:720px;table-layout:auto}td,th{overflow-wrap:anywhere}td:first-child{min-width:125px}.prd-body a{color:var(--purple);overflow-wrap:anywhere}.prd-body pre{font-size:13px;max-width:100%}.card.prd-body>h3:first-child{margin-top:0}.lightbox{overflow:auto;padding:24px}.lightbox img{max-width:94vw;max-height:none;width:auto;min-width:0}.lightbox-close{position:fixed;right:22px;top:15px;border:0;border-radius:8px;background:#fff;color:#312e81;font-size:24px;cursor:pointer;width:40px;height:40px;z-index:1001}.version-line{font-size:13px}.diagram-thumb{max-height:560px}.main .hero h1{overflow-wrap:anywhere}
 @media(max-width:720px){.hero{padding:25px 22px}.hero h1{font-size:25px}.card{padding:19px 17px}.section h2{font-size:21px}.table-wrap{margin:0 -3px}.lightbox{padding:50px 8px 12px}.lightbox img{max-width:none;width:1100px}.version-line{font-size:12px}}
 </style></head><body>
-<aside class="sidebar"><h2>呀诺达官网小程序</h2><div class="group">V3.7 · 红微推送接入</div><nav><a class="version-directory" href="../index.html">返回版本迭代目录</a><a href="index.html">V3.7 迭代总览</a><a href="#top" class="current">接入方案</a><div class="sub"><a href="#section1">1. 业务背景与本期工作</a><a href="#visual-flow">总体接口流程图</a><a href="#section2">2. 接入准备项与配置位置</a><a href="#section3">3. 微信消息的外层字段</a><a href="#section4">4. 微信每条traces明细字段</a><a href="#section5">5. 匹配与回传规则</a><a href="#section6">6. 微信接收接口的传输字段（供研发对照，不展开实现）</a><a href="#section7">7. 小红书回传字段与请求样例</a><a href="#section8">8. 产品验收关注点</a><a href="#section9">9. 后续补充</a><a href="#section10">10. 依据与版本说明</a></div><a href="会议准备/20261204/业务配置手册.html">业务配置手册</a><div class="group">方案文件</div><a href="推送接入与字段匹配方案.md" download>下载 Markdown</a><a href="接口流转与责任图.png" download>下载流程图</a></nav></aside>
-<main class="main" id="top"><header class="hero"><div class="eyebrow">V3.7 · 方案 V1.0 · 更新于2026-12-04</div><h1>呀诺达官网小程序｜红微推送接入与字段匹配方案</h1><p>微信推送广告关联，我们匹配领券与支付，按本期必填字段回传小红书。</p><div class="actions"><a class="btn" href="#visual-flow">查看接口流程</a><a class="btn" href="#section4">微信字段</a><a class="btn" href="#section5">数据匹配要求</a><a class="btn" href="#section7">小红书回传字段</a></div></header>
-<div class="muted version-line"><p>迭代版本：V3.7；方案修订：V1.0，2026-12-04会后修订稿。支付与领券纳入本期；匹配与重试按产品确定规则执行，尚未进行真实接口联调。</p>
+<aside class="sidebar"><h2>呀诺达官网小程序</h2><div class="group">V3.7 · 红微推送接入</div><nav><a class="version-directory" href="../index.html">返回版本迭代目录</a><a href="index.html">V3.7 迭代总览</a><a href="#top" class="current">接入方案</a><div class="sub"><a href="#section1">1. 业务背景与本期工作</a><a href="#visual-flow">总体接口流程图</a><a href="#section2">2. 接入准备项与配置位置</a><a href="#section3">3. 微信消息的外层字段</a><a href="#section4">4. 微信每条traces明细字段</a><a href="#section5">5. 匹配与回传规则</a><a href="#section6">6. 微信接收接口的传输字段（供研发对照，不展开实现）</a><a href="#section7">7. 小红书回传字段与请求样例</a><a href="#section8">8. 产品验收关注点</a><a href="#section9">9. 后续补充</a><a href="#section10">10. 依据与版本说明</a></div><a href="H5兜底页/index.html">H5兜底页原型</a><a href="#h5-fallback">H5页面与开发交付</a><a href="会议准备/20261204/业务配置手册.html">业务配置手册</a><div class="group">方案文件</div><a href="交付包/呀诺达红微-H5兜底页-开发交付V1.0.zip" download>下载H5开发交付包</a><a href="推送接入与字段匹配方案.md" download>下载 Markdown</a><a href="接口流转与责任图.png" download>下载流程图</a></nav></aside>
+<main class="main" id="top"><header class="hero"><div class="eyebrow">V3.7 · 方案 V1.1 · 更新于2026-12-08</div><h1>呀诺达官网小程序｜红微推送接入与字段匹配方案</h1><p>微信推送广告关联，我们匹配领券与支付，按本期必填字段回传小红书。</p><div class="actions"><a class="btn" href="#visual-flow">查看接口流程</a><a class="btn" href="#section4">微信字段</a><a class="btn" href="#section5">数据匹配要求</a><a class="btn" href="#section7">小红书回传字段</a></div></header>
+<div class="muted version-line"><p>迭代版本：V3.7；方案修订：V1.1，2026-12-08补充H5兜底页及开发交付。支付、领券及归因回传规则沿用会后结论，尚未进行真实接口联调。</p>
 </div>
 <section class="section" id="section1"><h2>1. 业务背景与本期工作</h2><div class="card prd-body">
 <p>呀诺达通过小红书广告将游客引入官网小程序的活动页或领券页。游客完成领券、购票后，我们匹配相关ClickID并回传行为，小红书据此统计转化并优化投放。订单成交是最终目标，领券是过程指标。</p>
@@ -51,8 +51,8 @@
 </tr>
 <tr>
 <td>H5兜底页</td>
-<td>当前没有官网/H5承接页，本期需制作H5</td>
-<td>待产品后续提供页面，再补充页面说明与地址</td>
+<td>页面原型已提供，唤起失败时独立展示并提供小程序入口</td>
+<td>开发按原型部署，提供正式HTTPS地址</td>
 </tr>
 </tbody></table></div>
 <p>本期仍为两个业务接口和一个H5兜底页。游客身份、支付状态与内部订单关系采用现有系统能力；不因广告接入改变正常购票流程。</p>
@@ -154,8 +154,8 @@
 <tr>
 <td>兜底网页URL</td>
 <td>聚光→广告创意→转化组件→兜底链接</td>
-<td>我们制作H5并提供HTTPS地址，代理填写</td>
-<td>小程序唤起失败或用户没有微信等情况下承接；不是再用首页跳转链接充当独立兜底</td>
+<td>开发按<a href="H5%E5%85%9C%E5%BA%95%E9%A1%B5/index.html">页面原型</a>部署并提供HTTPS地址，业务填写</td>
+<td>小程序唤起失败或用户没有微信等情况下承接；填写本页的正式地址，按钮内部另用首页唤起链接</td>
 </tr>
 <tr>
 <td>转化事件资产</td>
@@ -255,6 +255,33 @@
 <p>业务与代理负责投放页面、账号配置和资质办理；代理配合配置和联调，小红书团队提供支援。开发提供微信接收地址及所需标识，完成403/404回传。资质在账户维度办理，实际材料按代理与平台要求提交。</p>
 <p>广告可直达首页、具体活动页或领券页，由业务提供最终页面，开发提供原始ID、路径及参数。监测位置直接使用小红书提供并确认的微信监测模板，不自行另造链接；我们的微信接收URL仍填在微信消息推送配置中。</p>
 <p>每个事件单独联调，在发起后1小时内完成实际操作和回传。业务与代理配合走一次真实投放路径：测试广告→小程序指定页面→领券或支付→我们匹配回传→聚光显示联调结果。接收地址先用测试环境还是生产环境，由我们开发评估安排；不默认已经决定生产联调。</p>
+<h3 id="h5-fallback">2.7 H5兜底页与开发交付</h3>
+
+<p><a href="H5%E5%85%9C%E5%BA%95%E9%A1%B5/index.html">打开H5页面原型</a> · <a href="H5%E5%85%9C%E5%BA%95%E9%A1%B5/%E5%91%80%E8%AF%BA%E8%BE%BE%E5%85%9C%E5%BA%95%E9%A1%B5-%E6%89%8B%E6%9C%BA%E6%95%B4%E9%A1%B5%E9%AB%98%E6%B8%85.png">手机整页高清图</a> · <a href="H5%E5%85%9C%E5%BA%95%E9%A1%B5/%E5%BC%80%E5%8F%91%E4%BA%A4%E4%BB%98%E8%AF%B4%E6%98%8E.md">开发交付说明</a> · <a href="%E4%BA%A4%E4%BB%98%E5%8C%85/%E5%91%80%E8%AF%BA%E8%BE%BE%E7%BA%A2%E5%BE%AE-H5%E5%85%9C%E5%BA%95%E9%A1%B5-%E5%BC%80%E5%8F%91%E4%BA%A4%E4%BB%98V1.0.zip">下载开发交付包</a></p>
+<p>小程序唤起失败时，展示这张独立H5页面。按手机宽度自适应，保留单张主图、“前往微信小程序”和名称复制，不放电话、票价或票型项目名。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>页面动作</th>
+<th>确定处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>前往微信小程序</td>
+<td>用户点击后跳转至下方完整地址，不自动唤起或重定向</td>
+</tr>
+<tr>
+<td>复制名称</td>
+<td>复制“呀诺达热带雨林森林公园”；成功提示，复制受限时保留手动选中文本的方式</td>
+</tr>
+<tr>
+<td>正式投放配置</td>
+<td>开发提供本页可直接访问的HTTPS地址；业务填入聚光兜底链接，不能填下方按钮地址</td>
+</tr>
+</tbody></table></div>
+<p>“前往微信小程序”链接：</p>
+<p><a href="https://promotion.elong.com/jingqu/scenic-h5/prod/index.html#/h5JumpMiniprogram?templateId=0&business=600146&path=pages%2Findex%2Findex&query=fromShopId%3D1000000000797">https://promotion.elong.com/jingqu/scenic-h5/prod/index.html#/h5JumpMiniprogram?templateId=0&amp;business=600146&amp;path=pages%2Findex%2Findex&amp;query=fromShopId%3D1000000000797</a></p>
+<p>保留上述链接<code>#</code>后的完整路由、参数及编码。开发还原与手机验收要求见交付说明；当前尚未部署正式兜底地址，真实手机唤起待验收。</p>
 </div></section><section class="section" id="section3"><h2>3. 微信消息的外层字段</h2><div class="card prd-body">
 <p>专用文档为XML样例，没有对每个业务字段给出逐项“必填/选填”契约。以下“必需”是本方案的接收识别/匹配要求，不冒称微信保证每项必定返回。缺失时保留为不完整关联，不据此虚构转化回传。</p>
 <div class="table-wrap"><table>
@@ -854,7 +881,7 @@
 </tr>
 <tr>
 <td>H5兜底</td>
-<td>独立HTTPS页面能在唤起失败时承接</td>
+<td>与<a href="H5%E5%85%9C%E5%BA%95%E9%A1%B5/index.html">页面原型</a>一致；独立HTTPS页面直接展示、无电话，按钮跳转至指定首页链接，复制完整名称；真实手机唤起需验收</td>
 </tr>
 <tr>
 <td>联调</td>
@@ -870,8 +897,8 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>H5页面</td>
-<td>待产品后续提供页面，再补充对应页面说明和地址</td>
+<td>H5正式部署地址</td>
+<td><a href="H5%E5%85%9C%E5%BA%95%E9%A1%B5/index.html">页面原型</a>与开发交付包已提供；开发部署后补充可直接打开的HTTPS地址</td>
 </tr>
 <tr>
 <td>报告适用范围</td>

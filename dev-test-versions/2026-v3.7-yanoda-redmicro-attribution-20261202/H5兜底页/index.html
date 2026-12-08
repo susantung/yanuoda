@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4faf6">
+<meta name="description" content="呀诺达热带雨林森林公园，前往微信小程序领券、购票。">
+<title>呀诺达 · 遇见热带雨林</title>
+<style>
+:root{--green:#12664f;--dark:#154b3c;--muted:#738a7e;--paper:#f4faf6;--white:#fff;--accent:#f4ba42}
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#e7efe9;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--dark);-webkit-font-smoothing:antialiased}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit}a{color:inherit}.page{width:100%;max-width:460px;min-height:100svh;margin:auto;background:var(--paper);overflow:hidden}.masthead{padding:calc(25px + env(safe-area-inset-top)) 24px 20px;background:radial-gradient(ellipse at 100% 0,#dcedda 0,transparent 66%),linear-gradient(#edf7ed,var(--paper))}.location{margin:0 0 15px;font-size:12px;letter-spacing:2px;color:#74927b}.title{font-size:40px;font-weight:800;letter-spacing:2px;line-height:1.22;margin:0;color:var(--green)}.title span{display:block;width:max-content;position:relative;z-index:1}.title span:after{content:"";position:absolute;left:2px;right:-4px;bottom:-3px;height:5px;z-index:-1;background:var(--accent);border-radius:60% 45% 60% 30%;transform:rotate(-2deg)}.tagline{font-size:13px;line-height:1.7;color:#789184;margin:15px 0 0}.scenic-hero{margin:0 18px;overflow:hidden;border-radius:20px;background:#e7f0e9}.scenic-hero img{display:block;width:100%;height:auto;aspect-ratio:514/324;object-fit:contain}.action-zone{padding:27px 20px calc(30px + env(safe-area-inset-bottom))}.action-title{text-align:center;font-size:20px;font-weight:650;margin:0 0 7px;line-height:1.5}.action-intro{text-align:center;font-size:12px;color:#7d9185;margin:0 0 20px;line-height:1.7}.primary{min-height:54px;display:flex;justify-content:center;align-items:center;gap:15px;border:0;border-radius:14px;color:#fff;background:var(--green);font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 5px 14px #12664f19}.primary:hover{background:#0d5944}.primary:active{transform:translateY(1px)}.primary .arrow{font-weight:400;font-size:23px;line-height:1}.manual{margin-top:20px;border-radius:16px;background:#fff;padding:17px 16px 16px}.manual p{font-size:12px;color:#809187;margin:0 0 11px;line-height:1.5}.search-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.search-name{font-size:15px;line-height:1.6;font-weight:600;word-break:break-all;min-width:0;user-select:text}.copy{flex-shrink:0;border:0;min-height:38px;background:#edf6ef;color:var(--green);border-radius:9px;font-size:12px;padding:9px 10px;cursor:pointer;white-space:nowrap}.copy:hover{background:#deeee2}.copy-fallback{position:fixed;left:-9999px;top:0}.toast{position:fixed;z-index:9;bottom:calc(30px + env(safe-area-inset-bottom));left:50%;max-width:calc(100vw - 36px);padding:12px 18px;color:#fff;background:#154b3cf5;border-radius:11px;font-size:13px;line-height:1.65;text-align:center;opacity:0;transform:translate(-50%,10px);pointer-events:none;transition:opacity .18s,transform .18s}.toast.show{opacity:1;transform:translate(-50%,0)}:focus-visible{outline:3px solid #dcb044;outline-offset:4px}
+@media(min-width:600px){body{padding:28px 0}.page{min-height:0;border-radius:26px;box-shadow:0 18px 60px #28573a14}.masthead{padding-top:30px}.scenic-hero{margin-left:22px;margin-right:22px}.action-zone{padding-left:24px;padding-right:24px}}
+@media(max-width:350px){.masthead{padding-left:20px}.title{font-size:35px}.scenic-hero{margin-left:14px;margin-right:14px}.action-zone{padding-left:16px;padding-right:16px}.manual{padding-left:13px;padding-right:13px}.search-name{font-size:14px}.copy{font-size:11px;padding-left:8px;padding-right:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="masthead">
+    <p class="location">海南 · 保亭</p>
+    <h1 class="title">呀诺达<span>遇见热带雨林</span></h1>
+    <p class="tagline">在城市边缘，在山水之间</p>
+  </header>
+  <figure class="scenic-hero">
+    <img src="assets/miniapp-rainforest.jpg" alt="呀诺达雨林中的玻璃观景平台与远山" width="514" height="324">
+  </figure>
+  <section class="action-zone" aria-labelledby="action-title">
+    <h2 class="action-title" id="action-title">去小程序，开启雨林之旅</h2>
+    <p class="action-intro">领券、购票与更多游玩信息，尽在官方小程序</p>
+    <a class="primary" id="open-miniapp" href="https://promotion.elong.com/jingqu/scenic-h5/prod/index.html#/h5JumpMiniprogram?templateId=0&amp;business=600146&amp;path=pages%2Findex%2Findex&amp;query=fromShopId%3D1000000000797">前往微信小程序 <span class="arrow" aria-hidden="true">→</span></a>
+    <div class="manual">
+      <p>未能打开？在微信搜索</p>
+      <div class="search-row"><span class="search-name" id="miniapp-name">呀诺达热带雨林森林公园</span><button class="copy" id="copy-name" type="button">复制名称</button></div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+  const name=document.getElementById('miniapp-name').textContent.trim();
+  const toast=document.getElementById('toast');let timer;
+  function notify(text){clearTimeout(timer);toast.textContent=text;toast.classList.add('show');timer=setTimeout(()=>toast.classList.remove('show'),3200)}
+  document.getElementById('copy-name').addEventListener('click',async()=>{
+    let copied=false;
+    if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(name);copied=true}catch{}}
+    if(!copied){const input=document.createElement('textarea');input.value=name;input.className='copy-fallback';input.setAttribute('readonly','');document.body.appendChild(input);input.select();try{copied=document.execCommand('copy')}catch{}input.remove()}
+    if(copied){notify('名称已复制，请打开微信搜索')}
+    else{const selection=window.getSelection();const range=document.createRange();range.selectNodeContents(document.getElementById('miniapp-name'));selection.removeAllRanges();selection.addRange(range);notify('请长按小程序名称复制，再到微信搜索')}
+  });
+})();
+</script>
+</body>
+</html>
