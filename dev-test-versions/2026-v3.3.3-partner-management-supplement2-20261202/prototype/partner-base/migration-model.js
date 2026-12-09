@@ -19,8 +19,8 @@
   const eligible=p=>p&&['企业','个人'].includes(p.type)&&p.status==='enabled';
   const signature=p=>JSON.stringify(p&&[p.accountNo,p.name,p.type,p.payType,p.status,p.owner,p.contact,p.phone]);
   function publish(partners,credit,prepay){
-    const next=partners.map(p=>{const c=credit.find(r=>r.accountNo===p.accountNo),b=prepay.find(r=>r.accountNo===p.accountNo);return {...p,creditAmount:c?.amount||0,creditLimit:c?.limit??null,creditLimitEnabled:c?.limitEnabled??null,prepayBalance:b?.balance||0,prepayLimitEnabled:b?.limitEnabled??null,creditMigrationDelta:c?._migrationDelta||0,prepayMigrationDelta:b?._migrationDelta||0,creditInnerDelta:c?._innerDelta||0,prepayInnerDelta:b?._innerDelta||0}});
-    next.forEach(p=>{p.creditRechargeDelta=credit.find(r=>r.accountNo===p.accountNo)?._rechargeDelta||0;p.prepayRechargeDelta=prepay.find(r=>r.accountNo===p.accountNo)?._rechargeDelta||0});
+    const next=partners.map(p=>{const c=credit.find(r=>r.accountNo===p.accountNo),b=prepay.find(r=>r.accountNo===p.accountNo);return {...p,creditAmount:c?.amount??p.creditAmount??0,creditLimit:c?.limit??p.creditLimit??null,creditLimitEnabled:c?.limitEnabled??p.creditLimitEnabled??null,prepayBalance:b?.balance??p.prepayBalance??0,prepayLimitEnabled:b?.limitEnabled??p.prepayLimitEnabled??null,creditMigrationDelta:c?._migrationDelta??p.creditMigrationDelta??0,prepayMigrationDelta:b?._migrationDelta??p.prepayMigrationDelta??0,creditInnerDelta:c?._innerDelta??p.creditInnerDelta??0,prepayInnerDelta:b?._innerDelta??p.prepayInnerDelta??0}});
+    next.forEach(p=>{p.creditRechargeDelta=credit.find(r=>r.accountNo===p.accountNo)?._rechargeDelta??p.creditRechargeDelta??0;p.prepayRechargeDelta=prepay.find(r=>r.accountNo===p.accountNo)?._rechargeDelta??p.prepayRechargeDelta??0});
     localStorage.setItem(catalogKey,JSON.stringify(next));
   }
   function checkOrders(baseOrders,ids,ledger,expectedAmounts){

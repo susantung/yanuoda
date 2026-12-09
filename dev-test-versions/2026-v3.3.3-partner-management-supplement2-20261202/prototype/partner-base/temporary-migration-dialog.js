@@ -3,8 +3,8 @@
   const h=React.createElement,{useState,useRef}=React;
   const {Modal,Steps,Table,Descriptions,Form,Input,Select,Radio,Button,Space,Alert,App:AntApp}=antd;
   const core=window.SupplementMigration,model=window.SupplementRepaymentModel,fmt=n=>(n/100).toFixed(2);
-  function MigrationDialog({orders,baseOrders,onCancel,onComplete,onGuideDetail}){
-    const {message,modal}=AntApp.useApp(),[form]=Form.useForm(),[step,setStep]=useState(0),[busy,setBusy]=useState(false),[error,setError]=useState(''),lock=useRef(false),[confirmed,setConfirmed]=useState(false);
+  function MigrationDialog({orders,baseOrders,onCancel,onComplete,onGuideDetail,initialStep=0}){
+    const {message,modal}=AntApp.useApp(),[form]=Form.useForm(),[step,setStep]=useState(initialStep),[busy,setBusy]=useState(false),[error,setError]=useState(''),lock=useRef(false),[confirmed,setConfirmed]=useState(false);
     const [partners,setPartners]=useState(()=>core.catalog()),[selectedTarget,setSelectedTarget]=useState(null);
     const mode=Form.useWatch('mode',form)||'new',due=orders.reduce((n,r)=>n+r.amount-r.refunded,0);
     const ids=orders.map(r=>r.id),expectedAmounts=Object.fromEntries(orders.map(r=>[r.id,r.amount-r.refunded]));

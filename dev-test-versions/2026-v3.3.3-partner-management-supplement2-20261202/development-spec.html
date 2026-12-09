@@ -516,7 +516,7 @@
 </tbody></table></div>
 <h4>校验与判断</h4>
 <p>仅选择允许业务的原长期合作伙伴；内导可用状态按原规则核对。</p>
-<p>原型入口：<a href="prototype/index.html">选择合作伙伴弹窗</a>。</p>
+<p>原型入口：<a href="prototype/index.html?review=W02">选择合作伙伴弹窗</a>。</p>
 <p>原型截图：<a href="assets/page-screenshots/W02-partner-picker-20261203.jpg" target="_blank" rel="noopener">W02选择合作伙伴 · 单独打开原图</a></p>
 <details class="prototype-shot"><summary>查看W02选择合作伙伴原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W02-partner-picker-20261203.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W02-partner-picker-20261203.jpg" alt="W02选择合作伙伴原型截图"></a></div></details>
 <h3 id="W03">W03 开单支付订单确认弹窗</h3>
@@ -680,7 +680,7 @@
 </tbody></table></div>
 <p>校验不通过时，在弹窗提示原因并阻止开单扣款；账户扣款失败时不显示开单成功。订单、支付记录及账户流水的成功、失败与重复提交处理见上方“操作处理”。</p>
 <p>后续结账不再重复扣这笔押金，补收、退款、退单的调整分别见W06—W10。</p>
-<p>原型入口：<a href="prototype/index.html">长期伙伴开单支付确认</a> · <a href="prototype/index.html">临客开单支付确认</a> · <a href="prototype/index.html">计时产品押金确认</a>。</p>
+<p>原型入口：<a href="prototype/index.html?review=W03">长期伙伴开单支付确认</a> · <a href="prototype/index.html?review=W03&kind=temp">临客开单支付确认</a> · <a href="prototype/index.html?review=W03&kind=temp&product=guide">计时产品押金确认</a>。</p>
 <p>原型截图：<a href="assets/page-screenshots/W03-long-fixed-20261203.jpg" target="_blank" rel="noopener">W03长期伙伴 · 固定收费 · 单独打开原图</a></p>
 <details class="prototype-shot"><summary>查看W03长期伙伴 · 固定收费原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W03-long-fixed-20261203.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W03-long-fixed-20261203.jpg" alt="W03长期伙伴 · 固定收费原型截图"></a></div></details>
 <p>原型截图：<a href="assets/page-screenshots/W03-temp-timed-20261203.jpg" target="_blank" rel="noopener">W03临时客户 · 计时押金 · 单独打开原图</a></p>
@@ -739,7 +739,7 @@
 <td>一并清空新增条件</td>
 </tr>
 </tbody></table></div>
-<p>原型入口：<a href="prototype/index.html?guidePage=orders">订单记录</a>。</p>
+<p>原型入口：<a href="prototype/index.html?guidePage=orders&caseView=all">订单记录</a>。</p>
 <p>原型截图：<a href="assets/page-screenshots/W04-order-search-20261203.jpg" target="_blank" rel="noopener">W04订单查询 · 单独打开原图</a></p>
 <details class="prototype-shot"><summary>查看W04订单查询原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W04-order-search-20261203.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W04-order-search-20261203.jpg" alt="W04订单查询原型截图"></a></div></details>
 <p>原型截图：<a href="assets/page-screenshots/W04-order-search-expanded-20261203.jpg" target="_blank" rel="noopener">W04展开查询 · 单独打开原图</a></p>
@@ -858,7 +858,7 @@
 <p>结账前核对本单仍为“已开单”，且开单押金已成功扣款。</p>
 <p>本次结账不发生账户扣款，不再以账户当前余额／可用额度是否足够支付本单押金作为结账条件。</p>
 <p>校验不通过、取消或结账失败时，不改为“已结算”；开单时已成功的押金扣款及消费流水保持不变。其他保留原功能。</p>
-<p>原型入口：<a href="prototype/index.html?guidePage=orders">订单记录 → 选择本单“结账”</a>。</p>
+<p>原型入口：<a href="prototype/index.html?guidePage=orders&caseView=all">订单记录 → 选择本单“结账”</a>。</p>
 <p>原型截图：<a href="assets/page-screenshots/W06-long-partner-20261203.jpg" target="_blank" rel="noopener">W06长期伙伴固定收费结账 · 单独打开原图</a></p>
 <details class="prototype-shot"><summary>查看W06长期伙伴固定收费结账原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W06-long-partner-20261203.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W06-long-partner-20261203.jpg" alt="W06长期伙伴固定收费结账原型截图"></a></div></details>
 <p>原型截图：<a href="assets/page-screenshots/W06-temp-fixed-20261207.jpg" target="_blank" rel="noopener">W06临客固定收费结账 · 单独打开原图</a></p>
@@ -915,7 +915,7 @@
 <h4>校验与判断</h4>
 <p>结算时间、计费及订单状态校验沿用原功能。长期伙伴／临客须核对开单押金已成功扣款；等额结账无需校验余额／额度是否足够再次支付押金。</p>
 <p>取消或结账失败时，不改为“已结算”。其他保留原功能。</p>
-<p>原型入口：<a href="prototype/index.html?guidePage=orders">长期合作伙伴计时结账</a> · <a href="prototype/index.html?guidePage=orders">临客计时结账</a>。</p>
+<p>原型入口：<a href="prototype/index.html?guidePage=orders&caseView=all">长期合作伙伴计时结账</a> · <a href="prototype/index.html?guidePage=orders&caseView=all">临客计时结账</a>。</p>
 <p>原型截图：<a href="assets/page-screenshots/W07-long-partner-20261203.jpg" target="_blank" rel="noopener">W07长期合作伙伴计时结账 · 单独打开原图</a></p>
 <details class="prototype-shot"><summary>查看W07长期合作伙伴计时结账原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W07-long-partner-20261203.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W07-long-partner-20261203.jpg" alt="W07长期合作伙伴计时结账原型截图"></a></div></details>
 <p>原型截图：<a href="assets/page-screenshots/W07-temp-partner-20261207.jpg" target="_blank" rel="noopener">W07临客计时结账 · 单独打开原图</a></p>
@@ -961,7 +961,7 @@
 <li>账户校验不通过或取消，不结账、不处理本次补收扣款及流水；原押金扣款及消费流水保持不变。</li>
 <li>本次补收交易成功、补收账户实际扣款成功并生成对应消费流水，才完成结账；仅系统支付记录成功不作为账户扣款成功的依据。失败／结果未知时先核对本次补收处理结果，重试不得重复扣款或生成流水；具体失败恢复及防重复机制由开发及其 Agent 结合现有代码梳理确定。</li>
 </ul>
-<p>原型入口：<a href="prototype/index.html?guidePage=orders">订单记录 → 选择已开单的计时订单“结账”</a>。调整结算时间，使结算金额大于押金，再点击“确定”进入补收。</p>
+<p>原型入口：<a href="prototype/index.html?guidePage=orders&caseView=all">订单记录 → 选择已开单的计时订单“结账”</a>。调整结算时间，使结算金额大于押金，再点击“确定”进入补收。</p>
 <p>原型截图：<a href="assets/page-screenshots/W08-supplement-20261207.jpg" target="_blank" rel="noopener">W08补收支付确认 · 单独打开原图</a></p>
 <details class="prototype-shot"><summary>查看W08补收支付确认原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W08-supplement-20261207.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W08-supplement-20261207.jpg" alt="W08补收支付确认原型截图"></a></div></details>
 <h3 id="W09">W09 结账退款弹窗</h3>
@@ -1027,7 +1027,7 @@
 <li>本笔退款交易、实际账户返还及对应退款流水均成功后才显示结账成功；仅退款记录成功不作为账户已返还的依据。</li>
 <li>失败或结果未知时，先核对本笔退款及账户返还结果，再按原退款流程处理；不得重复返还或生成流水。具体结果核实、失败恢复及防重复机制由开发及其 Agent 梳理确定。</li>
 </ul>
-<p>原型入口：<a href="prototype/index.html?guidePage=orders">订单记录 → 已开单计时订单“结账”</a>。将结算时间调至费用小于押金，再点“确定”进入退款。</p>
+<p>原型入口：<a href="prototype/index.html?guidePage=orders&caseView=all">订单记录 → 已开单计时订单“结账”</a>。将结算时间调至费用小于押金，再点“确定”进入退款。</p>
 <p>原型截图：<a href="assets/page-screenshots/W09-refund-20261203.jpg" target="_blank" rel="noopener">W09结账退款 · 单独打开原图</a></p>
 <details class="prototype-shot"><summary>查看W09结账退款原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W09-refund-20261203.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W09-refund-20261203.jpg" alt="W09结账退款原型截图"></a></div></details>
 <h3 id="W10">W10 结账前退单弹窗</h3>
@@ -1094,7 +1094,7 @@
 <li>实际账户返还及对应退款流水成功后才显示退单成功；仅退款记录成功不作为账户已返还的依据。</li>
 <li>取消或退单失败，不显示退单成功、不更新为“已退款”；结果未知时先核对本笔退单退款及账户返还结果，重试不得重复返还或生成流水。具体失败恢复及防重复机制由开发及其 Agent 梳理确定。</li>
 </ul>
-<p>原型入口：<a href="prototype/index.html?guidePage=orders">订单记录 → 选择已开单订单“退单”</a>。</p>
+<p>原型入口：<a href="prototype/index.html?guidePage=orders&caseView=all">订单记录 → 选择已开单订单“退单”</a>。</p>
 <p>原型截图：<a href="assets/page-screenshots/W10-cancel-order-20261203.jpg" target="_blank" rel="noopener">W10结账前退单 · 单独打开原图</a></p>
 <details class="prototype-shot"><summary>查看W10结账前退单原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W10-cancel-order-20261203.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W10-cancel-order-20261203.jpg" alt="W10结账前退单原型截图"></a></div></details>
 <h3 id="W11">W11 公共临时客户回款列表</h3>
@@ -2510,9 +2510,9 @@ NG202612080201　净迁移 150.00 元
 <p>普通充值只保留原备注和原有其他收入关联，不自动附加内导订单。来源、转出、充值、其他收入分别保留各自金额，不能把来源整笔金额当作目标充值金额。</p>
 <h3 id="W19">W19 售票窗口合作伙伴充值报表（本期不新增统计规则）</h3>
 <p>路径：售票窗口 → 合作伙伴 → 充值报表。</p>
-<p>展示规则：银行卡、扫码付各汇总为一列；一个分组仅一条明细时不显示小计，多条明细时显示小计，总计仅累计明细一次。</p>
+<p>展示规则：按“类型＋合作伙伴名称”归组；组内按对接负责人、处理操作及账户类型展示明细。银行卡、扫码付各汇总为一列；一个分组仅一条明细时不显示小计，多条明细时显示小计，总计仅累计明细一次。</p>
 <p>沿用原增补方案“W16 窗口充值报表”的页面及统计规则。内导回款按W12生成原有类型的充值记录，与门票回款、长期伙伴充值等一起进入原统计范围；无需按内导订单另加统计分支。</p>
-<details class="prototype-shot"><summary>查看W19 售票窗口合作伙伴充值报表</summary><div class="shot-content"><a href="assets/page-screenshots/W19-report-current-20261209.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W19-report-current-20261209.jpg" alt="W19 售票窗口合作伙伴充值报表"></a></div></details>
+<p>原型入口：<a href="prototype/index.html?area=partner&partnerPage=report&caseView=all">合作伙伴充值报表</a>。</p>
 <h2 id="section-5">5. 后台页面增量</h2>
 <h3 id="B01">B01 支付配置列表</h3>
 <p>路径：后台 → 配置中心 → 支付配置。</p>
