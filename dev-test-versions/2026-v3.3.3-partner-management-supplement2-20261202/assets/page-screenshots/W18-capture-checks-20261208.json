@@ -1,0 +1,304 @@
+{
+  "cases": [
+    {
+      "key": "long-plain",
+      "amount": true,
+      "extraConfirm": false
+    },
+    {
+      "key": "long-extra",
+      "amount": true,
+      "extraConfirm": false
+    },
+    {
+      "key": "long-claim",
+      "amount": true,
+      "extraConfirm": false
+    },
+    {
+      "key": "long-split",
+      "amount": true,
+      "extraConfirm": false
+    },
+    {
+      "key": "source-unused",
+      "amount": true,
+      "extraConfirm": false
+    },
+    {
+      "key": "source-used",
+      "amount": true,
+      "extraConfirm": false
+    },
+    {
+      "key": "claim-transfer",
+      "amount": true,
+      "extraConfirm": false
+    },
+    {
+      "key": "income-linked",
+      "amount": true,
+      "extraConfirm": false
+    },
+    {
+      "key": "income-all",
+      "amount": true,
+      "extraConfirm": false
+    },
+    {
+      "key": "ticket",
+      "amount": true,
+      "extraConfirm": false
+    },
+    {
+      "key": "ticket-refund",
+      "amount": true,
+      "extraConfirm": false
+    },
+    {
+      "key": "guide-plain",
+      "amount": true,
+      "extraConfirm": false
+    },
+    {
+      "key": "guide-supplement",
+      "amount": true,
+      "extraConfirm": false
+    },
+    {
+      "key": "guide-refund",
+      "amount": true,
+      "extraConfirm": false
+    },
+    {
+      "key": "guide-multi",
+      "amount": true,
+      "extraConfirm": false
+    },
+    {
+      "key": "mixed",
+      "amount": true,
+      "extraConfirm": false
+    },
+    {
+      "key": "mixed-refund",
+      "amount": true,
+      "extraConfirm": false
+    },
+    {
+      "key": "repay-extra",
+      "amount": true,
+      "extraConfirm": false
+    },
+    {
+      "key": "repay-claim",
+      "amount": true,
+      "extraConfirm": false
+    },
+    {
+      "key": "mismatch",
+      "amount": true,
+      "extraConfirm": false
+    },
+    {
+      "key": "refund-adjust",
+      "amount": true,
+      "extraConfirm": false
+    },
+    {
+      "key": "migration",
+      "amount": true,
+      "extraConfirm": false
+    }
+  ],
+  "rectangles": [
+    {
+      "key": "long-plain",
+      "height": 615,
+      "width": 900,
+      "x": 510,
+      "y": 232.5
+    },
+    {
+      "key": "long-extra",
+      "height": 655.999755859375,
+      "width": 899.999755859375,
+      "x": 510.0001220703125,
+      "y": 212.0000915527344
+    },
+    {
+      "key": "long-claim",
+      "height": 692.994140625,
+      "width": 899.992431640625,
+      "x": 510.0037536621094,
+      "y": 193.50289916992188
+    },
+    {
+      "key": "long-split",
+      "height": 733.999755859375,
+      "width": 899.999755859375,
+      "x": 510.0001525878906,
+      "y": 173.0001220703125
+    },
+    {
+      "key": "source-unused",
+      "height": 653.994140625,
+      "width": 899.9921264648438,
+      "x": 510.00396728515625,
+      "y": 213.00289916992188
+    },
+    {
+      "key": "source-used",
+      "height": 770.9930419921875,
+      "width": 899.991943359375,
+      "x": 510.0040588378906,
+      "y": 154.50347900390625
+    },
+    {
+      "key": "claim-transfer",
+      "height": 731.999755859375,
+      "width": 899.999755859375,
+      "x": 510.0001220703125,
+      "y": 174.0001220703125
+    },
+    {
+      "key": "income-linked",
+      "height": 732,
+      "width": 900,
+      "x": 510,
+      "y": 174
+    },
+    {
+      "key": "income-all",
+      "height": 692.999755859375,
+      "width": 899.9995727539062,
+      "x": 510.0001831054687,
+      "y": 193.50015258789065
+    },
+    {
+      "key": "ticket",
+      "height": 675.9932861328125,
+      "width": 899.990966796875,
+      "x": 510.0044860839844,
+      "y": 202.00335693359375
+    },
+    {
+      "key": "ticket-refund",
+      "height": 719.99365234375,
+      "width": 899.9921264648438,
+      "x": 510.00396728515625,
+      "y": 180.003173828125
+    },
+    {
+      "key": "guide-plain",
+      "height": 792.992919921875,
+      "width": 899.991943359375,
+      "x": 510.0039978027344,
+      "y": 143.50350952148438
+    },
+    {
+      "key": "guide-supplement",
+      "height": 793,
+      "width": 900,
+      "x": 510,
+      "y": 143.5
+    },
+    {
+      "key": "guide-refund",
+      "height": 793,
+      "width": 900,
+      "x": 510,
+      "y": 143.5
+    },
+    {
+      "key": "guide-multi",
+      "height": 870.999755859375,
+      "width": 899.999755859375,
+      "x": 510.0001220703125,
+      "y": 104.5001220703125
+    },
+    {
+      "key": "mixed",
+      "height": 844.9996337890625,
+      "width": 899.9995727539062,
+      "x": 510.0001831054687,
+      "y": 117.50018310546876
+    },
+    {
+      "key": "mixed-refund",
+      "height": 888.99951171875,
+      "width": 899.99951171875,
+      "x": 510.000244140625,
+      "y": 95.500244140625
+    },
+    {
+      "key": "repay-extra",
+      "height": 907.9921875,
+      "width": 899.9921875,
+      "x": 510.00390625,
+      "y": 86.00393676757812
+    },
+    {
+      "key": "repay-claim",
+      "height": 986,
+      "width": 900,
+      "x": 510,
+      "y": 47
+    },
+    {
+      "key": "mismatch",
+      "height": 844.99267578125,
+      "width": 899.9921875,
+      "x": 510.0038757324219,
+      "y": 117.503662109375
+    },
+    {
+      "key": "refund-adjust",
+      "height": 719.993896484375,
+      "width": 899.992431640625,
+      "x": 510.0037841796875,
+      "y": 180.00302124023438
+    },
+    {
+      "key": "migration",
+      "height": 698,
+      "width": 900,
+      "x": 510,
+      "y": 191
+    }
+  ],
+  "sizes": [
+    {
+      "bodyWidth": 1024,
+      "dialogLeft": 62,
+      "dialogRight": 962,
+      "height": 768,
+      "table": true,
+      "width": 1024
+    },
+    {
+      "bodyWidth": 1280,
+      "dialogLeft": 190,
+      "dialogRight": 1090,
+      "height": 800,
+      "table": true,
+      "width": 1280
+    },
+    {
+      "bodyWidth": 1440,
+      "dialogLeft": 270,
+      "dialogRight": 1170,
+      "height": 900,
+      "table": true,
+      "width": 1440
+    },
+    {
+      "bodyWidth": 1920,
+      "dialogLeft": 510,
+      "dialogRight": 1410,
+      "height": 1080,
+      "table": true,
+      "width": 1920
+    }
+  ]
+}

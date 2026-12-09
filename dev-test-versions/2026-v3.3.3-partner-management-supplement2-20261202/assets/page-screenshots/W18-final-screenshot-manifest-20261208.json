@@ -1,0 +1,163 @@
+[
+  {
+    "key": "long-plain",
+    "file": "W18-long-plain-20261208.jpg",
+    "sha256": "1d18b40fa61f18027d219e465c531bd60bc1113e09593c3723fc7ca67e13dd83",
+    "source": "local prototype, original scheme baseline",
+    "verifiedAt": "2026-12-08"
+  },
+  {
+    "key": "long-extra",
+    "file": "W18-long-extra-20261208.jpg",
+    "sha256": "5680f4a040ac47e2ed78017cddcb3c2e97c3ea18f5455b5528a7e6c2f754c997",
+    "source": "local prototype, original scheme baseline",
+    "verifiedAt": "2026-12-08"
+  },
+  {
+    "key": "long-claim",
+    "file": "W18-long-claim-20261208.jpg",
+    "sha256": "44f3df380bcb79d77bdc822fc0aac2103f9d8b76972eee681cc13cb32b2e5e84",
+    "source": "local prototype, original scheme baseline",
+    "verifiedAt": "2026-12-08"
+  },
+  {
+    "key": "long-split",
+    "file": "W18-long-split-20261208.jpg",
+    "sha256": "a4ae082ca0c86866445910b3429b6a85feebc8cadafc0cf99a65374402476920",
+    "source": "local prototype, original scheme baseline",
+    "verifiedAt": "2026-12-08"
+  },
+  {
+    "key": "source-unused",
+    "file": "W18-source-unused-20261208.jpg",
+    "sha256": "b23d35bce310e2e5a3e2de683246fad51548f18eb4a94534cfd2b2e2d0d035dc",
+    "source": "local prototype, original scheme baseline",
+    "verifiedAt": "2026-12-08"
+  },
+  {
+    "key": "source-used",
+    "file": "W18-source-used-20261208.jpg",
+    "sha256": "4686258a51ad950630ff838d9b3efcec2578560e2bad95f3719ffb00120b2b5a",
+    "source": "local prototype, original scheme baseline",
+    "verifiedAt": "2026-12-08"
+  },
+  {
+    "key": "claim-transfer",
+    "file": "W18-claim-transfer-20261208.jpg",
+    "sha256": "24e4ab3ae95629cc4899a43fbb611be44a63b313be8a36ab2d92fdcad9b0e35f",
+    "source": "local prototype, original scheme baseline",
+    "verifiedAt": "2026-12-08"
+  },
+  {
+    "key": "income-linked",
+    "file": "W18-income-linked-20261208.jpg",
+    "sha256": "d0c5c48e422c8d1f37f5382d306f09efb070909535d627953d5ddc3d951283ea",
+    "source": "local prototype, original scheme baseline",
+    "verifiedAt": "2026-12-08"
+  },
+  {
+    "key": "income-all",
+    "file": "W18-income-all-20261208.jpg",
+    "sha256": "08fef5570f73006461a9e42962c2da165f65320c6c07dbcbed6096b5473225c9",
+    "source": "local prototype, original scheme baseline",
+    "verifiedAt": "2026-12-08"
+  },
+  {
+    "key": "ticket",
+    "file": "W18-ticket-20261208.jpg",
+    "sha256": "e5c29a547bb6020bbaa3be281fdd1da3b3ba9a28d992a5d7a4288d412efed22a",
+    "source": "local prototype, original scheme baseline",
+    "verifiedAt": "2026-12-08"
+  },
+  {
+    "key": "ticket-refund",
+    "file": "W18-ticket-refund-20261208.jpg",
+    "sha256": "0bd0d6db94285ede564c591371b1be5951f281d2f40fea5cfc2d93c1372d5bec",
+    "source": "local prototype, original scheme baseline",
+    "verifiedAt": "2026-12-08"
+  },
+  {
+    "key": "guide-plain",
+    "file": "W18-guide-plain-20261208.jpg",
+    "sha256": "357f8b6e7d87480f44a99d3f5a4e9fa052e2276b91175ff157588a37ea255991",
+    "source": "local prototype, original scheme baseline",
+    "verifiedAt": "2026-12-08",
+    "presentation": "guide text details"
+  },
+  {
+    "key": "guide-supplement",
+    "file": "W18-guide-supplement-20261208.jpg",
+    "sha256": "020ce633b38a2eaf6ce98304ad8a18edac7b19ca37d5e798a901c99619659b01",
+    "source": "local prototype, original scheme baseline",
+    "verifiedAt": "2026-12-08",
+    "presentation": "guide text details"
+  },
+  {
+    "key": "guide-refund",
+    "file": "W18-guide-refund-20261208.jpg",
+    "sha256": "1824aea14eccbddda0516106c056f4867c469f5ad3d2ea632acb57942d1dc4e0",
+    "source": "local prototype, original scheme baseline",
+    "verifiedAt": "2026-12-08",
+    "presentation": "guide text details"
+  },
+  {
+    "key": "guide-multi",
+    "file": "W18-guide-multi-20261208.jpg",
+    "sha256": "9d4b503d4c8fc8eb02f35e964701764c9f6d2a4966e4d6395b7cf4a332828c1e",
+    "source": "local prototype, original scheme baseline",
+    "verifiedAt": "2026-12-08",
+    "presentation": "guide text details"
+  },
+  {
+    "key": "mixed",
+    "file": "W18-mixed-20261208.jpg",
+    "sha256": "b250aaae53898c58e88cb066cb9d115e90063956002bb6e876c9ed8cc1f27ac1",
+    "source": "local prototype, original scheme baseline",
+    "verifiedAt": "2026-12-08",
+    "presentation": "guide text details"
+  },
+  {
+    "key": "mixed-refund",
+    "file": "W18-mixed-refund-20261208.jpg",
+    "sha256": "d130964c89797751d778c3e12708093727704223d4951adeffb038166f06f0df",
+    "source": "local prototype, original scheme baseline",
+    "verifiedAt": "2026-12-08",
+    "presentation": "guide text details"
+  },
+  {
+    "key": "repay-extra",
+    "file": "W18-repay-extra-20261208.jpg",
+    "sha256": "777b86ec6903d0a3b976cf4b80827a4d5fe682865569fc65345c6478bfaf1bcf",
+    "source": "local prototype, original scheme baseline",
+    "verifiedAt": "2026-12-08",
+    "presentation": "guide text details"
+  },
+  {
+    "key": "repay-claim",
+    "file": "W18-repay-claim-20261208.jpg",
+    "sha256": "d63dc33680b2895b21e2cd5ee1702df3b95e065d560a958673699f714ea5c9fd",
+    "source": "local prototype, original scheme baseline",
+    "verifiedAt": "2026-12-08",
+    "presentation": "guide text details"
+  },
+  {
+    "key": "mismatch",
+    "file": "W18-mismatch-20261208.jpg",
+    "sha256": "148868fdd1072275df2727596b8d398d14c4265051b0edb89ef7f597d40783d8",
+    "source": "local prototype, original scheme baseline",
+    "verifiedAt": "2026-12-08",
+    "presentation": "guide text details"
+  },
+  {
+    "key": "migration-mixed-backend",
+    "file": "B05-migration-mixed-20261208.jpg",
+    "sha256": "fe562eff3bee7ebe55631ff896385f990062c9d8a795931870e931007df0d1b2",
+    "source": "local backend prototype",
+    "verifiedAt": "2026-12-08",
+    "allResultVisible": true,
+    "viewport": {
+      "width": 1920,
+      "height": 1440
+    }
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "scene": "long-extra",
+    "expected": "QTSR-W18-LONG",
+    "actual": "QTSR-W18-LONG",
+    "pass": true
+  },
+  {
+    "scene": "long-claim",
+    "expected": "RGU-W18-FULL",
+    "actual": "RGU-W18-FULL",
+    "pass": true
+  },
+  {
+    "scene": "long-claim",
+    "expected": "RGOUT-W18-FULL",
+    "actual": "RGOUT-W18-FULL",
+    "pass": true
+  },
+  {
+    "scene": "long-split",
+    "expected": "RGU-W18-SPLIT",
+    "actual": "RGU-W18-SPLIT",
+    "pass": true
+  },
+  {
+    "scene": "long-split",
+    "expected": "RGOUT-W18-SPLIT",
+    "actual": "RGOUT-W18-SPLIT",
+    "pass": true
+  },
+  {
+    "scene": "long-split",
+    "expected": "QTSR-W18-SPLIT",
+    "actual": "QTSR-W18-SPLIT",
+    "pass": true
+  },
+  {
+    "scene": "claim-transfer",
+    "expected": "RGU-W18-SPLIT",
+    "actual": "RGU-W18-SPLIT",
+    "pass": true
+  },
+  {
+    "scene": "claim-transfer",
+    "expected": "RGOUT-W18-SPLIT",
+    "actual": "RGOUT-W18-SPLIT",
+    "pass": true
+  },
+  {
+    "scene": "claim-transfer",
+    "expected": "RGW18-LONG-SPLIT",
+    "actual": "RGW18-LONG-SPLIT",
+    "pass": true
+  },
+  {
+    "scene": "claim-transfer",
+    "expected": "QTSR-W18-SPLIT",
+    "actual": "QTSR-W18-SPLIT",
+    "pass": true
+  },
+  {
+    "scene": "income-linked",
+    "expected": "RGU-W18-SPLIT",
+    "actual": "RGU-W18-SPLIT",
+    "pass": true
+  },
+  {
+    "scene": "income-linked",
+    "expected": "RGOUT-W18-SPLIT",
+    "actual": "RGOUT-W18-SPLIT",
+    "pass": true
+  },
+  {
+    "scene": "income-linked",
+    "expected": "RGW18-LONG-SPLIT",
+    "actual": "RGW18-LONG-SPLIT",
+    "pass": true
+  },
+  {
+    "scene": "income-all",
+    "expected": "RGU-W18-ALL",
+    "actual": "RGU-W18-ALL",
+    "pass": true
+  },
+  {
+    "scene": "income-all",
+    "expected": "RGOUT-W18-ALL",
+    "actual": "RGOUT-W18-ALL",
+    "pass": true
+  },
+  {
+    "scene": "source-used",
+    "expected": "RGOUT-W18-SPLIT",
+    "actual": "RGOUT-W18-SPLIT",
+    "pass": true
+  },
+  {
+    "scene": "source-used",
+    "expected": "RGW18-LONG-SPLIT",
+    "actual": "RGW18-LONG-SPLIT",
+    "pass": true
+  },
+  {
+    "scene": "source-used",
+    "expected": "QTSR-W18-SPLIT",
+    "actual": "QTSR-W18-SPLIT",
+    "pass": true
+  }
+]

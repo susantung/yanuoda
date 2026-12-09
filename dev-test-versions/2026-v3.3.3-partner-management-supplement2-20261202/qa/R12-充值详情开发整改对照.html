@@ -1,0 +1,159 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>充值详情开发整改对照</title><style>
+:root{--ink:#201a2c;--muted:#71697d;--purple:#7c3aed;--purple2:#4c1d95;--soft:#f5f3ff;--line:#e8e2f1;--side:272px;--shadow:0 8px 30px rgba(58,35,91,.09)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f3f0f7;color:var(--ink);line-height:1.75}.sidebar{position:fixed;right:0;top:0;width:var(--side);height:100vh;overflow:auto;padding:26px 0;background:linear-gradient(180deg,#1e1b4b,#312e81 58%,#4c1d95);z-index:20}.sidebar h2{padding:0 22px;margin:0 0 16px;color:#e9d5ff;font-size:15px;letter-spacing:1px}.sidebar a{display:block;padding:9px 22px;color:#c4b5fd;text-decoration:none;font-size:14px;border-left:3px solid transparent}.sidebar a:hover,.sidebar a.current{color:#fff;background:#ffffff14;border-left-color:#a78bfa}.sidebar .group{margin:13px 22px 5px;color:#a5b4fc;font-size:11px;letter-spacing:1px}.main{width:calc(100% - var(--side));margin-right:var(--side);padding:28px clamp(20px,2.4vw,44px) 70px;max-width:none}.hero{padding:42px 46px;margin-bottom:28px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#1e1b4b,#4c1d95 62%,#7c3aed);box-shadow:0 16px 50px #6d28d933}.hero h1{margin:0 0 8px;font-size:31px;line-height:1.35;color:#fff}.hero p{margin:0;color:#f1efff}.eyebrow{font-size:12px;letter-spacing:2px;color:#ded7ff;margin-bottom:10px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.hero .btn{display:inline-block;padding:8px 15px;border-radius:9px;background:#fff;border:1px solid #fff;color:#4c1d95!important;text-decoration:none;font-size:13px;font-weight:700}.hero .btn:hover{background:#ede9fe;border-color:#ede9fe}.section{margin:0 0 34px;scroll-margin-top:20px}.section h2{font-size:23px;margin:0 0 14px;color:#211a49}.card{background:#fff;padding:25px 29px;margin:0 0 18px;border-radius:15px;border-left:4px solid var(--purple);box-shadow:var(--shadow)}.lead{font-size:16px;color:#534b60}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.metric{text-align:center;background:#fff;padding:20px;border-radius:14px;box-shadow:var(--shadow)}.metric strong{display:block;font-size:29px;color:var(--purple)}.doc h1{display:none}.doc h2{margin:42px 0 16px;padding-top:10px;border-top:1px solid var(--line);font-size:25px;color:#211a49;scroll-margin-top:20px}.doc h2 .prototype-link{display:inline-flex;vertical-align:middle;align-items:center;margin:0 0 2px 10px;padding:3px 9px;border-radius:999px;background:#7c3aed;color:#fff;text-decoration:none;font-size:12px;font-weight:600;line-height:1.5}.doc h2 .prototype-link:hover{background:#5b21b6;color:#fff}.doc h3{font-size:19px;color:#4c1d95;margin:29px 0 10px}.doc h4{font-size:16px;color:#6d28d9;margin:21px 0 8px}.doc p{margin:10px 0}.doc strong{color:#35205f}.doc code{padding:2px 5px;border-radius:5px;background:#f2eff8;font-family:SFMono-Regular,Consolas,monospace;font-size:.92em}.doc pre code{padding:0;border-radius:0;background:transparent;color:inherit;font-size:inherit}.table-wrap{overflow:auto;margin:15px 0 22px;border-radius:11px;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}th{background:#ede9fe;color:#4c1d95;text-align:left;white-space:nowrap}th,td{padding:10px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}tr:nth-child(even) td{background:#fcfbfe}th:last-child,td:last-child{border-right:0}ul,ol{padding-left:24px;margin:10px 0 16px}li{margin:6px 0}pre{padding:16px;background:#1f1930;color:#e9d5ff;border-radius:10px;overflow:auto;line-height:1.6}blockquote{margin:12px 0;padding:10px 16px;background:#faf5ff;border-left:3px solid #a78bfa}.quick{position:fixed;right:calc(var(--side) + 26px);bottom:24px;width:42px;height:42px;border:0;border-radius:12px;background:var(--purple);color:#fff;cursor:pointer;box-shadow:var(--shadow)}a{color:#6d28d9}.tag{display:inline-block;padding:3px 9px;border-radius:999px;background:#ede9fe;color:#5b21b6;font-size:12px}.notice{padding:14px 17px;border-radius:10px;margin:14px 0;background:#eff6ff;border-left:3px solid #3b82f6}.footer-nav{position:sticky;bottom:0;background:#ffffffeb;backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:13px 20px;display:flex;gap:10px;justify-content:space-between;align-items:center}.footer-nav a{font-size:13px;text-decoration:none}@media(max-width:950px){:root{--side:220px}.main{padding:24px 20px}.grid{grid-template-columns:1fr 1fr}.hero{padding:30px}}@media(max-width:720px){.sidebar{display:none}.main{width:100%;margin-right:0;padding:18px}.grid{grid-template-columns:1fr}.quick{right:18px}.hero h1{font-size:26px}.doc h2 .prototype-link{margin:8px 0 0;font-size:11px}}
+.shot,.shot-group{scroll-margin-top:24px}.shot:target{outline:3px solid #a78bfa}.state-index{line-height:1.9}.state-index small{color:#81738e}.state-links{font-size:13px;font-weight:400;line-height:1.8;margin:8px 0 20px}.state-links summary{cursor:pointer}
+.page-links{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0 13px}.page-links a{font-size:12px;padding:4px 11px;border-radius:999px;background:#ede9fe;text-decoration:none}.sidebar a.page{font-size:12px;padding:5px 22px}.sidebar a.active{background:#ffffff14;color:white;border-left-color:#a78bfa}.doc{min-width:0}.doc img{max-width:100%}.doc table{min-width:0}.doc td{overflow-wrap:anywhere}.doc h3{scroll-margin-top:18px}.table-wrap{max-width:100%}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.cards .card{margin:0;min-width:0}.card h2{font-size:19px;margin:8px 0}.meta{color:var(--muted);font-size:13px}.btn{display:inline-block;background:#ede9fe;color:#5b21b6;padding:7px 12px;border-radius:8px;text-decoration:none;font-size:13px}.shot{margin:18px 0;border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden}.shot figcaption{padding:12px 16px}.shot img{display:block;width:100%;height:auto}.shot small{display:block;color:var(--muted)}.filter{display:flex;gap:10px;margin:18px 0}.filter input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit}.filter select{max-width:40%;font:inherit;border:1px solid var(--line);border-radius:8px}.card[hidden],section[hidden],figure[hidden]{display:none!important}.flow{width:100%;background:white;border:1px solid var(--line);border-radius:12px}a:focus-visible,button:focus-visible{outline:3px solid #c4b5fd;outline-offset:3px}@media(max-width:950px){.cards{grid-template-columns:1fr}}@media print{.sidebar,.quick,.filter{display:none}.main{width:100%;margin:0;padding:0}.hero{background:#fff;color:#201a2c;box-shadow:none}.hero h1,.hero p{color:#201a2c}.shot{break-inside:avoid}}
+.doc h1{display:block;font-size:28px}.doc h2:first-child{margin-top:0}.doc h3[id]{scroll-margin-top:20px}.sidebar a.page{padding-block:5px}.table-wrap{overflow:auto}.doc table{min-width:620px}.review{padding:12px 16px;background:#fff7e6;border-left:4px solid #faad14;margin-bottom:20px}.cards .card h3{margin:0 0 8px}.cards .card p{margin:8px 0}.flow-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.flow-line a{padding:10px 14px;background:#ede9fe;border-radius:8px;text-decoration:none}.flow-line span{color:#71697d}.hero h1{font-size:28px}.doc h2 a{font-size:13px}.doc h3 a{font-size:13px}.doc ul{margin-bottom:18px}.sidebar .group{font-size:12px}.prototype-shot{margin:12px 0 20px;border:1px solid #e5e1ee;border-radius:6px;background:#fff}.prototype-shot summary{padding:10px 14px;cursor:pointer;color:#5b21b6;font-weight:500}.prototype-shot .shot-content{padding:0 14px 14px}.prototype-shot img{display:block;max-width:100%;height:auto}
+.doc img{max-width:100%;height:auto}.doc pre{white-space:pre-wrap;overflow-wrap:anywhere}.doc table{min-width:0;width:100%}</style><aside class="sidebar"><h2>充值详情开发整改</h2><nav><a href="../../2026-v3.2-partner-management-supplement-20261011/qa/index.html">返回验收报告</a></nav></aside><main class="main"><article class="doc"><h1>充值详情开发整改对照</h1>
+<p>2026-12-08 · QA2 · 按原方案执行</p>
+<p><strong>本单只列充值详情已核实的展示偏差，不是内导新增开发清单。原方案继续作为基线，QA2当前显示不反向改变方案。</strong> 原始历史轮次保留；本轮仅查询既有记录，没有提交财务交易，没有修改真实代码库。</p>
+<p><a href="../../2026-v3.2-partner-management-supplement-20261011/qa/index.html">返回验收报告</a> · <a href="../development-spec.html#W18">查看已按原方案调整的W18方案</a> · <a href="../W18-逐项核对.html">逐场景原型及截图</a></p>
+<h2>开发需要修改的3项</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>页面／场景</th>
+<th>QA2偏差</th>
+<th>按原方案修改</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PM-BUG-011</td>
+<td>窗口充值详情：待认领款用于伙伴充值、原待认领入款已使用、认领款转出</td>
+<td>来源、转出、客户充值等分别新增独立字段行</td>
+<td>放回原备注／关联处理区；保留正文，不重复叠加“—”；原其他收入单号独立行保留</td>
+</tr>
+<tr>
+<td>PM-BUG-012</td>
+<td>后台充值详情：伙伴充值＋其他收入</td>
+<td>原其他收入充值记录单号混入备注；窗口与后台位置不一致</td>
+<td>原“其他收入充值记录单号”独立行恢复；新增来源／转出关联继续在备注区</td>
+</tr>
+<tr>
+<td>PM-BUG-013</td>
+<td>窗口公共临客挂帐回款详情：门票回款前部分退款</td>
+<td>只有平账金额及订单净额，缺消费总额、退款总额、售后单</td>
+<td>恢复原挂帐回款处理结果的订单消费汇总、售后退款汇总及单号查看／复制</td>
+</tr>
+</tbody></table>
+<h3>PM-BUG-011：窗口新增关联被拆成独立字段</h3>
+<p><strong>依据</strong>：<a href="../../2026-v3.2-partner-management-supplement-20261011/20-增补开发方案.md">原增补开发方案W13</a>要求“来源、转出、目标及其他收入关联……放备注／关联处理区”；原窗口longterm-recharge-window.js第56—59行把来源拼入备注，保留原其他收入独立行；unclaimed-window.js第33—36行把来源／目标关联拼入备注。</p>
+<table>
+<thead>
+<tr>
+<th>查看哪笔</th>
+<th>QA2当前显示</th>
+<th>预期位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>伙伴充值RG3618938945594474500，200元</td>
+<td>备注后依次独立来源、转出、其他收入字段行</td>
+<td>备注内来源RG3618935973477105666、转出RG3618938945594474498；原其他收入RG3618938945594474502独立行</td>
+</tr>
+<tr>
+<td>原入款RG3618935973477105666，250元，已使用</td>
+<td>转出、客户充值、其他收入分别独立行</td>
+<td>已使用状态保留；上述关联合入原备注区</td>
+</tr>
+<tr>
+<td>转出RG3618938945594474498，−250元</td>
+<td>来源、客户充值、其他收入分别独立行</td>
+<td>上述关联合入原备注区；不改变−250元转出金额和已使用历史</td>
+</tr>
+</tbody></table>
+<p><strong>复现</strong>：窗口→合作伙伴→账户充值记录→按充值记录单号查询→查看→核对备注及随后各行。</p>
+<p><strong>复测标准</strong>：三类记录逐一核对；原备注和关联同时可见，正文不被覆盖；关联单号可查看及复制；无正文但有关联时不多出占位“—”；备注及资料占整行。金额、账户及历史记录不因展示整改改变。</p>
+<p>QA2窗口实际截图：</p>
+<details class="prototype-shot"><summary>查看对应截图</summary><img src="evidence/R12-窗口伙伴充值关联位置.jpg" alt="QA2伙伴充值关联独立行">
+<img src="evidence/R12-窗口待认领原单关联位置.jpg" alt="QA2原入款关联独立行">
+<img src="evidence/R12-窗口认领款转出关联位置.jpg" alt="QA2认领款转出关联独立行"></details>
+<p>按原方案修正后的本地示例（虚拟数据，非线上）：</p>
+<details class="prototype-shot"><summary>查看对应截图</summary><img src="../assets/page-screenshots/W18-long-split-20261208.jpg" alt="原方案目标格式"></details>
+<h3>PM-BUG-012：后台原有其他收入单号独立行缺失</h3>
+<p><strong>依据</strong>：原窗口充值原型longterm-recharge-window.js第59行及历史截图W13-LATEST-01.png已有该独立行；原增补开发方案B08要求同窗口结果、关联规则同W13。本次不是新增业务字段。</p>
+<p><strong>复现</strong>：QA2后台→合作伙伴管理→充值申请→展开→充值记录单号RG3618938945594474500→查询→查看。</p>
+<p><strong>实际</strong>：备注中依次显示“其他收入充值记录单号、调账-认领款转出记录单号、来源充值记录单号”，没有原其他收入独立行。</p>
+<p><strong>预期</strong>：备注内保留人工正文、来源与转出关联；原其他收入RG3618938945594474502放回原独立行；单号可查看、复制。不能把全部关联一概拆成字段或一概放入备注。</p>
+<details class="prototype-shot"><summary>查看对应截图</summary><img src="evidence/R12-后台伙伴充值关联位置.png" alt="QA2后台同笔记录"></details>
+<p><strong>复测标准</strong>：同笔200元伙伴充值及其50元其他收入，两端按各自原版结构显示，关联指向同一条记录；来源250元、转出−250元、目标200元及收入50元均不变。</p>
+<h3>PM-BUG-013：窗口门票回款退款汇总未按原方案展示</h3>
+<p><strong>依据</strong>：<a href="../../2026-v3.2-partner-management-20260805/PRD｜散客合作伙伴管理_V3.2_20260805.md">原PRD第7.6节</a>明确平账金额、订单笔数与消费总额、关联售后单笔数与退款总额；订单和售后单可查看及复制，默认前5笔，超出可展开／收起。仅包含回款前成功且参与本次回款计算的退款。</p>
+<p><strong>复现</strong>：窗口→账户充值记录→查询RG3618997391509438466→查看挂帐回款处理结果。后台用同号对照。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>原方案要求／该样本预期</th>
+<th>QA2窗口</th>
+<th>QA2后台</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>本次平账</td>
+<td>0.01元</td>
+<td>0.01元</td>
+<td>0.01元</td>
+</tr>
+<tr>
+<td>消费汇总</td>
+<td>1笔订单，消费0.02元</td>
+<td>仅列订单净额0.01元，无消费总额</td>
+<td>已显示0.02元</td>
+</tr>
+<tr>
+<td>退款汇总</td>
+<td>1笔售后，退款0.01元</td>
+<td>未显示</td>
+<td>已显示0.01元</td>
+</tr>
+<tr>
+<td>退款售后单</td>
+<td>LYAS3618996377808863232，可查看／复制</td>
+<td>未显示</td>
+<td>已显示</td>
+</tr>
+</tbody></table>
+<p><strong>窗口现有实际文本摘录（本次读取，非重绘截图）</strong>：</p>
+<pre><code class="language-text">本次平帐金额：0.01 元；关联订单：1 笔
+DD261114024642001001s　0.01 元
+其他收入：0.01 元；RG3618997391509438468
+</code></pre>
+<p>后台同笔实际截图，用于证明金额及售后关联存在，不作为窗口截图：</p>
+<details class="prototype-shot"><summary>查看对应截图</summary><img src="evidence/R12-后台门票退款汇总.png" alt="QA2后台同笔门票退款汇总"></details>
+<p>按原方案恢复后的本地示例（虚拟数据，非QA2金额）：</p>
+<details class="prototype-shot"><summary>查看对应截图</summary><img src="../assets/page-screenshots/W18-ticket-refund-20261208.jpg" alt="本地门票退款目标示例"></details>
+<p><strong>复测标准</strong>：核对无退款、部分退款、多订单及超5笔；消费／退款／净回款各自正确；只统计本次回款前参与计算的成功退款，单号查看／复制及展开／收起有效。混合内导时门票售后汇总只含门票，内导按已确认订单明细呈现。</p>
+<h2>核实后不应要求开发修改的内容</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原其他收入充值记录单号独立行</td>
+<td>原来存在，窗口保留；不是内导新增，不能要求窗口删除</td>
+</tr>
+<tr>
+<td>人工确认人／时间显示</td>
+<td>本轮用户已确认不增加，不作为本次展示整改项；历史存储追溯待核不能自动判通过</td>
+</tr>
+<tr>
+<td>已回款门票退款调账</td>
+<td>QA2后台RG7LPZT0002NT已有调账−0.01元、订单DD261124124313001001s、售后LYAS3634452865595981824及退款调账详情，不再写成找不到样本／功能缺失</td>
+</tr>
+<tr>
+<td>内导新增明细</td>
+<td>属于已确认的本次增量，不属于上线旧功能偏差；与门票一样逐单文字显示订单号、押金、补收、退款及回款金额；本次平账金额保留总计</td>
+</tr>
+<tr>
+<td>长期伙伴普通充值</td>
+<td>不做订单平账，不追加内导订单区</td>
+</tr>
+</tbody></table>
+<h2>历史验收结论如何处理</h2>
+<p>PM-BUG-002的备注整行问题已有修复依据，本次不把它重新判失败；新增关联位置偏差另记PM-BUG-011／012。PM-013-04的后台金额依据本轮仍成立，但不代表窗口展示也完成，窗口缺失另记PM-BUG-013。PM-016-02历史为阻塞，不能写成通过。</p>
+<p>本次为R12只读专项复核，未重跑342个全部分支。历史轮次原样保留，新增问题进入统一问题池；本单只包含以上已证实的3项展示整改，不推断数据库或接口缺失。</p>
+</article></main></html>

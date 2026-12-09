@@ -1,0 +1,20 @@
+[
+  {
+    "scene": "guide-plain",
+    "order": "NG202612080101",
+    "pass": true,
+    "receiptRetained": true
+  },
+  {
+    "scene": "guide-supplement",
+    "order": "NG202612080102",
+    "pass": true,
+    "receiptRetained": true
+  },
+  {
+    "scene": "guide-refund",
+    "order": "NG202612080103",
+    "pass": true,
+    "receiptRetained": true
+  }
+]

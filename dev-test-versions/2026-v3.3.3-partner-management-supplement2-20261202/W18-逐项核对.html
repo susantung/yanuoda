@@ -1,0 +1,504 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>W18逐项核对清单</title><style>
+:root{--ink:#201a2c;--muted:#71697d;--purple:#7c3aed;--purple2:#4c1d95;--soft:#f5f3ff;--line:#e8e2f1;--side:272px;--shadow:0 8px 30px rgba(58,35,91,.09)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f3f0f7;color:var(--ink);line-height:1.75}.sidebar{position:fixed;right:0;top:0;width:var(--side);height:100vh;overflow:auto;padding:26px 0;background:linear-gradient(180deg,#1e1b4b,#312e81 58%,#4c1d95);z-index:20}.sidebar h2{padding:0 22px;margin:0 0 16px;color:#e9d5ff;font-size:15px;letter-spacing:1px}.sidebar a{display:block;padding:9px 22px;color:#c4b5fd;text-decoration:none;font-size:14px;border-left:3px solid transparent}.sidebar a:hover,.sidebar a.current{color:#fff;background:#ffffff14;border-left-color:#a78bfa}.sidebar .group{margin:13px 22px 5px;color:#a5b4fc;font-size:11px;letter-spacing:1px}.main{width:calc(100% - var(--side));margin-right:var(--side);padding:28px clamp(20px,2.4vw,44px) 70px;max-width:none}.hero{padding:42px 46px;margin-bottom:28px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#1e1b4b,#4c1d95 62%,#7c3aed);box-shadow:0 16px 50px #6d28d933}.hero h1{margin:0 0 8px;font-size:31px;line-height:1.35;color:#fff}.hero p{margin:0;color:#f1efff}.eyebrow{font-size:12px;letter-spacing:2px;color:#ded7ff;margin-bottom:10px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.hero .btn{display:inline-block;padding:8px 15px;border-radius:9px;background:#fff;border:1px solid #fff;color:#4c1d95!important;text-decoration:none;font-size:13px;font-weight:700}.hero .btn:hover{background:#ede9fe;border-color:#ede9fe}.section{margin:0 0 34px;scroll-margin-top:20px}.section h2{font-size:23px;margin:0 0 14px;color:#211a49}.card{background:#fff;padding:25px 29px;margin:0 0 18px;border-radius:15px;border-left:4px solid var(--purple);box-shadow:var(--shadow)}.lead{font-size:16px;color:#534b60}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.metric{text-align:center;background:#fff;padding:20px;border-radius:14px;box-shadow:var(--shadow)}.metric strong{display:block;font-size:29px;color:var(--purple)}.doc h1{display:none}.doc h2{margin:42px 0 16px;padding-top:10px;border-top:1px solid var(--line);font-size:25px;color:#211a49;scroll-margin-top:20px}.doc h2 .prototype-link{display:inline-flex;vertical-align:middle;align-items:center;margin:0 0 2px 10px;padding:3px 9px;border-radius:999px;background:#7c3aed;color:#fff;text-decoration:none;font-size:12px;font-weight:600;line-height:1.5}.doc h2 .prototype-link:hover{background:#5b21b6;color:#fff}.doc h3{font-size:19px;color:#4c1d95;margin:29px 0 10px}.doc h4{font-size:16px;color:#6d28d9;margin:21px 0 8px}.doc p{margin:10px 0}.doc strong{color:#35205f}.doc code{padding:2px 5px;border-radius:5px;background:#f2eff8;font-family:SFMono-Regular,Consolas,monospace;font-size:.92em}.doc pre code{padding:0;border-radius:0;background:transparent;color:inherit;font-size:inherit}.table-wrap{overflow:auto;margin:15px 0 22px;border-radius:11px;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}th{background:#ede9fe;color:#4c1d95;text-align:left;white-space:nowrap}th,td{padding:10px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}tr:nth-child(even) td{background:#fcfbfe}th:last-child,td:last-child{border-right:0}ul,ol{padding-left:24px;margin:10px 0 16px}li{margin:6px 0}pre{padding:16px;background:#1f1930;color:#e9d5ff;border-radius:10px;overflow:auto;line-height:1.6}blockquote{margin:12px 0;padding:10px 16px;background:#faf5ff;border-left:3px solid #a78bfa}.quick{position:fixed;right:calc(var(--side) + 26px);bottom:24px;width:42px;height:42px;border:0;border-radius:12px;background:var(--purple);color:#fff;cursor:pointer;box-shadow:var(--shadow)}a{color:#6d28d9}.tag{display:inline-block;padding:3px 9px;border-radius:999px;background:#ede9fe;color:#5b21b6;font-size:12px}.notice{padding:14px 17px;border-radius:10px;margin:14px 0;background:#eff6ff;border-left:3px solid #3b82f6}.footer-nav{position:sticky;bottom:0;background:#ffffffeb;backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:13px 20px;display:flex;gap:10px;justify-content:space-between;align-items:center}.footer-nav a{font-size:13px;text-decoration:none}@media(max-width:950px){:root{--side:220px}.main{padding:24px 20px}.grid{grid-template-columns:1fr 1fr}.hero{padding:30px}}@media(max-width:720px){.sidebar{display:none}.main{width:100%;margin-right:0;padding:18px}.grid{grid-template-columns:1fr}.quick{right:18px}.hero h1{font-size:26px}.doc h2 .prototype-link{margin:8px 0 0;font-size:11px}}
+.shot,.shot-group{scroll-margin-top:24px}.shot:target{outline:3px solid #a78bfa}.state-index{line-height:1.9}.state-index small{color:#81738e}.state-links{font-size:13px;font-weight:400;line-height:1.8;margin:8px 0 20px}.state-links summary{cursor:pointer}
+.page-links{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0 13px}.page-links a{font-size:12px;padding:4px 11px;border-radius:999px;background:#ede9fe;text-decoration:none}.sidebar a.page{font-size:12px;padding:5px 22px}.sidebar a.active{background:#ffffff14;color:white;border-left-color:#a78bfa}.doc{min-width:0}.doc img{max-width:100%}.doc table{min-width:0}.doc td{overflow-wrap:anywhere}.doc h3{scroll-margin-top:18px}.table-wrap{max-width:100%}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.cards .card{margin:0;min-width:0}.card h2{font-size:19px;margin:8px 0}.meta{color:var(--muted);font-size:13px}.btn{display:inline-block;background:#ede9fe;color:#5b21b6;padding:7px 12px;border-radius:8px;text-decoration:none;font-size:13px}.shot{margin:18px 0;border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden}.shot figcaption{padding:12px 16px}.shot img{display:block;width:100%;height:auto}.shot small{display:block;color:var(--muted)}.filter{display:flex;gap:10px;margin:18px 0}.filter input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit}.filter select{max-width:40%;font:inherit;border:1px solid var(--line);border-radius:8px}.card[hidden],section[hidden],figure[hidden]{display:none!important}.flow{width:100%;background:white;border:1px solid var(--line);border-radius:12px}a:focus-visible,button:focus-visible{outline:3px solid #c4b5fd;outline-offset:3px}@media(max-width:950px){.cards{grid-template-columns:1fr}}@media print{.sidebar,.quick,.filter{display:none}.main{width:100%;margin:0;padding:0}.hero{background:#fff;color:#201a2c;box-shadow:none}.hero h1,.hero p{color:#201a2c}.shot{break-inside:avoid}}
+.doc h1{display:block;font-size:28px}.doc h2:first-child{margin-top:0}.doc h3[id]{scroll-margin-top:20px}.sidebar a.page{padding-block:5px}.table-wrap{overflow:auto}.doc table{min-width:620px}.review{padding:12px 16px;background:#fff7e6;border-left:4px solid #faad14;margin-bottom:20px}.cards .card h3{margin:0 0 8px}.cards .card p{margin:8px 0}.flow-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.flow-line a{padding:10px 14px;background:#ede9fe;border-radius:8px;text-decoration:none}.flow-line span{color:#71697d}.hero h1{font-size:28px}.doc h2 a{font-size:13px}.doc h3 a{font-size:13px}.doc ul{margin-bottom:18px}.sidebar .group{font-size:12px}.prototype-shot{margin:12px 0 20px;border:1px solid #e5e1ee;border-radius:6px;background:#fff}.prototype-shot summary{padding:10px 14px;cursor:pointer;color:#5b21b6;font-weight:500}.prototype-shot .shot-content{padding:0 14px 14px}.prototype-shot img{display:block;max-width:100%;height:auto}
+.doc img{max-width:100%;height:auto}.doc pre{white-space:pre-wrap;overflow-wrap:anywhere}.sidebar nav{display:grid}.doc table{width:100%;min-width:0}</style><aside class="sidebar"><h2>W18全部场景核对</h2><nav><a href="development-spec.html#W18">返回W18方案</a><a href="#case-1">场景1</a><a href="#case-2">场景2</a><a href="#case-3">场景3</a><a href="#case-4">场景4</a><a href="#case-5">场景5</a><a href="#case-6">场景6</a><a href="#case-7">场景7</a><a href="#case-8">场景8</a><a href="#case-9">场景9</a><a href="#case-10">场景10</a><a href="#case-11">场景11</a><a href="#case-12">场景12</a><a href="#case-13">场景13</a><a href="#case-14">场景14</a><a href="#case-15">场景15</a><a href="#case-16">场景16</a><a href="#case-17">场景17</a><a href="#case-18">场景18</a><a href="#case-19">场景19</a><a href="#case-20">场景20</a><a href="#case-21">场景21</a><a href="#case-22">场景22</a></nav></aside><main class="main"><article class="doc"><h1>W18逐项核对清单</h1>
+<p>2026-12-08。本清单仅对应本轮W18方案、共用B05回款明细、原型与截图；不代表QA2全部功能验收。</p>
+<h2>先纠正此前的错误结论</h2>
+<p>“长期伙伴普通充值＋其他收入”的其他收入单号，在原窗口充值原型longterm-recharge-window.js第59行及2026-10-28历史截图中，确实已独立一行。此前我说“原来没有、应全部搬进备注”是不完整核对导致的错误。本轮保留原行，不作为新增改动。</p>
+<h2>全部22个业务场景</h2>
+<p>“本期修改”仅指标题标明的内导增量；其余场景仅为梳理整体详情页逻辑而展示，本期不改动。QA2存量整改另列开发问题，不并入本期新增需求。</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>场景</th>
+<th>核对与处理</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>长期伙伴普通充值（为梳理整体详情页逻辑而展示，本期不改动）</td>
+<td>通用字段、人工备注；不增加订单平账区。</td>
+<td>本地已核对</td>
+</tr>
+<tr>
+<td>2</td>
+<td>长期伙伴普通充值＋其他收入（为梳理整体详情页逻辑而展示，本期不改动）</td>
+<td>保留原“其他收入充值记录单号”独立行，非本次新增；已查历史原型及2026-10-28截图。</td>
+<td>本地已核对</td>
+</tr>
+<tr>
+<td>3</td>
+<td>待认领款全额充值长期伙伴（为梳理整体详情页逻辑而展示，本期不改动）</td>
+<td>来源、转出关联已放回原备注区，保留查看／复制。</td>
+<td>本地已核对</td>
+</tr>
+<tr>
+<td>4</td>
+<td>待认领款250元：伙伴200元＋其他收入50元（为梳理整体详情页逻辑而展示，本期不改动）</td>
+<td>备注内显示来源、转出；原其他收入单号独立行保留。</td>
+<td>本地已核对</td>
+</tr>
+<tr>
+<td>5</td>
+<td>待认领入款尚未使用（为梳理整体详情页逻辑而展示，本期不改动）</td>
+<td>使用状态与充值状态配对，售票员与窗口配对；没有使用结果关联。</td>
+<td>本地已核对</td>
+</tr>
+<tr>
+<td>6</td>
+<td>原待认领250元已使用（为梳理整体详情页逻辑而展示，本期不改动）</td>
+<td>已使用状态保留；转出、客户充值、其他收入关联放原备注区。</td>
+<td>本地已核对</td>
+</tr>
+<tr>
+<td>7</td>
+<td>调账－认领款转出－250元（为梳理整体详情页逻辑而展示，本期不改动）</td>
+<td>备注内关联来源、客户充值及其他收入，不关联自身。</td>
+<td>本地已核对</td>
+</tr>
+<tr>
+<td>8</td>
+<td>其他收入50元及相互关联（为梳理整体详情页逻辑而展示，本期不改动）</td>
+<td>标题为其他收入详情；关联放备注内，不拆成独立字段行，不额外显示“—”。</td>
+<td>本地已核对</td>
+</tr>
+<tr>
+<td>9</td>
+<td>待认领款80元全部计其他收入（为梳理整体详情页逻辑而展示，本期不改动）</td>
+<td>只有来源及转出关联；不生成零元伙伴充值、不虚构客户充值关联。</td>
+<td>本地已核对</td>
+</tr>
+<tr>
+<td>10</td>
+<td>仅门票订单，无退款（为梳理整体详情页逻辑而展示，本期不改动）</td>
+<td>按原方案显示平账、订单及消费汇总、售后及退款汇总，单号可查看／复制。</td>
+<td>本地已核对</td>
+</tr>
+<tr>
+<td>11</td>
+<td>仅门票订单，回款前退款（为梳理整体详情页逻辑而展示，本期不改动）</td>
+<td>恢复原方案门票退款汇总及售后单，QA2缺失列为开发整改问题。</td>
+<td>本地已核对</td>
+</tr>
+<tr>
+<td>12</td>
+<td>仅内导，押金直接结清（本期修改：增加内导回款明细）</td>
+<td>内导逐单文字展示：200＋0－0＝200；订单号打开W05并保留原充值详情。</td>
+<td>本地已核对</td>
+</tr>
+<tr>
+<td>13</td>
+<td>仅内导，结账补收（本期修改：增加内导回款明细）</td>
+<td>内导逐单文字展示：200＋50－0＝250；同一订单只计1笔。</td>
+<td>本地已核对</td>
+</tr>
+<tr>
+<td>14</td>
+<td>仅内导，结账退款（本期修改：增加内导回款明细）</td>
+<td>内导逐单文字展示：200＋0－50＝150；退款交易在订单内，不单列内导退款单区。</td>
+<td>本地已核对</td>
+</tr>
+<tr>
+<td>15</td>
+<td>多笔内导，不同结账分支（本期修改：增加内导回款明细）</td>
+<td>3单分别200、250、150，平帐600；逐单列出押金、补收、退款及回款金额。</td>
+<td>本地已核对</td>
+</tr>
+<tr>
+<td>16</td>
+<td>门票＋内导，无退款（本期修改：增加内导回款明细）</td>
+<td>门票150＋内导200＝350；原门票区域不重排，内导与门票一样逐单文字展示。</td>
+<td>本地已核对</td>
+</tr>
+<tr>
+<td>17</td>
+<td>门票＋内导，回款前退款（本期修改：增加内导回款明细）</td>
+<td>门票净回款150＋内导净回款150＝300；门票保留原售后汇总，内导退款从内导订单查看。</td>
+<td>本地已核对</td>
+</tr>
+<tr>
+<td>18</td>
+<td>回款350元，超收50元（本期修改：增加内导回款明细）</td>
+<td>回款350，其他收入50；差额沿原其他收入显示与关联，不摊到订单。</td>
+<td>本地已核对</td>
+</tr>
+<tr>
+<td>19</td>
+<td>待认领款400元：回款350元＋其他收入50元（本期修改：增加内导回款明细）</td>
+<td>来源400，回款350，其他收入50，转出－400；来源金额不写入单号关联行。</td>
+<td>本地已核对</td>
+</tr>
+<tr>
+<td>20</td>
+<td>客户／负责人不同，人工确认后回款（本期修改：增加内导回款明细）</td>
+<td>两位负责人保留在原对接负责人字段；不增加人工确认标记、人、时间行。</td>
+<td>本地已核对</td>
+</tr>
+<tr>
+<td>21</td>
+<td>门票已回款后退款调账（为梳理整体详情页逻辑而展示，本期不改动）</td>
+<td>沿用原门票退款调账页；已核实QA2后台RG7LPZT0002NT，金额−0.01，关联原订单及售后单。</td>
+<td>沿用／范围说明</td>
+</tr>
+<tr>
+<td>22</td>
+<td>临客订单迁移长期伙伴（本期修改：增加内导迁移关联，按W16执行）</td>
+<td>本期在原调账－往来详情中增加内导订单笔数、可查看的订单号及各单净迁移金额；混合迁移分门票、内导展示，账户及分笔流水按W16执行。</td>
+<td>本期修改，本地详情已核对</td>
+</tr>
+</tbody></table>
+<h2>方案、原型、截图一致性</h2>
+<p>按原方案调整后，20个详情案例已重新打开并重拍；截图和字段位置以W18-original-baseline-checks-20261208.json为本轮证据。既有链接核验及内导详情核验为前轮记录，不作为本轮全量重跑声明。门票退款调账沿用原页；内导迁移详情为本期修改，本轮补齐仅内导及混合迁移成功详情，并核对后台同笔展示。</p>
+<h2>本次执行基线</h2>
+<p>按用户本次确认执行原方案；QA2偏差进入开发整改清单，不再用QA2实现反推设计。<a href="qa/R12-充值详情开发整改对照.html">查看开发整改对照</a>。</p>
+<p>原备注区保留来源、转出、目标关联；原其他收入独立行保留。门票保留消费／退款／售后汇总，内导与门票一样逐单文字展示，订单号打开W05。人工确认人、时间按本轮决定不增加显示。</p>
+<h2>原有依据</h2>
+<ul>
+<li>原窗口充值详情：longterm-recharge-window.js第59行。</li>
+</ul>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="../2026-v3.2-partner-management-supplement-20261011/assets/prototype-screenshots/current-20261028/W13-LATEST-01.png"><img src="../2026-v3.2-partner-management-supplement-20261011/assets/prototype-screenshots/current-20261028/W13-LATEST-01.png" alt="原方案2026-10-28窗口充值详情，其他收入单号独立一行"></a></div></details>
+<h2>全部截图与原型入口</h2>
+<p>以下均是本地原型虚拟案例截图，不是QA2截图。</p>
+<h3 id="case-1">1. 长期伙伴普通充值（为梳理整体详情页逻辑而展示，本期不改动）</h3>
+<p>通用字段、人工备注；不增加订单平账区。</p>
+<p><a href="prototype/index.html?area=partner&partnerPage=account">原型操作入口</a> · <a href="assets/page-screenshots/W18-long-plain-20261208.jpg">单独查看截图</a></p>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-long-plain-20261208.jpg"><img src="assets/page-screenshots/W18-long-plain-20261208.jpg" alt="长期伙伴普通充值"></a></div></details>
+<h3 id="case-2">2. 长期伙伴普通充值＋其他收入（为梳理整体详情页逻辑而展示，本期不改动）</h3>
+<p>保留原“其他收入充值记录单号”独立行，非本次新增；已查历史原型及2026-10-28截图。</p>
+<p><a href="prototype/index.html?area=partner&partnerPage=account">原型操作入口</a> · <a href="assets/page-screenshots/W18-long-extra-20261208.jpg">单独查看截图</a></p>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-long-extra-20261208.jpg"><img src="assets/page-screenshots/W18-long-extra-20261208.jpg" alt="长期伙伴普通充值＋其他收入"></a></div></details>
+<h3 id="case-3">3. 待认领款全额充值长期伙伴（为梳理整体详情页逻辑而展示，本期不改动）</h3>
+<p>来源、转出关联已放回原备注区，保留查看／复制。</p>
+<p><a href="prototype/index.html?area=partner&partnerPage=account">原型操作入口</a> · <a href="assets/page-screenshots/W18-long-claim-20261208.jpg">单独查看截图</a></p>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-long-claim-20261208.jpg"><img src="assets/page-screenshots/W18-long-claim-20261208.jpg" alt="待认领款全额充值长期伙伴"></a></div></details>
+<h3 id="case-4">4. 待认领款250元：伙伴200元＋其他收入50元（为梳理整体详情页逻辑而展示，本期不改动）</h3>
+<p>备注内显示来源、转出；原其他收入单号独立行保留。</p>
+<p><a href="prototype/index.html?area=partner&partnerPage=account">原型操作入口</a> · <a href="assets/page-screenshots/W18-long-split-20261209.jpg">单独查看截图</a></p>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-long-split-20261209.jpg"><img src="assets/page-screenshots/W18-long-split-20261209.jpg" alt="待认领款250元：伙伴200元＋其他收入50元"></a></div></details>
+<h3 id="case-5">5. 待认领入款尚未使用（为梳理整体详情页逻辑而展示，本期不改动）</h3>
+<p>使用状态与充值状态配对，售票员与窗口配对；没有使用结果关联。</p>
+<p><a href="prototype/index.html?area=partner&partnerPage=account">原型操作入口</a> · <a href="assets/page-screenshots/W18-source-unused-20261208.jpg">单独查看截图</a></p>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-source-unused-20261208.jpg"><img src="assets/page-screenshots/W18-source-unused-20261208.jpg" alt="待认领入款尚未使用"></a></div></details>
+<h3 id="case-6">6. 原待认领250元已使用（为梳理整体详情页逻辑而展示，本期不改动）</h3>
+<p>已使用状态保留；转出、客户充值、其他收入关联放原备注区。</p>
+<p><a href="prototype/index.html?area=partner&partnerPage=account">原型操作入口</a> · <a href="assets/page-screenshots/W18-source-used-20261209.jpg">单独查看截图</a></p>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-source-used-20261209.jpg"><img src="assets/page-screenshots/W18-source-used-20261209.jpg" alt="原待认领250元已使用"></a></div></details>
+<h3 id="case-7">7. 调账－认领款转出－250元（为梳理整体详情页逻辑而展示，本期不改动）</h3>
+<p>备注内关联来源、客户充值及其他收入，不关联自身。</p>
+<p><a href="prototype/index.html?area=partner&partnerPage=account">原型操作入口</a> · <a href="assets/page-screenshots/W18-claim-transfer-20261209.jpg">单独查看截图</a></p>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-claim-transfer-20261209.jpg"><img src="assets/page-screenshots/W18-claim-transfer-20261209.jpg" alt="调账－认领款转出－250元"></a></div></details>
+<h3 id="case-8">8. 其他收入50元及相互关联（为梳理整体详情页逻辑而展示，本期不改动）</h3>
+<p>标题为其他收入详情；关联放备注内，不拆成独立字段行，不额外显示“—”。</p>
+<p><a href="prototype/index.html?area=partner&partnerPage=account">原型操作入口</a> · <a href="assets/page-screenshots/W18-income-linked-20261209.jpg">单独查看截图</a></p>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-income-linked-20261209.jpg"><img src="assets/page-screenshots/W18-income-linked-20261209.jpg" alt="其他收入50元及相互关联"></a></div></details>
+<h3 id="case-9">9. 待认领款80元全部计其他收入（为梳理整体详情页逻辑而展示，本期不改动）</h3>
+<p>只有来源及转出关联；不生成零元伙伴充值、不虚构客户充值关联。</p>
+<p><a href="prototype/index.html?area=partner&partnerPage=account">原型操作入口</a> · <a href="assets/page-screenshots/W18-income-all-20261208.jpg">单独查看截图</a></p>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-income-all-20261208.jpg"><img src="assets/page-screenshots/W18-income-all-20261208.jpg" alt="待认领款80元全部计其他收入"></a></div></details>
+<h3 id="case-10">10. 仅门票订单，无退款（为梳理整体详情页逻辑而展示，本期不改动）</h3>
+<p>按原方案显示平账、订单及消费汇总、售后及退款汇总，单号可查看／复制。</p>
+<p><a href="prototype/index.html?area=partner&partnerPage=account">原型操作入口</a> · <a href="assets/page-screenshots/W18-ticket-20261208.jpg">单独查看截图</a></p>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-ticket-20261208.jpg"><img src="assets/page-screenshots/W18-ticket-20261208.jpg" alt="仅门票订单，无退款"></a></div></details>
+<h3 id="case-11">11. 仅门票订单，回款前退款（为梳理整体详情页逻辑而展示，本期不改动）</h3>
+<p>恢复原方案门票退款汇总及售后单，QA2缺失列为开发整改问题。</p>
+<p><a href="prototype/index.html?area=partner&partnerPage=account">原型操作入口</a> · <a href="assets/page-screenshots/W18-ticket-refund-20261208.jpg">单独查看截图</a></p>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-ticket-refund-20261208.jpg"><img src="assets/page-screenshots/W18-ticket-refund-20261208.jpg" alt="仅门票订单，回款前退款"></a></div></details>
+<h3 id="case-12">12. 仅内导，押金直接结清（本期修改：增加内导回款明细）</h3>
+<p>内导逐单文字展示：200＋0－0＝200；订单号打开W05并保留原充值详情。</p>
+<p><a href="prototype/index.html?area=partner&partnerPage=account">原型操作入口</a> · <a href="assets/page-screenshots/W18-guide-plain-20261208.jpg">单独查看截图</a></p>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-guide-plain-20261208.jpg"><img src="assets/page-screenshots/W18-guide-plain-20261208.jpg" alt="仅内导，押金直接结清"></a></div></details>
+<h3 id="case-13">13. 仅内导，结账补收（本期修改：增加内导回款明细）</h3>
+<p>内导逐单文字展示：200＋50－0＝250；同一订单只计1笔。</p>
+<p><a href="prototype/index.html?area=partner&partnerPage=account">原型操作入口</a> · <a href="assets/page-screenshots/W18-guide-supplement-20261208.jpg">单独查看截图</a></p>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-guide-supplement-20261208.jpg"><img src="assets/page-screenshots/W18-guide-supplement-20261208.jpg" alt="仅内导，结账补收"></a></div></details>
+<h3 id="case-14">14. 仅内导，结账退款（本期修改：增加内导回款明细）</h3>
+<p>内导逐单文字展示：200＋0－50＝150；退款交易在订单内，不单列内导退款单区。</p>
+<p><a href="prototype/index.html?area=partner&partnerPage=account">原型操作入口</a> · <a href="assets/page-screenshots/W18-guide-refund-20261208.jpg">单独查看截图</a></p>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-guide-refund-20261208.jpg"><img src="assets/page-screenshots/W18-guide-refund-20261208.jpg" alt="仅内导，结账退款"></a></div></details>
+<h3 id="case-15">15. 多笔内导，不同结账分支（本期修改：增加内导回款明细）</h3>
+<p>3单分别200、250、150，平帐600；逐单列出押金、补收、退款及回款金额。</p>
+<p><a href="prototype/index.html?area=partner&partnerPage=account">原型操作入口</a> · <a href="assets/page-screenshots/W18-guide-multi-20261208.jpg">单独查看截图</a></p>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-guide-multi-20261208.jpg"><img src="assets/page-screenshots/W18-guide-multi-20261208.jpg" alt="多笔内导，不同结账分支"></a></div></details>
+<h3 id="case-16">16. 门票＋内导，无退款（本期修改：增加内导回款明细）</h3>
+<p>门票150＋内导200＝350；原门票区域不重排，内导与门票一样逐单文字展示。</p>
+<p><a href="prototype/index.html?area=partner&partnerPage=account">原型操作入口</a> · <a href="assets/page-screenshots/W18-mixed-20261208.jpg">单独查看截图</a></p>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-mixed-20261208.jpg"><img src="assets/page-screenshots/W18-mixed-20261208.jpg" alt="门票＋内导，无退款"></a></div></details>
+<h3 id="case-17">17. 门票＋内导，回款前退款（本期修改：增加内导回款明细）</h3>
+<p>门票净回款150＋内导净回款150＝300；门票保留原售后汇总，内导退款从内导订单查看。</p>
+<p><a href="prototype/index.html?area=partner&partnerPage=account">原型操作入口</a> · <a href="assets/page-screenshots/W18-mixed-refund-20261208.jpg">单独查看截图</a></p>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-mixed-refund-20261208.jpg"><img src="assets/page-screenshots/W18-mixed-refund-20261208.jpg" alt="门票＋内导，回款前退款"></a></div></details>
+<h3 id="case-18">18. 回款350元，超收50元（本期修改：增加内导回款明细）</h3>
+<p>回款350，其他收入50；差额沿原其他收入显示与关联，不摊到订单。</p>
+<p><a href="prototype/index.html?area=partner&partnerPage=account">原型操作入口</a> · <a href="assets/page-screenshots/W18-repay-extra-20261208.jpg">单独查看截图</a></p>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-repay-extra-20261208.jpg"><img src="assets/page-screenshots/W18-repay-extra-20261208.jpg" alt="回款350元，超收50元"></a></div></details>
+<h3 id="case-19">19. 待认领款400元：回款350元＋其他收入50元（本期修改：增加内导回款明细）</h3>
+<p>来源400，回款350，其他收入50，转出－400；来源金额不写入单号关联行。</p>
+<p><a href="prototype/index.html?area=partner&partnerPage=account">原型操作入口</a> · <a href="assets/page-screenshots/W18-repay-claim-20261208.jpg">单独查看截图</a></p>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-repay-claim-20261208.jpg"><img src="assets/page-screenshots/W18-repay-claim-20261208.jpg" alt="待认领款400元：回款350元＋其他收入50元"></a></div></details>
+<h3 id="case-20">20. 客户／负责人不同，人工确认后回款（本期修改：增加内导回款明细）</h3>
+<p>两位负责人保留在原对接负责人字段；不增加人工确认标记、人、时间行。</p>
+<p><a href="prototype/index.html?area=partner&partnerPage=account">原型操作入口</a> · <a href="assets/page-screenshots/W18-mismatch-20261208.jpg">单独查看截图</a></p>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-mismatch-20261208.jpg"><img src="assets/page-screenshots/W18-mismatch-20261208.jpg" alt="客户／负责人不同，人工确认后回款"></a></div></details>
+<h3 id="case-21">21. 门票已回款后退款调账（为梳理整体详情页逻辑而展示，本期不改动）</h3>
+<p>沿用原门票退款调账页；已核实QA2后台RG7LPZT0002NT，金额−0.01，关联原订单及售后单。</p>
+<p>沿用原页面，无本次重绘截图；不是未生成截图却宣称已验收。</p>
+<h3 id="case-22">22. 临客订单迁移长期伙伴（本期修改：增加内导迁移关联，按W16执行）</h3>
+<p>按原PRD8.1.5保留调账原因、调整金额、目标伙伴、门票订单及售后汇总；增加内导笔数、订单号、净迁移金额及押金／补收／退款构成，逐单文字展示。</p>
+<p><a href="prototype/index.html?area=partner&partnerPage=account">仅内导迁移成功</a> · <a href="prototype/index.html?area=partner&partnerPage=account">混合迁移成功</a> · <a href="prototype/admin/index.html#/recharge?tab=account">后台同笔详情</a></p>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-migration-20261208.jpg"><img src="assets/page-screenshots/W18-migration-20261208.jpg" alt="仅内导迁移成功详情"></a></div></details>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-migration-mixed-20261208.jpg"><img src="assets/page-screenshots/W18-migration-mixed-20261208.jpg" alt="售票窗口详情截图"></a></div></details>
+<details class="prototype-shot"><summary>查看对应截图</summary><div class="shot-content"><a href="assets/page-screenshots/B05-migration-mixed-20261208.jpg"><img src="assets/page-screenshots/B05-migration-mixed-20261208.jpg" alt="后台详情截图（同一笔记录）"></a></div></details>
+<p>本地原型展示核对，不代表真实系统迁移验收；核验记录见W18-migration-detail-checks-20261208.json。</p>
+<h2>不生成回款充值详情的四类边界</h2>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>核对结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>内导直接退单、押金全部返还</td>
+<td>回款标识为空，无本单回款充值详情</td>
+</tr>
+<tr>
+<td>内导零元结账、押金全部返还</td>
+<td>回款标识为空，无本单回款充值详情</td>
+</tr>
+<tr>
+<td>内导尚未结账</td>
+<td>待回款列表展示状态，不可勾选，不生成回款成功详情</td>
+</tr>
+<tr>
+<td>取消或支付未成功</td>
+<td>沿原处理，不伪造本次成功回款详情</td>
+</tr>
+</tbody></table>
+<h2>QA2实际读取样本</h2>
+<p>以下是本轮及本聊天前轮实际读取的页面文本，不代表查过数据库。</p>
+<h3>partner-claim</h3>
+<pre><code class="language-text">充值详情
+充值记录单号	RG3618938945594474500	合作类型	企业
+合作伙伴名称	QA2-W10预付伙伴1105	账户号	A3606358539707891713
+处理操作	充值	账户类型	预付款
+金额	200.00 元	支付时间	2026-11-14 00:00:00
+客户/付款人	-	支付方式	现金
+收款资源	-	柜台号/POS编号	-
+申请人	YST售票窗口	对接负责人	管理员
+申请时间	2026-11-14 01:52:52	完成时间	2026-11-14 01:52:52
+充值状态	充值成功	售票员	YST售票窗口
+售票窗口	YST团队售票窗口
+备注说明	
+QA-PM-R01-20261114-CLAIM250-C200-I50
+
+来源充值记录单号	
+RG3618935973477105666
+复制
+
+调账-认领款转出记录单号	
+RG3618938945594474498
+复制
+
+其他收入充值记录单号	
+RG3618938945594474502
+复制
+
+充值相关资料	-
+关 闭
+</code></pre>
+<h3>source-used</h3>
+<pre><code class="language-text">充值详情
+充值记录单号	RG3618935973477105666	合作类型	待认领客户
+合作伙伴名称	待认领客户	账户号	A3597284940257984512
+处理操作	充值	账户类型	预付款
+金额	250.00 元	支付时间	2026-11-13 00:00:00
+客户/付款人	QA跨日250	支付方式	现金
+收款资源	-	柜台号/POS编号	-
+申请人	YST售票窗口	对接负责人	管理员
+申请时间	2026-11-14 01:49:59	完成时间	2026-11-14 01:49:59
+充值状态	充值成功	使用状态	已使用
+售票员	YST售票窗口	售票窗口	YST团队售票窗口
+备注说明	
+QA-PM-R01-20261114-SOURCE250-PAID1113
+
+调账-认领款转出记录单号	
+RG3618938945594474498
+复制
+
+客户充值记录单号	
+RG3618938945594474500
+复制
+
+其他收入充值记录单号	
+RG3618938945594474502
+复制
+
+充值相关资料	-
+关 闭
+</code></pre>
+<h3>transfer</h3>
+<pre><code class="language-text">充值详情
+充值记录单号	RG3618938945594474498	合作类型	待认领客户
+合作伙伴名称	待认领客户	账户号	A3597284940257984512
+处理操作	调账-认领款转出	账户类型	预付款
+金额	-250.00 元	支付时间	2026-11-14 00:00:00
+客户/付款人	-	支付方式	现金
+收款资源	-	柜台号/POS编号	-
+申请人	YST售票窗口	对接负责人	管理员
+申请时间	2026-11-14 01:52:52	完成时间	2026-11-14 01:52:52
+充值状态	充值成功	售票员	YST售票窗口
+售票窗口	YST团队售票窗口
+备注说明	
+QA-PM-R01-20261114-CLAIM250-C200-I50
+
+来源充值记录单号	
+RG3618935973477105666
+复制
+
+客户充值记录单号	
+RG3618938945594474500
+复制
+
+其他收入充值记录单号	
+RG3618938945594474502
+复制
+
+充值相关资料	-
+关 闭
+</code></pre>
+<h3>income</h3>
+<pre><code class="language-text">其他收入详情
+充值记录单号	RG3618938945594474502	合作类型	企业
+合作伙伴名称	QA2-W10预付伙伴1105	账户号	-
+处理操作	其他收入	账户类型	-
+金额	50.00 元	支付时间	2026-11-14 00:00:00
+客户/付款人	-	支付方式	现金
+收款资源	-	柜台号/POS编号	-
+申请人	YST售票窗口	对接负责人	管理员
+申请时间	2026-11-14 01:52:52	完成时间	2026-11-14 01:52:52
+充值状态	充值成功	售票员	YST售票窗口
+售票窗口	YST团队售票窗口
+备注说明	
+QA-PM-R01-20261114-CLAIM250-C200-I50
+来源充值记录单号：
+RG3618935973477105666
+复制
+调账-认领款转出记录单号：
+RG3618938945594474498
+复制
+来源客户充值记录单号：
+RG3618938945594474500
+复制
+
+充值相关资料	-
+关 闭
+</code></pre>
+<h3>repayment</h3>
+<pre><code class="language-text">充值详情
+充值记录单号	RG3639024703755730946	合作类型	公共临时客户
+合作伙伴名称	公共临时客户	账户号	A3490567389621141505
+处理操作	充值	账户类型	挂帐
+金额	0.02 元	支付时间	2026-11-27 00:00:00
+客户/付款人	-	支付方式	现金
+收款资源	-	柜台号/POS编号	-
+申请人	YST售票窗口	对接负责人	张悦轩
+申请时间	2026-11-27 14:38:36	完成时间	2026-11-27 14:38:36
+充值状态	充值成功	售票员	YST售票窗口
+售票窗口	YST团队售票窗口
+备注说明	
+QA-PM1127-R10-双负责人回款与公司收入审计
+
+其他收入充值记录单号	
+RG3639024703755730948
+复制
+
+充值相关资料	-
+挂帐回款处理结果	
+本次平帐金额：0.02 元；关联订单：2 笔
+DD261127143417001001s　0.01 元
+DD261127143606001001s　0.01 元
+其他收入：0.01 元；
+RG3639024703755730948
+关 闭
+</code></pre>
+<h3>ticket-refund</h3>
+<pre><code class="language-text">充值详情
+充值记录单号	RG3618997391509438466	合作类型	公共临时客户
+合作伙伴名称	公共临时客户	账户号	A3490567389621141505
+处理操作	充值	账户类型	挂帐
+金额	0.01 元	支付时间	2026-11-13 00:00:00
+客户/付款人	-	支付方式	现金
+收款资源	-	柜台号/POS编号	-
+申请人	YST售票窗口	对接负责人	-
+申请时间	2026-11-14 02:49:34	完成时间	2026-11-14 02:49:34
+充值状态	充值成功	售票员	YST售票窗口
+售票窗口	YST团队售票窗口
+备注说明	
+QA-PM1114-K-PARTIAL-CASH-PREV
+
+其他收入充值记录单号	
+RG3618997391509438468
+复制
+
+充值相关资料	-
+挂帐回款处理结果	
+本次平帐金额：0.01 元；关联订单：1 笔
+DD261114024642001001s　0.01 元
+其他收入：0.01 元；
+RG3618997391509438468
+关 闭
+</code></pre>
+<h3>migration</h3>
+<pre><code class="language-text">充值详情
+充值记录单号	RG3639031146206674952	合作类型	公共临时客户
+合作伙伴名称	公共临时客户	账户号	A3490567389621141505
+处理操作	调账-往来	账户类型	挂帐
+金额	0.02 元	支付时间	-
+客户/付款人	-	支付方式	-
+收款资源	-	柜台号/POS编号	-
+申请人	YST售票窗口	对接负责人	-
+申请时间	2026-11-27 14:44:51	完成时间	2026-11-27 14:44:51
+充值状态	充值成功	售票员	YST售票窗口
+售票窗口	YST团队售票窗口
+备注说明	
+临时客户转合作伙伴-QA-PM1127-R10-迁移目标CD 往来调账，订单号：DD261127143715001001s、DD261127143912001001s；售后单号：LYAS3639028826832437248
+
+充值相关资料	-
+调账-往来处理结果	
+调整金额：+0.02 元；目标合作伙伴：QA-PM1127-R10-迁移目标CD
+关联订单：2 笔
+DD261127143715001001s
+DD261127143912001001s
+关联售后单：1 笔
+LYAS3639028826832437248
+关 闭
+</code></pre>
+<h3>income-all</h3>
+<pre><code class="language-text">其他收入详情
+充值记录单号	RG3618938138140622852	合作类型	企业
+合作伙伴名称	QA2-W10预付伙伴1105	账户号	-
+处理操作	其他收入	账户类型	-
+金额	100.00 元	支付时间	2026-11-14 00:00:00
+客户/付款人	-	支付方式	现金
+收款资源	-	柜台号/POS编号	-
+申请人	YST售票窗口	对接负责人	管理员
+申请时间	2026-11-14 01:52:04	完成时间	2026-11-14 01:52:04
+充值状态	充值成功	售票员	YST售票窗口
+售票窗口	YST团队售票窗口
+备注说明	
+QA-PM-R01-20261114-CLAIM100-C0-I100
+来源充值记录单号：
+RG3618936695031611394
+复制
+调账-认领款转出记录单号：
+RG3618938138140622850
+复制
+
+充值相关资料	-
+关 闭
+</code></pre>
+</article></main></html>

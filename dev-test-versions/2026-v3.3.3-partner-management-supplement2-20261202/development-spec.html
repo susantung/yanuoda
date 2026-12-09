@@ -1,0 +1,2738 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>散客合作伙伴内导票｜V3.3.3</title><link rel="stylesheet" href="assets/document.css"></head><body><aside class="sidebar"><h2>散客合作伙伴内导票</h2><div class="group">V3.3.3</div><nav><a href="../index.html">返回版本迭代目录</a><div class="group">方案目录</div><a href="#section-1">项目背景与产品目标</a><a href="#section-2">共用业务规则</a><a href="#section-3">核心业务流程</a><a href="#section-3-5">总体信息架构</a><a href="#section-3-6">页面清单与本期范围</a><div class="group">售票窗口页面</div><a href="#W01">W01 内导导游开单页：长期伙伴/临客</a><a href="#W02">W02 选择合作伙伴弹窗</a><a href="#W03">W03 开单支付订单确认弹窗</a><a href="#W04">W04 内导订单记录列表</a><a href="#W05">W05 内导详情页弹窗</a><a href="#W06">W06 固定收费结账确认</a><a href="#W07">W07 计时结账信息</a><a href="#W08">W08 补收支付订单确认</a><a href="#W09">W09 结账退款弹窗</a><a href="#W10">W10 结账前退单弹窗</a><a href="#W11">W11 公共临时客户回款列表</a><a href="#W12">W12 公共临时客户回款弹窗</a><a href="#W13">W13 多订单客户/负责人不一致确认</a><a href="#W14">W14 待认领款回款：三个弹窗</a><a href="#W15">W15 临时客户转伙伴：确认迁移订单</a><a href="#W16">W16 临时客户转伙伴：目标方式及表单</a><a href="#W17">W17 账户充值记录列表</a><a href="#W18">W18 账户充值记录详情</a><a href="#W19">W19 售票窗口合作伙伴充值报表（本期不新增统计规则）</a><div class="group">后台页面</div><a href="#B01">B01 支付配置列表</a><a href="#B02">B02 配置支付方式弹窗</a><a href="#B03">B03 合作伙伴资金流水</a><a href="#B04">B04 后台账户充值记录列表</a><a href="#B05">B05 后台账户充值详情</a><a href="#B06">B06 合作伙伴对帐单：按日</a><a href="#B07">B07 合作伙伴对帐单：按月</a><div class="group">业务边界与来源</div><a href="#section-6">复用和保护范围</a><a href="#section-7">方案来源</a><div class="group">原型与文件</div><a href="prototype-center.html">可操作原型中心 ↗</a><a href="01-增补方案.md" download>下载方案 Markdown</a></nav></aside><main class="main"><header class="hero"><div class="eyebrow">V3.3.3</div><h1>散客合作伙伴内导票</h1></header><article class="doc">
+<h2 id="section-1">1. 项目背景与产品目标</h2>
+<h3 id="section-1-1">1.1 业务背景</h3>
+<p>原内导业务按散客、团队进行开单、结账及退单；原散客合作伙伴业务已具备伙伴档案、挂帐／预付款账户、门票消费、临客回款、待认领款认领及订单迁移能力。本次将长期合作伙伴和临时客户纳入内导业务，使内导押金、补收、退款能关联实际伙伴账户，并接入原有回款和对帐链路。</p>
+<p>内导一张订单可能包含开单押金、补收和退款多笔交易。账户资金必须逐笔记录；临客回款与迁移则按所选订单处理，同时保留订单与各笔资金记录的对应关系。</p>
+<h3 id="section-1-2">1.2 产品定位</h3>
+<p>在现有票务售票窗口及管理后台上扩展合作伙伴内导业务，复用同一伙伴档案、账户、支付配置、资金流水、充值记录与对帐单。内导订单承担业务明细，伙伴账户承担实际资金往来，回款记录承担实际充值收款及其关联结果。</p>
+<h3 id="section-1-3">1.3 产品目标</h3>
+<ul>
+<li>售票员可为长期合作伙伴或临客开立内导订单，按实际账户处理押金、补收及退款。</li>
+<li>临客门票与内导可统一回款、使用待认领款，或一同迁移至长期合作伙伴。</li>
+<li>每笔账户消费、退款、充值及调账可追溯对应业务；窗口与后台查看同一记录及关联明细。</li>
+<li>复用原有报表统计范围，防止混合回款重复计入充值、迁移调账被计为实际收款。</li>
+<li>保留原散客、团队内导及原门票业务的收费、交易、报表和打印规则。</li>
+</ul>
+<h3 id="section-1-4">1.4 使用角色与入口</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>使用人员</th>
+<th>入口</th>
+<th>本期涉及的操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>售票员</td>
+<td>售票窗口 → 内导</td>
+<td>内导开单、订单查询与详情查看、结账（含补收或退款）、结账前退单</td>
+</tr>
+<tr>
+<td>售票员</td>
+<td>售票窗口 → 合作伙伴</td>
+<td>临客回款、使用待认领款回款、临客未回款订单迁移至长期合作伙伴，以及充值记录、详情和充值报表查询</td>
+</tr>
+<tr>
+<td>后台操作人员</td>
+<td>管理后台 → 配置中心／合作伙伴管理／报表中心</td>
+<td>配置支付场景及方式，查询资金流水、充值记录及详情、合作伙伴对帐单</td>
+</tr>
+</tbody></table></div>
+<h3 id="section-1-5">1.5 业务边界</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>范围</th>
+<th>本期处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>长期伙伴／临客内导</td>
+<td>新增客户身份、账户关联及开单、补退、回款、迁移的资金处理</td>
+</tr>
+<tr>
+<td>支付配置</td>
+<td>承接长期合作伙伴售票／内导共用场景，区分散客内导与团队内导场景</td>
+</tr>
+<tr>
+<td>原档案、账户与门票业务</td>
+<td>复用既有能力；混合回款和迁移中的门票订单仍沿用门票规则</td>
+</tr>
+<tr>
+<td>临客回款／迁移</td>
+<td>仅已结算、未回款且有正欠款的内导订单可参与；未结账订单不可提交</td>
+</tr>
+<tr>
+<td>订单迁移</td>
+<td>迁移未回款业务归属及账户往来，不转移已充值款项；目标逐笔生成，公共临客按同批净额生成一笔调账</td>
+</tr>
+<tr>
+<td>结账后的内导订单</td>
+<td>不新增结账后退款、退单能力</td>
+</tr>
+<tr>
+<td>原内导报表与打印</td>
+<td>沿用原逻辑与模板，本期不改动</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-2">2. 共用规则</h2>
+<h3 id="section-2-1">2.1 伙伴关联与处理范围</h3>
+<p>本次新增账户处理适用于W01选择“长期合作伙伴”或“临时客户”、并绑定实际扣款账户的内导订单。长期伙伴使用挂帐或预付款，临客只使用公共临客挂帐账户；普通散客、团队沿用各自原处理逻辑。不能靠客户同名、旅行社名称或支付方式反推新增客户归属。</p>
+<p>固定收费、计时收费均在开单成功时按开单押金实际扣账户并生成消费流水；固定收费及计时等额结账不再扣款，补收只扣本次补收金额。</p>
+<p>系统支付记录与账户消费流水分别记录支付和实际账户消费；不能仅因支付记录已成功，就认定新增客户的账户已扣款成功。具体关联及存储由开发及其 Agent 结合现有代码确定。</p>
+<p>正常结账后不可再退单；结账前可直接退单，原订单及原交易不删除。结账退款按W09、结账前退单按W10向原实际扣款账户返还对应退款金额。</p>
+<h3 id="section-2-2">2.2 支付方式及配置</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>开单</th>
+<th>补收</th>
+<th>结账退款/退单</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>长期合作伙伴</td>
+<td>按伙伴后台默认账户，唯一挂帐或预付款；还须在共用场景启用</td>
+<td>唯一原开单方式，不可改</td>
+<td>唯一原开单方式，不可改</td>
+</tr>
+<tr>
+<td>临时客户</td>
+<td>固定挂帐</td>
+<td>固定原挂帐</td>
+<td>固定原挂帐</td>
+</tr>
+<tr>
+<td>原普通散客内导</td>
+<td>按散客内导场景及原业务资格</td>
+<td>复用散客内导候选和原处理</td>
+<td>沿原退款/退单方式规则</td>
+</tr>
+<tr>
+<td>原团队内导</td>
+<td>按团队内导场景及原业务资格</td>
+<td>复用团队内导候选和原处理</td>
+<td>沿原退款/退单方式规则</td>
+</tr>
+</tbody></table></div>
+<p>订单保存开单时的客户、账户及支付快照。之后修改伙伴默认账户不改变已开订单的补退方式；原方式失效或账户限制不足时按对应条件提示，不自动换现金或另一账户。</p>
+<p>后台六场景：散客售票、团队售票、长期合作伙伴售票/内导、合作伙伴充值/回款、散客内导售票、团队内导售票。长期伙伴原场景改名复用，不另造一套；原“内导售票”拆散客/团队。临客固定挂帐，不新增独立配置场景；补收亦不单独配置。</p>
+<p>散客内导上线实际为现金、扫码付、银行卡、微信、支付宝、聚合支付六种；团队内导上述六种加预付款、授信签单共八种，不含挂帐。普通散客账户方式保留原可配能力，上线初值不勾选，不因此自动修改测试站。资源、设备/账号绑定及排序沿支付配置原方案。</p>
+<p>支付配置相关方案改动在本次范围；仅不要求独立支付配置原型与业务原型打通用例数据。不能将此解释为本次不改支付配置。</p>
+<h3 id="section-2-3">2.3 结账、原交易与伙伴流水</h3>
+<p>原内导交易仍分别保存开单、补收、退款、退票。新增长期伙伴／临客按每次实际账户处理分别生成流水，不只保存订单净额。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>原内导交易</th>
+<th>账户与流水处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>固定收费99，直接结账</td>
+<td>开单99；结账不新增收款交易</td>
+<td>开单扣99并生成一笔消费流水；结账不再扣款</td>
+</tr>
+<tr>
+<td>押金200，结算200</td>
+<td>开单200</td>
+<td>开单扣200并生成一笔消费流水；等额结账不再扣款</td>
+</tr>
+<tr>
+<td>押金200，同方式补收50</td>
+<td>开单200、补收50</td>
+<td>开单扣200，补收确认时再扣50，各自生成对应消费流水</td>
+</tr>
+</tbody></table></div>
+<p>结账退款按W09向原扣款账户返还本次退款金额，新增退款返还流水并追溯原押金消费；全退押金后净消费为0。结账前退单按W10向原扣款账户返还对应退款金额，保留原消费并新增退款返还流水。</p>
+<p>挂帐形成欠款，预付款扣对应余额；账户不得串用。流水操作分类、单据类型、筛选项和备注见B03。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>账户校验与成功条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>开单</td>
+<td>按W03重新校验账户状态及余额／额度限制，校验金额为开单押金；开单交易、押金账户扣款及对应消费流水均成功才显示开单成功</td>
+</tr>
+<tr>
+<td>固定收费／计时等额结账</td>
+<td>按原结账逻辑完成，订单更新为“已结算”；不再校验是否足够重复支付押金，不新增账户扣款或消费流水</td>
+</tr>
+<tr>
+<td>补收</td>
+<td>按W08重新校验账户状态及余额／额度限制，只校验补收金额；补收交易、补收账户扣款及对应消费流水均成功才完成结账</td>
+</tr>
+<tr>
+<td>结账退款</td>
+<td>按W09沿用原退款校验；本笔退款交易、实际账户返还及对应退款流水均成功才完成结账，不再按原押金检查扣款余额／额度</td>
+</tr>
+</tbody></table></div>
+<p>取消或失败的处理见对应页面；未知结果先核对原处理结果，重试不可重复扣款或生成流水。具体调用顺序、结果核实与失败恢复由开发及其 Agent 梳理确定。</p>
+<h3 id="section-2-4">2.4 金额、日期与回款</h3>
+<h4>原内导订单金额口径（本期不改动）</h4>
+<p>以下为原内导订单金额逻辑说明，本期沿用，以原系统的计算、取值及展示结果为准，不因接入合作伙伴账户、回款或迁移而调整原计算逻辑。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>计算与处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>订单总金额</td>
+<td>开单金额＋补收金额</td>
+</tr>
+<tr>
+<td>已退款金额</td>
+<td>退款交易金额合计</td>
+</tr>
+<tr>
+<td>订单实收金额</td>
+<td>开单金额＋补收金额－退款金额，与内导订单记录列表一致</td>
+</tr>
+</tbody></table></div>
+<p>长期伙伴／临客在开单成功时扣押金并生成消费流水；补收、退款分别记录，不等到结账才记消费。回款保留原消费、退款交易及流水，不再生成消费。</p>
+<h4>临客回款</h4>
+<ul>
+<li>临客内导订单的应回款金额读取该订单按原系统逻辑计算的实收金额。回款成功后结清对应欠款，订单实收金额不变。</li>
+<li>待回款列表加载已成功扣公共临客挂帐账户、未回款、未迁移且有正欠款的订单。未结账订单可查看、不可勾选，不计入已选笔数及应回款合计；已结算且符合条件的订单才可回款。具体见W11。</li>
+<li>长期伙伴挂帐／预付款消费不进入公共临客回款列表。</li>
+<li>一批门票、内导订单一起回款，共用一笔充值记录，按各单实际回款金额保存关联；各单不重复记录整批金额。</li>
+<li>回款生成充值记录及对应账户增加，更新关联订单回款标识；充值记录、详情、流水及报表读取同一处理结果。具体见W12、W18、W19。</li>
+</ul>
+<h4>日期口径</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>日期规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>资金流水、合作伙伴对帐单</td>
+<td>消费、退款按各笔实际发生日期；充值按原充值日期</td>
+</tr>
+<tr>
+<td>原内导报表</td>
+<td>沿用原统计规则，本期不改动</td>
+</tr>
+<tr>
+<td>内导计费</td>
+<td>使用实际服务结束时间，不以统计日期替代</td>
+</tr>
+</tbody></table></div>
+<p>各笔交易保留真实操作时间；备注按B03规则展示，不添加“业务归开单日”等内部说明。</p>
+<h3 id="section-2-5">2.5 临客内导订单挂帐回款标识</h3>
+<p>按订单维护，开单、结账及回款操作成功时更新；详情和列表只读取，不根据公共临客账户总余额判断。未设置时为空值，界面显示“—”；不保存“—”作为状态值。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作结果</th>
+<th>挂帐回款状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>开单扣款成功，尚未结账</td>
+<td>未回款</td>
+</tr>
+<tr>
+<td>固定收费／计时等额结账或补收成功，仍有正欠款</td>
+<td>保持未回款</td>
+</tr>
+<tr>
+<td>结账退款后仍有正欠款</td>
+<td>保持未回款</td>
+</tr>
+<tr>
+<td>计时结算为0、原押金全部返还成功，订单为“已结算”</td>
+<td>空值（显示“—”）</td>
+</tr>
+<tr>
+<td>结账前直接退单，退款及账户返还成功，订单为“已退款”</td>
+<td>空值（显示“—”）</td>
+</tr>
+<tr>
+<td>订单回款成功</td>
+<td>已回款，同时更新对应消费流水标识</td>
+</tr>
+<tr>
+<td>操作取消或失败</td>
+<td>不更新原标识</td>
+</tr>
+</tbody></table></div>
+<p>结算／实付金额按“开单＋补收－退款”判断，对应内导订单记录列表的实收金额，实际取值字段由开发核对。长期合作伙伴不维护此临客订单回款标识。</p>
+<h2 id="section-3">3. 核心业务流程、信息架构与页面清单</h2>
+<h3 id="section-3-1">3.1 总体业务流程</h3>
+<p><a href="assets/flows/overall.svg" target="_blank" rel="noopener"><img src="assets/flows/overall.svg" alt="总体业务流程"></a></p>
+<p>长期合作伙伴订单直接计入对应账户；临客订单结账后可选择实际回款或归属迁移。回款产生充值，迁移产生账户往来调整，两条路径分别处理。</p>
+<h3 id="section-3-2">3.2 内导开单、结账与退单</h3>
+<p><a href="assets/flows/order.svg" target="_blank" rel="noopener"><img src="assets/flows/order.svg" alt="内导开单、结账与退单"></a></p>
+<p>账户校验失败时不提交扣款；处理失败不显示业务成功。结果未知时先核实原结果，重试不得重复扣款、返还或生成流水。固定收费、计时结账计算及操作规则见W03、W06—W10。</p>
+<h3 id="section-3-3">3.3 临客回款与待认领款认领</h3>
+<p><a href="assets/flows/repayment.svg" target="_blank" rel="noopener"><img src="assets/flows/repayment.svg" alt="临客回款与待认领款认领"></a></p>
+<p>普通回款与待认领款回款使用同一订单关联及结清规则。充值、其他收入、来源转出、账户金额及订单回款标识一起成功或失败，具体校验与单据关联见W11—W14、W18。</p>
+<h3 id="section-3-4">3.4 临客订单迁移</h3>
+<p><a href="assets/flows/migration.svg" target="_blank" rel="noopener"><img src="assets/flows/migration.svg" alt="临客订单迁移至长期合作伙伴"></a></p>
+<p>迁移提交时重新核验订单、金额及目标账户。创建档案、订单归属、账户和流水处理一起成功或失败；取消不迁移，重试不重复处理。原订单、各笔交易及变更记录的展示见W05、W15—W16、W18和B03。</p>
+<h3 id="section-3-5">3.5 总体信息架构</h3>
+<p><a href="assets/flows/architecture.svg" target="_blank" rel="noopener"><img src="assets/flows/architecture.svg" alt="总体信息架构"></a></p>
+<p>售票窗口与后台读取同一伙伴、账户、充值及资金流水。W18与B05是两端查看同笔记录的详情，B06、B07为同一对帐单的按日与按月统计，不另建一套内导账户或报表。</p>
+<h3 id="section-3-6">3.6 页面清单与本期范围</h3>
+<p>编号对应页面、弹窗或同页状态，不表示新增同数量菜单。沿用页面保留原字段与布局；增量在相应页面正文展开。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>页面／弹窗</th>
+<th>本期处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#W01">W01</a></td>
+<td>内导导游开单页：长期伙伴/临客</td>
+<td>增加长期伙伴、临客身份及资料展示，读取对应支付场景</td>
+</tr>
+<tr>
+<td><a href="#W02">W02</a></td>
+<td>选择合作伙伴弹窗</td>
+<td>复用伙伴选择，关联内导订单与目标账户</td>
+</tr>
+<tr>
+<td><a href="#W03">W03</a></td>
+<td>开单支付订单确认弹窗</td>
+<td>增加账户校验、押金扣款及对应消费流水</td>
+</tr>
+<tr>
+<td><a href="#W04">W04</a></td>
+<td>内导订单记录列表</td>
+<td>增加伙伴查询与订单归属展示，迁移后读取当前伙伴</td>
+</tr>
+<tr>
+<td><a href="#W05">W05</a></td>
+<td>内导详情页弹窗</td>
+<td>增加伙伴信息、迁移变更记录及账户交易关联</td>
+</tr>
+<tr>
+<td><a href="#W06">W06</a></td>
+<td>固定收费结账确认</td>
+<td>沿用固定收费结账；订单结算，押金不重复扣款</td>
+</tr>
+<tr>
+<td><a href="#W07">W07</a></td>
+<td>计时结账信息</td>
+<td>沿用计时计算及分支，承接伙伴账户结账</td>
+</tr>
+<tr>
+<td><a href="#W08">W08</a></td>
+<td>补收支付订单确认</td>
+<td>补收差额从原账户扣款，逐笔生成消费流水</td>
+</tr>
+<tr>
+<td><a href="#W09">W09</a></td>
+<td>结账退款弹窗</td>
+<td>结账差额退回原账户，生成退款流水</td>
+</tr>
+<tr>
+<td><a href="#W10">W10</a></td>
+<td>结账前退单弹窗</td>
+<td>结账前退单返还原账户，保留原消费及退款记录</td>
+</tr>
+<tr>
+<td><a href="#W11">W11</a></td>
+<td>公共临时客户回款列表</td>
+<td>增加内导待回款及已回款列表、字段与勾选条件</td>
+</tr>
+<tr>
+<td><a href="#W12">W12</a></td>
+<td>公共临时客户回款弹窗</td>
+<td>增加内导与门票混合回款，按同批生成充值及关联</td>
+</tr>
+<tr>
+<td><a href="#W13">W13</a></td>
+<td>多订单客户/负责人不一致确认</td>
+<td>沿用客户／负责人不一致时的二次确认，不新增页面</td>
+</tr>
+<tr>
+<td><a href="#W14">W14</a></td>
+<td>待认领款回款：三个弹窗</td>
+<td>待认领款选择及回款订单范围增加内导</td>
+</tr>
+<tr>
+<td><a href="#W15">W15</a></td>
+<td>临时客户转伙伴：确认迁移订单</td>
+<td>迁移订单选择增加内导及对应条件</td>
+</tr>
+<tr>
+<td><a href="#W16">W16</a></td>
+<td>临时客户转伙伴：目标方式及表单</td>
+<td>增加内导归属迁移、逐笔目标流水及原客户信息留存</td>
+</tr>
+<tr>
+<td><a href="#W17">W17</a></td>
+<td>账户充值记录列表</td>
+<td>沿用列表，展示同一业务生成的充值及调账记录</td>
+</tr>
+<tr>
+<td><a href="#W18">W18</a></td>
+<td>账户充值记录详情</td>
+<td>原详情及关联处理区增加内导，保持原门票格式</td>
+</tr>
+<tr>
+<td><a href="#W19">W19</a></td>
+<td>售票窗口合作伙伴充值报表（本期不新增统计规则）</td>
+<td>沿用原充值统计，不新增内导统计分支</td>
+</tr>
+<tr>
+<td><a href="#B01">B01</a></td>
+<td>支付配置列表</td>
+<td>调整支付场景列表及适用范围</td>
+</tr>
+<tr>
+<td><a href="#B02">B02</a></td>
+<td>配置支付方式弹窗</td>
+<td>调整各场景方式配置与历史配置兼容</td>
+</tr>
+<tr>
+<td><a href="#B03">B03</a></td>
+<td>合作伙伴资金流水</td>
+<td>按逐笔消费／退款等操作展示内导单号及迁移来源备注</td>
+</tr>
+<tr>
+<td><a href="#B04">B04</a></td>
+<td>后台账户充值记录列表</td>
+<td>沿用账户充值列表，读取同笔内导／混合回款记录</td>
+</tr>
+<tr>
+<td><a href="#B05">B05</a></td>
+<td>后台账户充值详情</td>
+<td>原详情增加内导关联，与窗口W18保持一致</td>
+</tr>
+<tr>
+<td><a href="#B06">B06</a></td>
+<td>合作伙伴对帐单：按日</td>
+<td>沿用按日对帐规则，读取新增内导资金流水，不新增列</td>
+</tr>
+<tr>
+<td><a href="#B07">B07</a></td>
+<td>合作伙伴对帐单：按月</td>
+<td>沿用按月对帐规则，按原口径汇总，不新增列</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-4">4. 窗口页面增量</h2>
+<h3 id="W01">W01 内导导游开单页：长期伙伴/临客</h3>
+<p>路径：售票窗口 → 内导 → 导游开单。</p>
+<h4>页面字段与改动</h4>
+<p>散客、团队、长期合作伙伴、临时客户同级。日期、摘要、输入控件、票卡及底栏按原团队次序和间距对齐，摘要资料值加粗。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>客户类型</th>
+<th>页面资料</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>长期合作伙伴</td>
+<td>读取、选择弹窗、资料展示及判断，同原长期合作伙伴售票；负责人由所选伙伴资料回填</td>
+</tr>
+<tr>
+<td>临时客户</td>
+<td>公共临客账户、实际客户名称、对接负责人</td>
+</tr>
+</tbody></table></div>
+<h4>字段规则</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>临客实际客户名称</td>
+<td>必填</td>
+</tr>
+<tr>
+<td>临客对接负责人</td>
+<td>必填；沿用原合作伙伴售票搜索下拉，支持姓名／手机号搜索选择，也可直接手填</td>
+</tr>
+<tr>
+<td>长期伙伴支付方式</td>
+<td>读取“长期合作伙伴售票/内导”配置，按伙伴账户默认方式显示唯一挂帐或预付款</td>
+</tr>
+<tr>
+<td>临客支付方式</td>
+<td>固定挂帐</td>
+</tr>
+<tr>
+<td>散客支付方式</td>
+<td>读取B01/B02“散客内导售票”的已启用方式</td>
+</tr>
+<tr>
+<td>团队支付方式</td>
+<td>读取B01/B02“团队内导售票”的已启用方式</td>
+</tr>
+</tbody></table></div>
+<h4>操作处理</h4>
+<p>先选内导，再选伙伴或填临客资料。切换客户类型标签时，按对应规则加载资料及支付方式；底部支付展示与W03一致。</p>
+<h4>校验与判断</h4>
+<p>长期伙伴沿用原长期合作伙伴售票判断。历史内导支付配置仅由散客场景承接；团队未配置时无可选方式，不借用散客配置。</p>
+<p>原型入口：<a href="prototype/index.html">导游开单</a>。</p>
+<p>页面截图：<a href="assets/confirmed-screenshots/W01-long-partner-20261202.jpg" target="_blank" rel="noopener">W01长期合作伙伴 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W01长期合作伙伴页面截图</summary><div class="shot-content"><a href="assets/confirmed-screenshots/W01-long-partner-20261202.jpg" target="_blank" rel="noopener"><img src="assets/confirmed-screenshots/W01-long-partner-20261202.jpg" alt="W01长期合作伙伴页面截图"></a></div></details>
+<p>页面截图：<a href="assets/confirmed-screenshots/W01-temporary-customer-20261202.jpg" target="_blank" rel="noopener">W01临时客户 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W01临时客户页面截图</summary><div class="shot-content"><a href="assets/confirmed-screenshots/W01-temporary-customer-20261202.jpg" target="_blank" rel="noopener"><img src="assets/confirmed-screenshots/W01-temporary-customer-20261202.jpg" alt="W01临时客户页面截图"></a></div></details>
+<h3 id="W02">W02 选择合作伙伴弹窗</h3>
+<p>路径：W01 → 已选内导后选择合作伙伴。</p>
+<h4>页面字段与改动</h4>
+<p>复用原合作伙伴选择组件，供内导开单选择伙伴。</p>
+<p>展示原类型、伙伴名称、负责人、联系人、账户余额及额度资料；列表列序、查询、单选及资料展示沿用原组件。</p>
+<h4>字段规则</h4>
+<p>选中伙伴对应的原账户及默认支付方式用于回填。原选择内导弹窗沿用，不另建内导目录。</p>
+<h4>操作处理</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>查询／单选</td>
+<td>沿用原伙伴选择组件</td>
+</tr>
+<tr>
+<td>确定</td>
+<td>回填所选伙伴的原账户及默认支付方式</td>
+</tr>
+<tr>
+<td>取消</td>
+<td>不替换当前选择</td>
+</tr>
+</tbody></table></div>
+<h4>校验与判断</h4>
+<p>仅选择允许业务的原长期合作伙伴；内导可用状态按原规则核对。</p>
+<p>原型入口：<a href="prototype/index.html">选择合作伙伴弹窗</a>。</p>
+<p>原型截图：<a href="assets/page-screenshots/W02-partner-picker-20261203.jpg" target="_blank" rel="noopener">W02选择合作伙伴 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W02选择合作伙伴原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W02-partner-picker-20261203.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W02-partner-picker-20261203.jpg" alt="W02选择合作伙伴原型截图"></a></div></details>
+<h3 id="W03">W03 开单支付订单确认弹窗</h3>
+<p>路径：W01 → 确认下单。</p>
+<h4>页面字段与改动</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>区域</th>
+<th>展示及改动</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>产品摘要</td>
+<td>按原内导结构展示门票名称、收费单价、内导、总人数及费用／押金</td>
+</tr>
+<tr>
+<td>伙伴资料</td>
+<td>保留在开单页；确认弹窗不另加伙伴、账户或临客资料区</td>
+</tr>
+<tr>
+<td>底部操作</td>
+<td>唯一支付方式、刷新、打印、取消出票、确认出票同一行，沿原内导按钮尺寸</td>
+</tr>
+</tbody></table></div>
+<h4>字段规则</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>长期伙伴支付方式</td>
+<td>沿用W01确定的唯一挂帐或预付款，不可切换</td>
+</tr>
+<tr>
+<td>临客支付方式</td>
+<td>固定挂帐，不可切换</td>
+</tr>
+<tr>
+<td>打印模板</td>
+<td>长期伙伴和临客均使用原“散客内导打印模板”</td>
+</tr>
+<tr>
+<td>普通散客／团队支付方式</td>
+<td>分别承接W01对应场景已加载的方式及当前选择；收款资源沿用支付配置</td>
+</tr>
+</tbody></table></div>
+<h4>操作处理</h4>
+<p>本弹窗由普通散客、团队、长期合作伙伴、临时客户共用。</p>
+<p><strong>适用范围</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>客户类型／情况</th>
+<th>处理规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>长期合作伙伴、临时客户</td>
+<td>根据W01选择的客户类型及本次实际扣款账户，执行下方新增处理；押金扣款、关联保存建议及账户校验均适用于这两类订单</td>
+</tr>
+<tr>
+<td>普通散客、团队</td>
+<td>沿用各自原开单、支付及账户处理逻辑</td>
+</tr>
+<tr>
+<td>长期伙伴／临客缺少必要账户关联</td>
+<td>提示并阻止开单，不能转按普通散客或团队处理</td>
+</tr>
+</tbody></table></div>
+<p>适用范围按客户类型及账户关联判断，不能仅凭支付方式为挂帐／预付款判断。</p>
+<p><strong>长期伙伴／临客：确认出票后的处理</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>处理项</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>押金扣款</td>
+<td>固定收费、计时收费均按本单开单押金扣对应长期伙伴／公共临客账户；挂帐形成对应欠款，预付款扣减对应余额</td>
+</tr>
+<tr>
+<td>消费流水</td>
+<td>生成一笔押金消费流水，关联本内导订单及本笔开单支付记录</td>
+</tr>
+<tr>
+<td>临客回款标识</td>
+<td>开单扣款成功后，订单挂帐回款标识设为“未回款”</td>
+</tr>
+<tr>
+<td>关联保存</td>
+<td>订单、交易支付记录和账户流水的关联建议见下表，具体存储由开发确定</td>
+</tr>
+<tr>
+<td>成功／失败</td>
+<td>开单交易成功、押金账户实际扣款成功并生成对应消费流水，才显示开单成功；仅系统支付记录成功不作为账户扣款成功的依据。失败不显示开单成功，取消不扣款</td>
+</tr>
+<tr>
+<td>重复提交／结果未知</td>
+<td>核对原处理结果，不重复扣款、生成流水</td>
+</tr>
+</tbody></table></div>
+<h4>关联保存（建议，具体存储由开发确定）</h4>
+<div style="color:#ad4e00;background:#fffbe6;border-left:4px solid #faad14;padding:12px 16px;margin:12px 0;"><strong>开发及开发Agent核对：</strong>下表全部存储、字段归属及关联方式均为产品建议，不作为指定数据库表、字段或写入方式的要求。开发及其 Agent 需结合现有代码，自行梳理开单交易、支付记录、账户扣款与消费流水之间的完整处理逻辑，包括调用顺序、关联保存、成功与失败处理、重复提交及结果未知时的核对方式；具体存储结构、字段归属、关联方式及复用或扩展方案由开发确定。下表仅供参考，业务结果须符合本页规则，并能追溯内导订单、本次开单支付记录、实际扣款账户及对应押金消费流水。</div>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>建议保留的关联信息</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>内导订单</td>
+<td>保存本单伙伴／临客归属、实际客户资料及实际扣款账户关联</td>
+</tr>
+<tr>
+<td>内导交易记录</td>
+<td>本笔开单交易关联内导订单及本笔系统支付记录，保留实际账户、金额、状态及关联信息</td>
+</tr>
+<tr>
+<td>系统支付记录</td>
+<td>记录本笔开单支付及实际扣款账户；本笔支付记录编号与账户扣款返回的消费流水号分别保留，并建立对应关系，具体存储位置由开发确定</td>
+</tr>
+<tr>
+<td>账户消费流水</td>
+<td>实际账户扣款成功产生的押金消费记录，关联实际扣款账户、内导订单及本笔系统支付记录</td>
+</tr>
+</tbody></table></div>
+<p>建议优先复用现有内导交易、支付及账户流水结构，具体复用或扩展方式由开发及其 Agent 梳理确定。</p>
+<h4>校验与判断</h4>
+<p>在开单支付订单确认弹窗点击“确认出票”时，重新读取本次扣款账户的最新状态、余额／可用额度及限制配置并校验，不因进入弹窗前已校验而跳过。固定收费、计时收费均以本单开单押金作为本次扣款校验金额。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>校验项</th>
+<th>通过条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>账户状态</td>
+<td>本次实际扣款账户存在且启用，否则拦截</td>
+</tr>
+<tr>
+<td>预付款</td>
+<td>启用余额限制：可用余额 ≥ 本单开单押金；禁用限制：允许负余额</td>
+</tr>
+<tr>
+<td>挂帐</td>
+<td>启用额度限制：可用挂帐额度 ≥ 本单开单押金；禁用限制：不按额度拦截</td>
+</tr>
+<tr>
+<td>临客限制来源</td>
+<td>按公共临时客户实际扣款账户的配置判断，不按单个临客另设额度</td>
+</tr>
+</tbody></table></div>
+<p>校验不通过时，在弹窗提示原因并阻止开单扣款；账户扣款失败时不显示开单成功。订单、支付记录及账户流水的成功、失败与重复提交处理见上方“操作处理”。</p>
+<p>后续结账不再重复扣这笔押金，补收、退款、退单的调整分别见W06—W10。</p>
+<p>原型入口：<a href="prototype/index.html">长期伙伴开单支付确认</a> · <a href="prototype/index.html">临客开单支付确认</a> · <a href="prototype/index.html">计时产品押金确认</a>。</p>
+<p>原型截图：<a href="assets/page-screenshots/W03-long-fixed-20261203.jpg" target="_blank" rel="noopener">W03长期伙伴 · 固定收费 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W03长期伙伴 · 固定收费原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W03-long-fixed-20261203.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W03-long-fixed-20261203.jpg" alt="W03长期伙伴 · 固定收费原型截图"></a></div></details>
+<p>原型截图：<a href="assets/page-screenshots/W03-temp-timed-20261203.jpg" target="_blank" rel="noopener">W03临时客户 · 计时押金 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W03临时客户 · 计时押金原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W03-temp-timed-20261203.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W03-temp-timed-20261203.jpg" alt="W03临时客户 · 计时押金原型截图"></a></div></details>
+<h3 id="W04">W04 内导订单记录列表</h3>
+<p>路径：内导 → 订单记录。</p>
+<h4>页面字段与改动</h4>
+<p>新增合作伙伴名称、客户名称、对接负责人三个搜索项。列表及其他功能保留原功能。</p>
+<h4>字段规则</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>搜索项</th>
+<th>查询规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>合作伙伴名称</td>
+<td>按订单当前归属查询；迁移后归目标长期合作伙伴，不再归公共临时客户</td>
+</tr>
+<tr>
+<td>客户名称</td>
+<td>模糊查询当前临客订单填写的实际客户名称；迁移后的长期伙伴订单不按原临客客户名称查询，原信息在W05合作伙伴变更记录中查看</td>
+</tr>
+<tr>
+<td>对接负责人</td>
+<td>按姓名或手机号搜索订单当前对接负责人；迁移后按目标伙伴负责人查询，原负责人在W05合作伙伴变更记录中查看</td>
+</tr>
+</tbody></table></div>
+<h4>操作处理</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作／状态</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>默认</td>
+<td>查询区保留原前两行</td>
+</tr>
+<tr>
+<td>展开</td>
+<td>依次显示旅行社名、合作伙伴名称、客户名称、对接负责人</td>
+</tr>
+<tr>
+<td>收起</td>
+<td>不清空已填条件</td>
+</tr>
+<tr>
+<td>查询</td>
+<td>新增条件与原条件组合查询</td>
+</tr>
+<tr>
+<td>重置</td>
+<td>一并清空新增条件</td>
+</tr>
+</tbody></table></div>
+<p>原型入口：<a href="prototype/index.html?guidePage=orders">订单记录</a>。</p>
+<p>原型截图：<a href="assets/page-screenshots/W04-order-search-20261203.jpg" target="_blank" rel="noopener">W04订单查询 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W04订单查询原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W04-order-search-20261203.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W04-order-search-20261203.jpg" alt="W04订单查询原型截图"></a></div></details>
+<p>原型截图：<a href="assets/page-screenshots/W04-order-search-expanded-20261203.jpg" target="_blank" rel="noopener">W04展开查询 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W04展开查询原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W04-order-search-expanded-20261203.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W04-order-search-expanded-20261203.jpg" alt="W04展开查询原型截图"></a></div></details>
+<p>迁移后查询示例：选择目标合作伙伴及其对接负责人可查到本单，选择公共临时客户不能查到该已迁移订单；点击“查看”打开W05当前伙伴信息及变更记录。订单号、开单信息和原交易金额不变。</p>
+<details class="prototype-shot"><summary>查看W04 迁移后按目标伙伴查询</summary><div class="shot-content"><a href="assets/page-screenshots/W04-target-query-20261209.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W04-target-query-20261209.jpg" alt="W04 迁移后按目标伙伴查询"></a></div></details>
+<h3 id="W05">W05 内导详情页弹窗</h3>
+<p>路径：内导 → 订单记录 → 查看。</p>
+<h4>页面字段与改动</h4>
+<p>新增合作伙伴信息。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>客户类型</th>
+<th>展示字段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>长期合作伙伴</td>
+<td>合作类型、合作伙伴名称、对接负责人、联系人、联系电话</td>
+</tr>
+<tr>
+<td>临时客户</td>
+<td>合作类型、合作伙伴名称（公共临时客户）、对接负责人、客户名称（实际客户名称）、挂帐回款状态</td>
+</tr>
+<tr>
+<td>临客迁移至长期伙伴</td>
+<td>合作伙伴信息显示目标伙伴的合作类型、合作伙伴名称、对接负责人、联系人、联系电话；其下方展示合作伙伴变更记录：原合作伙伴、客户名称、对接负责人、现合作伙伴、操作人、变更时间；其中客户名称及对接负责人取本单迁移前保存的信息。目标伙伴信息中不展示客户名称及临客挂帐回款状态</td>
+</tr>
+</tbody></table></div>
+<h4>字段规则</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>内容</th>
+<th>取值与说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>合作伙伴信息</td>
+<td>读取本内导订单关联的伙伴／临客资料</td>
+</tr>
+<tr>
+<td>迁移后的客户名称</td>
+<td>长期合作伙伴详情不增加客户名称；原临客客户名称保留在迁移前的原记录中，并在合作伙伴变更记录中展示，不迁入长期伙伴信息</td>
+</tr>
+<tr>
+<td>合作伙伴变更记录</td>
+<td>仅已迁移订单展示，紧接合作伙伴信息下方；原合作伙伴为公共临时客户，客户名称及对接负责人取本单迁移前保存的信息，现合作伙伴为迁移目标，操作人为迁移申请人，变更时间为迁移成功时间</td>
+</tr>
+<tr>
+<td>开单账户处理结果</td>
+<td>固定收费、计时收费均在确认开单成功时，按本单开单押金扣对应账户并生成押金消费流水；详情页读取已保存的订单、系统支付记录及账户处理结果</td>
+</tr>
+<tr>
+<td>挂帐回款状态</td>
+<td>直接读取本单标识，维护规则见2.5</td>
+</tr>
+</tbody></table></div>
+<h4>操作处理</h4>
+<ol>
+<li>**交易记录：**沿用原内导交易记录。新增长期伙伴／临客的开单交易关联本笔系统支付记录，该支付记录与实际扣款产生的押金消费流水对应；支付记录编号与账户消费流水号分别保留。</li>
+<li>**查看详情：**打开或关闭详情不触发扣款、生成流水或修改回款标识。</li>
+<li>**其他功能：**保留原功能。</li>
+</ol>
+<p>**开发实现说明：**上述关联信息仅为产品建议。具体关联及存储实现由开发及其 Agent 结合现有代码自行梳理确定，参考W03。</p>
+<p>原型入口：<a href="prototype/index.html?order=NG20261208235001">长期伙伴内导详情页弹窗</a> · <a href="prototype/index.html?order=NG2026120942274670">临客内导详情页弹窗</a>。</p>
+<p>页面截图：<a href="assets/page-screenshots/W05-detail-20261203.jpg" target="_blank" rel="noopener">W05临时客户详情 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W05临时客户详情页面截图</summary><div class="shot-content"><a href="assets/page-screenshots/W05-detail-20261203.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W05-detail-20261203.jpg" alt="W05临时客户详情页面截图"></a></div></details>
+<p>页面截图：<a href="assets/page-screenshots/W05-long-detail-20261203.jpg" target="_blank" rel="noopener">W05长期合作伙伴详情 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W05长期合作伙伴详情页面截图</summary><div class="shot-content"><a href="assets/page-screenshots/W05-long-detail-20261203.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W05-long-detail-20261203.jpg" alt="W05长期合作伙伴详情页面截图"></a></div></details>
+<p>迁移后原型：<a href="prototype/index.html?order=NG2026120938799870">查看内导订单详情</a>。</p>
+<details class="prototype-shot"><summary>查看W05 迁移后的内导订单详情</summary><div class="shot-content"><a href="assets/page-screenshots/W05-migrated-detail-20261209.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W05-migrated-detail-20261209.jpg" alt="W05 迁移后的内导订单详情"></a></div></details>
+<h3 id="W06">W06 固定收费结账确认</h3>
+<p>路径：W04固定收费已开单 → 结账。</p>
+<h4>页面字段与改动</h4>
+<p>“订单信息”后、“结账信息”前新增合作伙伴信息。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>客户类型</th>
+<th>展示字段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>长期合作伙伴</td>
+<td>合作类型、合作伙伴名称、对接负责人、联系人、联系电话</td>
+</tr>
+<tr>
+<td>临时客户</td>
+<td>合作类型、合作伙伴名称（公共临时客户）、对接负责人、客户名称（实际客户名称）、挂帐回款状态</td>
+</tr>
+</tbody></table></div>
+<h4>字段规则</h4>
+<p>资料取本单关联的伙伴或临客。押金已在开单成功时从本单关联账户扣除，并生成对应消费流水，关联本内导订单及本笔开单支付记录；展示规则见B03。</p>
+<h4>操作处理</h4>
+<p>校验通过并确认结账后，订单改为“已结算”，原开单交易不重复生成；临客挂帐回款状态保持“未回款”。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>客户类型</th>
+<th>账户与流水处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>长期合作伙伴</td>
+<td>保留开单时已扣除的押金及对应消费流水，结账不再扣账户、不新增消费流水</td>
+</tr>
+<tr>
+<td>临时客户</td>
+<td>保留开单时公共临时客户挂帐账户的押金扣款及对应消费流水，结账不再扣账户、不新增消费流水；实际客户名称、对接负责人及内导订单关联继续保留</td>
+</tr>
+</tbody></table></div>
+<p><strong>例：</strong> 固定收费开单押金99元，开单成功时已扣预付款余额99元，或形成挂帐欠款99元；结账时只将订单改为“已结算”，账户金额及原押金消费流水保持不变。</p>
+<h4>校验与判断</h4>
+<p>结账前核对本单仍为“已开单”，且开单押金已成功扣款。</p>
+<p>本次结账不发生账户扣款，不再以账户当前余额／可用额度是否足够支付本单押金作为结账条件。</p>
+<p>校验不通过、取消或结账失败时，不改为“已结算”；开单时已成功的押金扣款及消费流水保持不变。其他保留原功能。</p>
+<p>原型入口：<a href="prototype/index.html?guidePage=orders">订单记录 → 选择本单“结账”</a>。</p>
+<p>原型截图：<a href="assets/page-screenshots/W06-long-partner-20261203.jpg" target="_blank" rel="noopener">W06长期伙伴固定收费结账 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W06长期伙伴固定收费结账原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W06-long-partner-20261203.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W06-long-partner-20261203.jpg" alt="W06长期伙伴固定收费结账原型截图"></a></div></details>
+<p>原型截图：<a href="assets/page-screenshots/W06-temp-fixed-20261207.jpg" target="_blank" rel="noopener">W06临客固定收费结账 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W06临客固定收费结账原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W06-temp-fixed-20261207.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W06-temp-fixed-20261207.jpg" alt="W06临客固定收费结账原型截图"></a></div></details>
+<h3 id="W07">W07 计时结账信息</h3>
+<p>路径：W04计时已开单 → 结账。</p>
+<h4>页面字段与改动</h4>
+<p>“订单信息”后、“结账信息”前新增合作伙伴信息。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>客户类型</th>
+<th>展示字段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>长期合作伙伴</td>
+<td>合作类型、合作伙伴名称、对接负责人、联系人、联系电话</td>
+</tr>
+<tr>
+<td>临时客户</td>
+<td>合作类型、合作伙伴名称（公共临时客户）、对接负责人、客户名称（实际客户名称）、挂帐回款状态</td>
+</tr>
+</tbody></table></div>
+<h4>字段规则</h4>
+<p>合作伙伴信息读取本单关联资料，挂帐回款状态读取本单标识。结算时间、计费及金额展示保留原功能。</p>
+<h4>操作处理</h4>
+<p>点击“确定”后的分支沿用原功能：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>结算金额与押金</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>大于押金</td>
+<td>进入W08补收弹窗，在该弹窗确认后结账</td>
+</tr>
+<tr>
+<td>小于押金</td>
+<td>进入W09退款弹窗，在该弹窗确认后结账</td>
+</tr>
+<tr>
+<td>等于押金</td>
+<td>本页直接结账，订单改为“已结算”；临客挂帐回款状态保持“未回款”</td>
+</tr>
+<tr>
+<td>结算金额为0</td>
+<td>仍按原结账退款流程处理，成功后为“已结算”</td>
+</tr>
+</tbody></table></div>
+<p>长期伙伴／临客的押金已在开单时扣除，本页不处理账户及资金流水；补收、退款分别见W08、W09。普通散客、团队沿用原功能。</p>
+<h4>校验与判断</h4>
+<p>结算时间、计费及订单状态校验沿用原功能。长期伙伴／临客须核对开单押金已成功扣款；等额结账无需校验余额／额度是否足够再次支付押金。</p>
+<p>取消或结账失败时，不改为“已结算”。其他保留原功能。</p>
+<p>原型入口：<a href="prototype/index.html?guidePage=orders">长期合作伙伴计时结账</a> · <a href="prototype/index.html?guidePage=orders">临客计时结账</a>。</p>
+<p>原型截图：<a href="assets/page-screenshots/W07-long-partner-20261203.jpg" target="_blank" rel="noopener">W07长期合作伙伴计时结账 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W07长期合作伙伴计时结账原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W07-long-partner-20261203.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W07-long-partner-20261203.jpg" alt="W07长期合作伙伴计时结账原型截图"></a></div></details>
+<p>原型截图：<a href="assets/page-screenshots/W07-temp-partner-20261207.jpg" target="_blank" rel="noopener">W07临客计时结账 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W07临客计时结账原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W07-temp-partner-20261207.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W07-temp-partner-20261207.jpg" alt="W07临客计时结账原型截图"></a></div></details>
+<h3 id="W08">W08 补收支付订单确认</h3>
+<p>路径：W07 → 结算金额大于押金 → 确定。</p>
+<h4>页面字段与改动</h4>
+<p>产品、结算信息、金额及原操作保留。结算金额、已收押金、补收金额均沿用原功能的计算、取值及分支判断，本次不调整计算逻辑。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>本次页面调整</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>长期伙伴补收支付方式</td>
+<td>固定本单原开单支付方式（挂帐或预付款），只读，取消下拉选择及其他方式切换</td>
+</tr>
+<tr>
+<td>临客补收支付方式</td>
+<td>固定本单原开单挂帐方式，只读，取消其他方式切换</td>
+</tr>
+</tbody></table></div>
+<h4>字段规则</h4>
+<p>补收不重新读取伙伴当前默认账户来更换方式，也不从支付配置加载其他候选。普通散客、团队分别使用各自内导场景配置，沿用原候选及收款资源流程。</p>
+<h4>操作处理</h4>
+<p><strong>取消</strong></p>
+<p>返回W07，不结账、不处理本次补收扣款及流水；开单时已成功的押金扣款及消费流水保持不变。</p>
+<p><strong>确定并成功（以下账户处理针对长期伙伴／临客）</strong></p>
+<ol>
+<li>**原交易与订单：**按原逻辑生成一笔补收交易，原开单交易保留、不重复生成；订单改为“已结算”。</li>
+<li>**对应账户扣款：**使用本单开单时关联的伙伴账户及原支付方式，仅扣本次补收金额。临客使用本单关联的公共临时客户挂帐账户；原押金不重复扣款。</li>
+<li>**对应资金流水：**新增一笔补收消费流水，关联本内导订单及本笔补收系统支付记录，与原押金消费流水分别保留。临客另保留实际客户名称及对接负责人，资金记录展示见B03。具体关联与存储实现由开发及其 Agent 结合现有代码梳理确定。</li>
+<li><strong>临客回款标识：</strong> 保持“未回款”。</li>
+</ol>
+<blockquote>
+<p>例：原挂帐押金200元已在开单时扣除，补收50元、结算250元。本次确认成功时仅扣50元并生成补收消费流水，最终保留200元押金、50元补收两笔消费流水。</p>
+</blockquote>
+<h4>校验与判断</h4>
+<ul>
+<li>确认时重新读取本单关联账户状态、最新余额／可用额度及限制配置，按W03账户校验规则执行；本次仅校验补收金额。</li>
+<li>账户校验不通过或取消，不结账、不处理本次补收扣款及流水；原押金扣款及消费流水保持不变。</li>
+<li>本次补收交易成功、补收账户实际扣款成功并生成对应消费流水，才完成结账；仅系统支付记录成功不作为账户扣款成功的依据。失败／结果未知时先核对本次补收处理结果，重试不得重复扣款或生成流水；具体失败恢复及防重复机制由开发及其 Agent 结合现有代码梳理确定。</li>
+</ul>
+<p>原型入口：<a href="prototype/index.html?guidePage=orders">订单记录 → 选择已开单的计时订单“结账”</a>。调整结算时间，使结算金额大于押金，再点击“确定”进入补收。</p>
+<p>原型截图：<a href="assets/page-screenshots/W08-supplement-20261207.jpg" target="_blank" rel="noopener">W08补收支付确认 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W08补收支付确认原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W08-supplement-20261207.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W08-supplement-20261207.jpg" alt="W08补收支付确认原型截图"></a></div></details>
+<h3 id="W09">W09 结账退款弹窗</h3>
+<p>路径：W07 → 按原结算判断进入退款弹窗。</p>
+<h4>页面字段与改动</h4>
+<p>沿用原结账退款弹窗及原因、说明、确认操作。退款金额、取值及分支判断沿用原功能，本次不调整计算逻辑。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>退款方式</td>
+<td>长期伙伴／临客固定本单原开单方式，只读；长期伙伴为原挂帐或预付款，临客为挂帐</td>
+</tr>
+<tr>
+<td>退款金额</td>
+<td>沿用原结账退款计算及取值</td>
+</tr>
+<tr>
+<td>退票原因、退票说明</td>
+<td>沿用原功能，不新增原因或改写文案</td>
+</tr>
+</tbody></table></div>
+<h4>操作处理</h4>
+<p>以下账户处理仅适用于新增长期伙伴／临客，普通散客、团队沿用各自原处理逻辑。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作／处理项</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>取消</td>
+<td>返回W07，不完成结账、不处理本次退款；原押金扣款及消费流水保持不变</td>
+</tr>
+<tr>
+<td>原交易与订单</td>
+<td>按原逻辑新增本笔退款交易，保留原开单交易；退款及账户返还成功后，订单改为“已结算”</td>
+</tr>
+<tr>
+<td>账户返还</td>
+<td>向原押金实际扣款账户返还本次退款金额；挂帐冲减对应欠款，预付款增加对应余额</td>
+</tr>
+<tr>
+<td>资金流水</td>
+<td>保留原押金消费流水，新增一笔退款返还流水，关联本内导订单、本笔退款记录并追溯原押金消费流水；临客保留实际客户名称及对接负责人，展示规则见B03</td>
+</tr>
+<tr>
+<td>临客回款标识</td>
+<td>退款后仍有正欠款，保持“未回款”；结算为0且原押金全部返还成功，标识置空，显示“—”，不进入待回款列表</td>
+</tr>
+</tbody></table></div>
+<p>关联及存储方式仅为产品建议，具体实现由开发及其 Agent 结合现有退款逻辑梳理确定。</p>
+<p>例：押金200元已在开单时扣除，结算150元，本次退款返还50元。保留原200元消费流水，新增50元退款返还流水，账户净消费150元。</p>
+<h4>校验与判断</h4>
+<ul>
+<li>退款原因、退款金额及分支判断沿用原校验；按原押金扣款及累计已退款情况核对可退金额，防止超退、重复退款。</li>
+<li>本次只处理账户返还，不再校验余额／额度是否足够扣原押金，也不新增“退款账户必须启用”的扣款条件；原账户退款校验沿用现有逻辑。</li>
+<li>本笔退款交易、实际账户返还及对应退款流水均成功后才显示结账成功；仅退款记录成功不作为账户已返还的依据。</li>
+<li>失败或结果未知时，先核对本笔退款及账户返还结果，再按原退款流程处理；不得重复返还或生成流水。具体结果核实、失败恢复及防重复机制由开发及其 Agent 梳理确定。</li>
+</ul>
+<p>原型入口：<a href="prototype/index.html?guidePage=orders">订单记录 → 已开单计时订单“结账”</a>。将结算时间调至费用小于押金，再点“确定”进入退款。</p>
+<p>原型截图：<a href="assets/page-screenshots/W09-refund-20261203.jpg" target="_blank" rel="noopener">W09结账退款 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W09结账退款原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W09-refund-20261203.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W09-refund-20261203.jpg" alt="W09结账退款原型截图"></a></div></details>
+<h3 id="W10">W10 结账前退单弹窗</h3>
+<p>路径：内导 → 订单记录 → 已开单订单 → 退单。</p>
+<h4>页面字段与改动</h4>
+<p>沿用原内导退单弹窗、退款金额计算及取值、原因、说明和确认操作。</p>
+<h4>字段规则</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>退款方式</td>
+<td>长期伙伴／临客与本单原开单支付方式一致，只读；长期伙伴为原挂帐或预付款，临客为挂帐</td>
+</tr>
+<tr>
+<td>退款金额</td>
+<td>沿用原退单计算及取值</td>
+</tr>
+<tr>
+<td>退票原因、退票说明</td>
+<td>保持原功能不变</td>
+</tr>
+</tbody></table></div>
+<h4>操作处理</h4>
+<p>以下账户处理仅适用于新增长期伙伴／临客，普通散客、团队沿用各自原处理逻辑。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作／处理项</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>取消</td>
+<td>关闭弹窗，不退单、不改订单状态</td>
+</tr>
+<tr>
+<td>原交易与订单</td>
+<td>按原退单逻辑生成“退票”交易，保留原“开单”交易；退单退款、实际账户返还及对应退款流水均成功后，订单更新为“已退款”，不能再结账</td>
+</tr>
+<tr>
+<td>账户返还</td>
+<td>根据本订单原押金系统支付记录及消费流水，向原实际扣款账户返还本次退单退款金额；挂帐冲减对应欠款，预付款增加对应余额</td>
+</tr>
+<tr>
+<td>资金流水</td>
+<td>保留原押金消费流水，新增退款返还流水，关联本内导订单、本笔退单退款记录及原押金消费流水；临客保留实际客户名称及对接负责人，展示规则见B03</td>
+</tr>
+<tr>
+<td>临客回款标识</td>
+<td>退单退款及账户返还成功后置空，显示“—”；该订单不进入待回款、已回款列表</td>
+</tr>
+</tbody></table></div>
+<p>关联及存储方式仅为产品建议，具体实现由开发及其 Agent 结合现有退单退款逻辑梳理确定。</p>
+<p>例：开单时已扣押金200元，结账前直接退单返还200元。原内导保留开单200元、退票200元两笔交易；账户保留原200元消费流水，新增200元退款返还流水。</p>
+<h4>校验与判断</h4>
+<ul>
+<li>退单资格、退款金额、原因及其他原校验沿用原功能；仅已开单、尚未结账的订单按原规则退单，已结算订单不能再走本页。</li>
+<li>按原扣款及累计已退款情况核对本次可退金额，防止超退、重复退款；账户返还沿用原退款校验。</li>
+<li>实际账户返还及对应退款流水成功后才显示退单成功；仅退款记录成功不作为账户已返还的依据。</li>
+<li>取消或退单失败，不显示退单成功、不更新为“已退款”；结果未知时先核对本笔退单退款及账户返还结果，重试不得重复返还或生成流水。具体失败恢复及防重复机制由开发及其 Agent 梳理确定。</li>
+</ul>
+<p>原型入口：<a href="prototype/index.html?guidePage=orders">订单记录 → 选择已开单订单“退单”</a>。</p>
+<p>原型截图：<a href="assets/page-screenshots/W10-cancel-order-20261203.jpg" target="_blank" rel="noopener">W10结账前退单 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W10结账前退单原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W10-cancel-order-20261203.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W10-cancel-order-20261203.jpg" alt="W10结账前退单原型截图"></a></div></details>
+<h3 id="W11">W11 公共临时客户回款列表</h3>
+<p>路径：合作伙伴 → 公共临时客户回款。</p>
+<h4>页面字段与改动</h4>
+<p>原操作行最前新增“门票订单／内导订单”切换，两类业务分列表展示。原回款状态和按钮在左侧，已选笔数、应回款合计、清空在右侧；1024宽度下不另增一排操作栏。</p>
+<p>门票列表保持原列序；内导列表按下表顺序展示。</p>
+<h4>内导待回款字段规则</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>内导列表字段（按列序）</th>
+<th>取值规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>客户名称</td>
+<td>临客开单填写的实际客户名称</td>
+</tr>
+<tr>
+<td>对接负责人</td>
+<td>本单对接负责人，沿用原逻辑</td>
+</tr>
+<tr>
+<td>结算/退票人</td>
+<td>读取本单最终结算／退票操作人；尚未结账时显示“—”</td>
+</tr>
+<tr>
+<td>订单号</td>
+<td>内导订单号，查看对应内导订单详情</td>
+</tr>
+<tr>
+<td>订单状态</td>
+<td>读取本单当前订单状态</td>
+</tr>
+<tr>
+<td>应回款金额</td>
+<td>读取本单当前尚待回款的账户欠款金额：未结账时为已成功扣除的开单押金；结账后为开单押金＋补收－退款，按本单已成功交易结果取值</td>
+</tr>
+<tr>
+<td>订单总金额</td>
+<td>读取本单当前成功“开单”和“补收”的交易金额合计，不扣退款；未结账时也正常显示</td>
+</tr>
+<tr>
+<td>已退款金额</td>
+<td>本单交易类型为“退款”的金额合计</td>
+</tr>
+<tr>
+<td>下单时间</td>
+<td>开单时间</td>
+</tr>
+<tr>
+<td>内导姓名</td>
+<td>本单内导姓名，沿用原逻辑</td>
+</tr>
+<tr>
+<td>产品名称</td>
+<td>本单内导票名</td>
+</tr>
+<tr>
+<td>回款状态</td>
+<td>读取本单挂帐回款标识，维护规则见2.5</td>
+</tr>
+</tbody></table></div>
+<h4>内导已回款字段规则</h4>
+<p>每行读取两份关联数据：<strong>内导订单</strong>、<strong>该订单回款时生成的公共临时客户充值记录</strong>。按以下列序逐项对齐。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>展示列（按列序）</th>
+<th>数据来源</th>
+<th>取值说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>客户名称</td>
+<td>内导订单</td>
+<td>读取该内导订单开单时填写的实际客户名称</td>
+</tr>
+<tr>
+<td>对接负责人</td>
+<td>内导订单</td>
+<td>读取该订单保存的对接负责人；同批合并回款时，各订单仍显示各自负责人</td>
+</tr>
+<tr>
+<td>结算/退票人</td>
+<td>内导订单</td>
+<td>读取该订单最终结算的操作人</td>
+</tr>
+<tr>
+<td>订单号</td>
+<td>内导订单</td>
+<td>读取该内导订单号；点击在当前页面打开W05内导详情弹窗，关闭后保留列表查询条件</td>
+</tr>
+<tr>
+<td>本单已回款金额（元）</td>
+<td>临客回款充值记录中的订单明细</td>
+<td>按内导订单号匹配该充值记录的关联订单明细，只取这一单实际回款的平帐金额；即使与门票或其他内导订单合并回款，也不取整笔充值金额，不包含其他订单金额及超额计入其他收入的金额</td>
+</tr>
+<tr>
+<td>订单总金额（元）</td>
+<td>内导订单</td>
+<td>读取该订单成功“开单”和“补收”的交易金额合计，不扣退款；固定收费无补收时为开单金额</td>
+</tr>
+<tr>
+<td>已退款金额（元）</td>
+<td>内导订单</td>
+<td>读取该订单成功“退款”的交易金额合计；没有退款显示0.00</td>
+</tr>
+<tr>
+<td>下单时间</td>
+<td>内导订单</td>
+<td>读取该订单开单时间</td>
+</tr>
+<tr>
+<td>内导姓名</td>
+<td>内导订单</td>
+<td>读取该订单记录的内导姓名</td>
+</tr>
+<tr>
+<td>产品名称</td>
+<td>内导订单</td>
+<td>读取该订单记录的内导产品名称</td>
+</tr>
+<tr>
+<td>回款记录单号</td>
+<td>临客回款充值记录</td>
+<td>读取该订单回款时最终关联的公共临时客户充值记录单号；同批合并回款的门票、内导订单显示同一单号。点击打开该笔充值详情；使用待认领款时，不取待认领客户原入款单号或认领款转出单号</td>
+</tr>
+<tr>
+<td>回款操作人</td>
+<td>临客回款充值记录</td>
+<td>读取该笔临客回款充值记录的实际操作人；使用待认领款时仍为本次完成回款的人，不取原入款操作人</td>
+</tr>
+<tr>
+<td>回款来源</td>
+<td>临客回款充值记录</td>
+<td>读取该笔临客回款充值记录的操作来源，显示“售票窗口”或“后台”</td>
+</tr>
+<tr>
+<td>支付方式</td>
+<td>临客回款充值记录</td>
+<td>读取该笔充值记录已保存的支付方式，不读取内导开单、补收或退款的支付方式。直接收款、待认领款回款均按此关联记录读取</td>
+</tr>
+<tr>
+<td>柜台号／POS编号</td>
+<td>临客回款充值记录</td>
+<td>读取该笔充值记录保存的收款编号：扫码付对应柜台号，银行卡对应POS编号；保留前导零，无编号显示“—”，不按当前支付配置重新取值</td>
+</tr>
+<tr>
+<td>支付日期</td>
+<td>临客回款充值记录</td>
+<td>读取该笔临客回款充值记录中填写并保存的支付日期，不取内导开单、结算时间或回款实际操作时间；使用待认领款时也不直接取原入款日期</td>
+</tr>
+</tbody></table></div>
+<p>查询条件按上表对应的数据来源匹配。</p>
+<h4>查询条件与订单展示规则</h4>
+<p><strong>查询与切换</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>点击查询</td>
+<td>查询当前选中的门票或内导订单，保留已勾选订单</td>
+</tr>
+<tr>
+<td>切换门票／内导</td>
+<td>保留客户名称、对接负责人、下单时间、回款状态；清空订单号和售票员／结算退票人下拉框，自动查询并回到第一页；保留已勾选订单</td>
+</tr>
+<tr>
+<td>切换回款状态</td>
+<td>门票、内导共用“待回款／已回款”状态；改变状态时清空全部已勾选订单</td>
+</tr>
+<tr>
+<td>点击重置</td>
+<td>清空查询条件和全部已勾选订单，回到第一页</td>
+</tr>
+</tbody></table></div>
+<p>选“门票订单”，上方显示“原订单售票员”，按原售票员查询；选“内导订单”，显示“结算/退票人”，按结算或退票操作人查询。</p>
+<p><strong>订单展示</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>视图</th>
+<th>显示规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>门票订单</td>
+<td>保持原功能不变</td>
+</tr>
+<tr>
+<td>内导待回款</td>
+<td>加载已成功扣公共临客挂帐账户、挂帐回款状态为“未回款”、仍有正欠款且未迁移的内导订单，包含尚未结账的订单</td>
+</tr>
+<tr>
+<td>内导已回款</td>
+<td>取挂帐回款状态为“已回款”的内导订单，保留实际回款历史，不因欠款已清零而隐藏</td>
+</tr>
+</tbody></table></div>
+<p>挂帐回款标识为空的订单不进入待回款或已回款列表，包括退单成功、零元结账且押金全部返还成功的订单。长期合作伙伴订单不进入公共临客回款列表。列表只读取回款标识。</p>
+<p><strong>内导勾选条件</strong></p>
+<p>以下针对已加载的内导待回款订单。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>订单状态</th>
+<th>勾选规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>已开单</td>
+<td>复选框禁用</td>
+</tr>
+<tr>
+<td>已结算</td>
+<td>允许勾选</td>
+</tr>
+</tbody></table></div>
+<p><strong>已回款查询增补（门票、内导共用）</strong></p>
+<p>筛选项默认展示两行：第一行客户名称、对接负责人、下单时间；第二行订单号、原订单售票员／结算退票人，右侧放“查询、重置、展开”。回款记录单号及其余筛选项点击“展开”后全部显示，点击“收起”折叠；收起保留已填写的条件并继续参与查询。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>查询项</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>支付方式</td>
+<td>新增下拉选择，加载所有允许回款的普通支付方式，不包含“待认领账户”；匹配临客回款充值记录保存的支付方式</td>
+</tr>
+<tr>
+<td>收款资源</td>
+<td>普通输入框，按临客回款充值记录保存的收款资源名称模糊查询</td>
+</tr>
+<tr>
+<td>柜台号／POS编号</td>
+<td>原“收款编号”更名；输入查询，匹配临客回款充值记录保存的柜台号／POS编号</td>
+</tr>
+</tbody></table></div>
+<p>其他查询项保持原功能。门票、内导分别查询当前业务。</p>
+<h4>操作处理</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>勾选／取消勾选</td>
+<td>仅允许符合勾选条件的订单参与选择，更新已选笔数及应回款合计</td>
+</tr>
+<tr>
+<td>点击内导订单号</td>
+<td>在当前页面打开W05内导详情弹窗，关闭后保留查询条件及已勾选订单</td>
+</tr>
+<tr>
+<td>清空</td>
+<td>清空全部已选订单</td>
+</tr>
+<tr>
+<td>回款</td>
+<td>将门票、内导两个标签中全部已勾选订单加载到W12回款弹窗</td>
+</tr>
+<tr>
+<td>临时客户转合作伙伴</td>
+<td>将门票、内导两个标签中全部已勾选订单加载到W15迁移确认弹窗</td>
+</tr>
+<tr>
+<td>待认领款回款</td>
+<td>沿原入口进入W14来源选择及选单流程</td>
+</tr>
+</tbody></table></div>
+<p>已选笔数和应回款合计只包含允许勾选的门票、内导已选订单；未结账内导订单不计入，也不带入回款或迁移弹窗。查询后暂时不在列表中的已选订单仍计入，并一并带入回款或迁移弹窗，不只加载当前标签或当前页。其他保留原功能。</p>
+<p>原型入口：<a href="prototype/index.html?area=partner&partnerPage=temporary">公共临时客户回款列表</a>。</p>
+<p>原型截图：<a href="assets/page-screenshots/W11-ticket-list-20261203.jpg" target="_blank" rel="noopener">W11门票订单列表 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W11门票订单列表原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W11-ticket-list-20261203.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W11-ticket-list-20261203.jpg" alt="W11门票订单列表原型截图"></a></div></details>
+<p>原型截图：<a href="assets/page-screenshots/W11-guide-list-20261207.jpg" target="_blank" rel="noopener">W11内导订单列表 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W11内导订单列表原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W11-guide-list-20261207.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W11-guide-list-20261207.jpg" alt="W11内导订单列表原型截图"></a></div></details>
+<p>原型截图：<a href="assets/page-screenshots/W11-guide-selected-20261207.jpg" target="_blank" rel="noopener">W11跨业务已选合计 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W11跨业务已选合计原型截图</summary><div class="shot-content"><a href="assets/page-screenshots/W11-guide-selected-20261207.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W11-guide-selected-20261207.jpg" alt="W11跨业务已选合计原型截图"></a></div></details>
+<p>原型截图：<a href="assets/page-screenshots/W11-guide-detail-20261207.jpg" target="_blank" rel="noopener">W11当前页打开内导详情 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W11当前页打开内导详情</summary><div class="shot-content"><a href="assets/page-screenshots/W11-guide-detail-20261207.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W11-guide-detail-20261207.jpg" alt="W11当前页打开内导详情"></a></div></details>
+<p>原型截图：<a href="assets/page-screenshots/W11-paid-ticket-20261203.jpg" target="_blank" rel="noopener">W11已回款门票订单 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W11已回款门票订单</summary><div class="shot-content"><a href="assets/page-screenshots/W11-paid-ticket-20261203.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W11-paid-ticket-20261203.jpg" alt="W11已回款门票订单"></a></div></details>
+<p>原型截图：<a href="assets/page-screenshots/W11-paid-ticket-expanded-20261207.jpg" target="_blank" rel="noopener">W11已回款筛选项展开 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W11已回款筛选项展开</summary><div class="shot-content"><a href="assets/page-screenshots/W11-paid-ticket-expanded-20261207.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W11-paid-ticket-expanded-20261207.jpg" alt="W11已回款筛选项展开"></a></div></details>
+<h3 id="W12">W12 公共临时客户回款弹窗</h3>
+<p>路径：W11勾选 → 回款，或W14选来源及订单后进入。</p>
+<h4>页面字段与改动</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>本次改动</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>已选订单</td>
+<td>加载W11门票、内导两个标签中全部已勾选订单，包括查询后暂时不在列表中的已选订单</td>
+</tr>
+<tr>
+<td>订单切换</td>
+<td>按“门票订单”“内导订单”分别展示；标签显示各自笔数，切换不改变本次回款范围</td>
+</tr>
+<tr>
+<td>内导订单字段</td>
+<td>客户名称、对接负责人、结算/退票人、订单号、应回款金额；金额沿用W11口径</td>
+</tr>
+<tr>
+<td>点击内导订单号</td>
+<td>在当前页叠加打开W05内导详情弹窗；关闭详情后保留回款弹窗及已填写内容</td>
+</tr>
+<tr>
+<td>笔数与金额</td>
+<td>按全部已选门票、内导订单合计；不随标签切换改变</td>
+</tr>
+</tbody></table></div>
+<p>门票订单回款保持原功能不变；新增内导订单回款复用原公共临客回款逻辑，支持与门票订单一起回款。</p>
+<h4>收款与账户处理</h4>
+<p>本次应回款合计＝全部已选门票、内导订单的应回款金额之和。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>回款方式</th>
+<th>内导订单沿用的处理逻辑</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>直接收款</td>
+<td>使用原回款弹窗的支付日期、客户/付款人、收款金额、备注及支付区；按原流程选择支付方式及所需收款资源、柜台号／POS编号，完成收款</td>
+</tr>
+<tr>
+<td>待认领款回款</td>
+<td>使用一笔成功且未使用的原充值记录，整笔使用，收款金额由来源带入且只读；沿用原款项的支付方式、收款资源及柜台号／POS编号。本次支付日期按原回款规则填写</td>
+</tr>
+</tbody></table></div>
+<p>收款金额不足应回款合计时提示差额并禁止提交，不允许部分回款；相等时全部结清；超出时须主动确认将差额计入公司其他收入。现金实收、找零及支付校验沿用原功能逻辑。</p>
+<h4>操作处理</h4>
+<p><strong>取消</strong></p>
+<p>返回W11并保留已勾选订单，不收款、不改回款状态。</p>
+<p><strong>确认回款并成功</strong></p>
+<p>门票订单按原回款逻辑处理，保持原功能不变；新增内导订单复用同一套账户处理，具体如下：</p>
+<p><strong>1. 充值处理</strong></p>
+<p>充值、资金流水及冲减欠款沿用原回款逻辑，内导订单纳入同一次处理。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>所选订单</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>仅门票</td>
+<td>保持原功能不变</td>
+</tr>
+<tr>
+<td>门票＋内导</td>
+<td>按两类订单的应回款总和完成同一次充值回款；在原充值记录中增加内导订单关联及各单回款金额</td>
+</tr>
+<tr>
+<td>仅内导</td>
+<td>按所选内导订单的应回款合计，生成公共临客挂帐账户充值记录及对应资金流水、冲减欠款，并保存内导订单关联</td>
+</tr>
+<tr>
+<td>超收部分</td>
+<td>沿原逻辑另记公司其他收入</td>
+</tr>
+</tbody></table></div>
+<p><strong>2. 待认领款来源处理（仅使用待认领款时）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>处理项</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>来源账户</td>
+<td>按所选原充值记录的整笔金额，扣减待认领客户预付款余额</td>
+</tr>
+<tr>
+<td>转出记录</td>
+<td>生成一笔“调账-认领款转出”记录及对应负数资金流水</td>
+</tr>
+<tr>
+<td>原充值记录</td>
+<td>标为“已使用”，保留历史并退出可选来源</td>
+</tr>
+<tr>
+<td>记录关联</td>
+<td>关联原充值记录、转出记录、本次公共临客回款充值记录及其他收入记录（如有）</td>
+</tr>
+<tr>
+<td>报表</td>
+<td>沿用原方案处理</td>
+</tr>
+</tbody></table></div>
+<p><strong>3. 内导订单及流水状态</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>回款成功后的处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>已选内导订单</td>
+<td>挂帐回款标识由“未回款”更新为“已回款”；订单状态仍为“已结算”</td>
+</tr>
+<tr>
+<td>对应押金、补收消费流水</td>
+<td>均标为“已回款”</td>
+</tr>
+<tr>
+<td>原开单、补收、退款交易</td>
+<td>保持不变</td>
+</tr>
+</tbody></table></div>
+<p><strong>4. 内导回款关联与展示</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>关联及展示要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>本次回款充值记录</td>
+<td>关联每笔内导订单；订单明细保存内导订单号及各单实际回款金额</td>
+</tr>
+<tr>
+<td>门票与内导一起回款</td>
+<td>共用同一充值记录，各订单分别保存自己的回款金额</td>
+</tr>
+<tr>
+<td>W11已回款列表</td>
+<td>读取各内导订单及其关联的回款金额</td>
+</tr>
+<tr>
+<td>窗口W18、后台B05充值详情</td>
+<td>原有回款关联订单中增加内导订单及各单回款金额；仅含内导订单时也正常展示</td>
+</tr>
+</tbody></table></div>
+<h4>校验与判断</h4>
+<ul>
+<li>提交时重新核验所选订单状态及欠款金额；发生变化时要求重新查选。待认领款另核验来源仍未使用、余额足够。</li>
+<li>支付日期、客户/负责人不一致确认及其他支付校验，内导订单沿用原回款逻辑。</li>
+<li>充值、其他收入、来源转出、账户金额及订单回款标识一起成功或失败；失败不结清订单，重试不重复记账。</li>
+<li>成功后刷新列表并清空本次选择，已回款内导订单进入W11已回款列表。</li>
+</ul>
+<p>原型入口：<a href="prototype/index.html?area=partner&partnerPage=temporary">公共临时客户回款列表 → 勾选门票、内导订单 → 回款</a>。</p>
+<p>原型截图：<a href="assets/page-screenshots/W12-repayment-ticket-20261203.jpg" target="_blank" rel="noopener">W12门票订单视图 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W12门票订单视图</summary><div class="shot-content"><a href="assets/page-screenshots/W12-repayment-ticket-20261203.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W12-repayment-ticket-20261203.jpg" alt="W12门票订单视图"></a></div></details>
+<p>原型截图：<a href="assets/page-screenshots/W12-repayment-guide-20261207.jpg" target="_blank" rel="noopener">W12内导订单视图 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W12内导订单视图</summary><div class="shot-content"><a href="assets/page-screenshots/W12-repayment-guide-20261207.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W12-repayment-guide-20261207.jpg" alt="W12内导订单视图"></a></div></details>
+<h3 id="W13">W13 多订单客户/负责人不一致确认</h3>
+<p>路径：W12回款或W15临客转合作伙伴，所选订单客户名称或对接负责人不一致时。</p>
+<h4>本次改动</h4>
+<p>沿用原二次确认逻辑，将已选内导订单一并纳入判断。仅门票、仅内导、门票与内导混合选择，均按全部已选订单比较客户名称及对接负责人；任一项不一致时提示核实是否属于同一客户。</p>
+<h4>操作处理</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>返回修改／核对</td>
+<td>返回原操作弹窗核对，不执行回款或迁移，保留已选订单及填写内容</td>
+</tr>
+<tr>
+<td>确认继续</td>
+<td>沿原流程继续本次回款或迁移；仍须通过金额、订单状态及待认领款来源等原有校验</td>
+</tr>
+</tbody></table></div>
+<p>允许人工确认继续，保持原功能逻辑不变。沿原逻辑保存确认人、确认时间及订单快照；调整已选订单后，须重新判断并确认。本弹窗不是独立菜单。</p>
+<h3 id="W14">W14 待认领款回款：三个弹窗</h3>
+<p>路径：公共临时客户回款 → 待认领款回款 → 选择款项 → 选择订单 → 公共临时客户回款。</p>
+<h4>1. 选择款项弹窗</h4>
+<p>查询、列表及单选规则保持原功能不变。选择一笔成功且未使用的待认领充值记录，点击“下一步：选择订单”，将该笔款项带入第二个弹窗。</p>
+<h4>2. 选择订单弹窗</h4>
+<p><strong>页面字段与改动</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>本次改动</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>订单切换</td>
+<td>在查询条件下方、订单列表上方增加“门票订单／内导订单”切换，右侧显示两类订单各自已选笔数</td>
+</tr>
+<tr>
+<td>内导加载范围</td>
+<td>与W11内导待回款列表一致，包含符合条件的未结账订单</td>
+</tr>
+<tr>
+<td>内导列表字段</td>
+<td>客户名称、对接负责人、结算/退票人、订单号、订单状态、应回款金额、订单总金额、已退款金额、下单时间；取值同W11</td>
+</tr>
+<tr>
+<td>内导订单号</td>
+<td>当前页打开W05内导详情弹窗，关闭后保留所选款项、查询条件及已选订单</td>
+</tr>
+</tbody></table></div>
+<p>1024×768下缩短客户综合搜索框、加宽金额输入框；搜索、日期、金额及查询按钮统一32px高度。</p>
+<p><strong>操作处理</strong></p>
+<ul>
+<li>未结账内导订单正常显示订单状态，复选框禁用，不计入已选笔数及应回款合计；已结算且符合W11回款条件的订单才允许勾选。</li>
+<li>勾选、切换业务、翻页及查询均保留全部已选门票、内导订单。底部已选笔数及应回款合计按两类订单全部已选计算。</li>
+<li>将本笔款项金额与上述应回款合计比较：不足时提示差额并禁止下一步；相等或超出时可进入第三个弹窗，超额处理在第三步确认。金额判断沿用原逻辑，仅合计范围增加内导订单。</li>
+<li>点击“下一步：确认回款”，将本笔款项及全部已选门票、内导订单传入第三个弹窗；仅选内导订单也可继续。</li>
+<li>“重新选择款项”沿原逻辑返回第一步并清空原选单；取消不扣款、不改变订单回款标识。</li>
+</ul>
+<h4>3. 公共临时客户回款弹窗（待认领款方式）</h4>
+<p>复用W12回款弹窗，带入第二步选定的款项和订单。</p>
+<p><strong>页面字段与改动</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>本次改动／取值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>已选订单</td>
+<td>门票、内导分别切换展示，带入第二步的全部已选订单；内导字段及详情入口同W12</td>
+</tr>
+<tr>
+<td>笔数、订单应回款及应回款合计</td>
+<td>按第二步全部已选门票、内导订单计算，切换标签不改变合计</td>
+</tr>
+<tr>
+<td>本次收款金额及来源摘要</td>
+<td>本次收款金额取所选原充值记录的整笔金额，只读；来源摘要沿原逻辑显示所选款项、原支付方式及柜台号／POS编号</td>
+</tr>
+</tbody></table></div>
+<p><strong>操作处理</strong></p>
+<ul>
+<li>取消沿原流程返回选单弹窗，保留所选款项和订单。</li>
+<li>确认回款的金额、日期、来源使用状态及订单状态校验沿用原逻辑；客户名称或负责人不一致时按W13确认。</li>
+<li>成功处理按W12执行：门票保持原功能不变，内导纳入同一充值回款并保存逐单关联，内导订单及对应消费流水更新为“已回款”；仅选内导也须完成充值回款。待认领来源扣款、转出、已使用标识及其他收入处理同W12，不另做一套。</li>
+</ul>
+<p>原型入口：<a href="prototype/index.html?area=partner&partnerPage=temporary">公共临时客户回款 → 点击“待认领款回款” → 依次查看三个弹窗</a>。</p>
+<p>原型截图：<a href="assets/page-screenshots/W14-step1-source-20261207.jpg" target="_blank" rel="noopener">第一步：选择款项 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W14第一步选择款项</summary><div class="shot-content"><a href="assets/page-screenshots/W14-step1-source-20261207.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W14-step1-source-20261207.jpg" alt="W14第一步选择款项"></a></div></details>
+<p>原型截图：<a href="assets/page-screenshots/W14-step2-orders-20261207.jpg" target="_blank" rel="noopener">第二步：选择订单 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W14第二步选择订单</summary><div class="shot-content"><a href="assets/page-screenshots/W14-step2-orders-20261207.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W14-step2-orders-20261207.jpg" alt="W14第二步选择订单"></a></div></details>
+<p>原型截图：<a href="assets/page-screenshots/W14-step3-repayment-20261207.jpg" target="_blank" rel="noopener">第三步：公共临时客户回款 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W14第三步公共临时客户回款</summary><div class="shot-content"><a href="assets/page-screenshots/W14-step3-repayment-20261207.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W14-step3-repayment-20261207.jpg" alt="W14第三步公共临时客户回款"></a></div></details>
+<h3 id="W15">W15 临时客户转伙伴：确认迁移订单</h3>
+<p>路径：公共临时客户回款 → 待回款 → 勾选订单 → 临时客户转合作伙伴 → 确认待迁移订单。</p>
+<h4>页面字段与改动</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>本次改动</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>已选订单</td>
+<td>加载W11门票、内导两个标签中全部已勾选订单，包括查询后暂时不在列表中的已选订单</td>
+</tr>
+<tr>
+<td>订单切换</td>
+<td>按门票、内导分别展示，标签显示各自笔数；切换及分页不改变本次迁移范围</td>
+</tr>
+<tr>
+<td>内导列表字段</td>
+<td>客户名称、对接负责人、结算/退票人、订单号、应迁移金额、订单总金额、已退款金额</td>
+</tr>
+<tr>
+<td>字段取值</td>
+<td>沿用W11对应字段；应迁移金额取该内导订单尚欠金额，即开单＋补收－退款，对应内导订单记录的实收金额</td>
+</tr>
+<tr>
+<td>内导订单号</td>
+<td>当前页打开W05内导详情弹窗；关闭详情后保留迁移弹窗及已选订单</td>
+</tr>
+<tr>
+<td>迁移金额合计</td>
+<td>底部按全部已选门票、内导订单合计；切换标签不改变合计</td>
+</tr>
+</tbody></table></div>
+<h4>操作处理</h4>
+<ul>
+<li>取消：沿原流程返回列表，保留勾选，不执行迁移。</li>
+<li>下一步：按下表核对，通过后进入W16。</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>核对及传递</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>迁移条件</td>
+<td>核验全部已选订单仍可迁移；内导须为公共临客挂帐、已结算、挂帐回款标识为“未回款”、仍有正欠款且未迁移</td>
+</tr>
+<tr>
+<td>客户／负责人核对</td>
+<td>客户名称或负责人不一致时，沿W13确认</td>
+</tr>
+<tr>
+<td>进入W16</td>
+<td>带入全部已选订单、对应原交易及资金流水关联信息、迁移金额合计</td>
+</tr>
+</tbody></table></div>
+<p>门票订单、原账户摘要及其他校验保持原功能不变；本步骤核对迁移范围及金额；订单归属、账户欠款及对应资金流水的迁移处理，在W16确认成功时执行。</p>
+<p>原型入口：<a href="prototype/index.html?area=partner&partnerPage=temporary">公共临时客户回款 → 勾选门票、内导订单 → 临时客户转合作伙伴</a>。</p>
+<p>原型截图：<a href="assets/page-screenshots/W15-ticket-20261205.png" target="_blank" rel="noopener">W15门票视图 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W15门票视图</summary><div class="shot-content"><a href="assets/page-screenshots/W15-ticket-20261205.png" target="_blank" rel="noopener"><img src="assets/page-screenshots/W15-ticket-20261205.png" alt="W15门票视图"></a></div></details>
+<p>原型截图：<a href="assets/page-screenshots/W15-guide-20261205.png" target="_blank" rel="noopener">W15内导视图 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W15内导视图</summary><div class="shot-content"><a href="assets/page-screenshots/W15-guide-20261205.png" target="_blank" rel="noopener"><img src="assets/page-screenshots/W15-guide-20261205.png" alt="W15内导视图"></a></div></details>
+<h3 id="W16">W16 临时客户转伙伴：目标方式及表单</h3>
+<p>路径：临时客户转合作伙伴 → 确认待迁移订单 → 下一步 → 目标合作伙伴。</p>
+<h4>1. 创建新的长期合作伙伴</h4>
+<p>新建伙伴字段、校验及开户逻辑保持原功能不变；已选笔数及迁移金额合计包含W15传入的全部门票、内导订单。最终确认时创建伙伴并完成迁移，上一步或取消不创建档案。</p>
+<h4>2. 选择已有合作伙伴</h4>
+<p>伙伴选择、资料摘要及默认账户类型沿用原功能。选择同一个目标伙伴，承接全部已选门票、内导订单；仅选内导订单也能迁移。</p>
+<h4>3. 确认迁移成功后的内导处理</h4>
+<p>门票订单及原迁移处理保持不变，新增内导订单参与以下处理：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>内导订单处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>订单归属</td>
+<td>更新为所选长期合作伙伴，关联其实际承接账户；W05合作伙伴信息展示目标伙伴的合作类型、合作伙伴名称、对接负责人、联系人及联系电话，不增加客户名称。原临客客户名称、原对接负责人保留在本单迁移前的记录中，在合作伙伴变更记录中展示</td>
+</tr>
+<tr>
+<td>订单状态</td>
+<td>仍为“已结算”</td>
+</tr>
+<tr>
+<td>临客回款标识</td>
+<td>迁移后不再适用；长期伙伴订单不展示、不维护此标识。原临客阶段的状态保留在迁移历史中，当前值如何清理由开发结合现有存储确定</td>
+</tr>
+<tr>
+<td>临客回款列表</td>
+<td>按订单当前伙伴及账户关联加载；迁移后已归属长期伙伴及目标账户，不再属于公共临客待回款或已回款列表的加载范围</td>
+</tr>
+<tr>
+<td>原内导交易</td>
+<td>原订单号、开单时间、开单人，以及开单、补收、退款交易的金额、时间及原操作人均保持不变</td>
+</tr>
+<tr>
+<td>原公共临客流水</td>
+<td>保留原消费、退款返还流水的归属、金额和时间，不删除或搬走历史流水</td>
+</tr>
+<tr>
+<td>目标伙伴账户</td>
+<td>使用目标伙伴默认账户，按本单原押金、补收分别生成消费扣减记录；原退款分别生成退款增加记录。各笔关联内导订单及对应原交易、原资金流水，账户净扣减等于本单迁移金额。原流水关联在内部保留，界面不展示原流水号；备注按B03显示来源及对应内导订单号</td>
+</tr>
+<tr>
+<td>公共临客账户</td>
+<td>同一次成功迁移生成一笔“调账-往来”记录及同额资金流水，按本批门票与内导订单净迁移金额合计冲平欠款；目标伙伴仍逐笔生成对应消费、退款流水</td>
+</tr>
+<tr>
+<td>迁移记录与详情</td>
+<td>按各内导订单保存迁移前的客户名称、对接负责人及原伙伴，同时保存目标伙伴、实际承接账户、迁移金额、操作人和迁移成功时间。W05在合作伙伴信息下展示变更记录：原合作伙伴、客户名称、对接负责人、现合作伙伴、操作人、变更时间。多订单迁移时各单读取各自原信息，不取本批第一单或目标伙伴资料替代</td>
+</tr>
+</tbody></table></div>
+<p><strong>目标伙伴流水示例</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>原订单交易</th>
+<th>目标伙伴账户生成的流水</th>
+<th>净迁移金额</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>押金200元</td>
+<td>消费扣减200元</td>
+<td>200元</td>
+</tr>
+<tr>
+<td>押金200元＋补收50元</td>
+<td>押金消费扣减200元、补收消费扣减50元，共两笔</td>
+<td>250元</td>
+</tr>
+<tr>
+<td>押金200元－退款50元</td>
+<td>押金消费扣减200元、退款增加50元，共两笔</td>
+<td>150元</td>
+</tr>
+</tbody></table></div>
+<p>上述流水关联及存储方式为产品建议，具体实现由开发及其Agent结合现有交易和账户逻辑梳理确定；业务上须逐笔可追溯，不能只生成一笔净额消费。</p>
+<h4>校验与操作</h4>
+<ul>
+<li>提交时核验全部已选订单仍可迁移、金额未变化，目标伙伴及账户有效；目标默认账户类型变化时须重新确认。新建伙伴校验沿原功能。</li>
+<li>迁移不校验目标余额／额度是否充足，沿用原迁移规则；后续新消费仍按对应账户规则校验。</li>
+<li>上一步保留所选订单及本次表单；取消不迁移。创建档案、订单归属、账户及流水处理一起成功或失败，重试不重复处理。</li>
+<li>迁移不实际收款，不计充值实收；后续真正充值仍走伙伴普通充值流程。</li>
+</ul>
+<p>原型入口：<a href="prototype/index.html?area=partner&partnerPage=temporary">公共临时客户回款 → 勾选订单 → 临时客户转合作伙伴 → 下一步</a>。</p>
+<p>原型截图：<a href="assets/page-screenshots/W16-new-20261205.png" target="_blank" rel="noopener">W16创建新的长期合作伙伴 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W16创建新的长期合作伙伴</summary><div class="shot-content"><a href="assets/page-screenshots/W16-new-20261205.png" target="_blank" rel="noopener"><img src="assets/page-screenshots/W16-new-20261205.png" alt="W16创建新的长期合作伙伴"></a></div></details>
+<p>原型截图：<a href="assets/page-screenshots/W16-existing-20261205.png" target="_blank" rel="noopener">W16选择已有合作伙伴 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看W16选择已有合作伙伴</summary><div class="shot-content"><a href="assets/page-screenshots/W16-existing-20261205.png" target="_blank" rel="noopener"><img src="assets/page-screenshots/W16-existing-20261205.png" alt="W16选择已有合作伙伴"></a></div></details>
+<h3 id="W17">W17 账户充值记录列表</h3>
+<p>路径：合作伙伴 → 账户充值记录。</p>
+<h4>记录展示</h4>
+<p>沿用原列表字段、查询及查看操作，将内导回款及迁移结果纳入原记录。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>业务情况</th>
+<th>列表记录</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>仅内导订单回款</td>
+<td>显示一笔公共临客挂帐账户“充值”记录，金额取本次内导应回款合计</td>
+</tr>
+<tr>
+<td>门票＋内导一起回款</td>
+<td>共用一笔“充值”记录，金额取两类订单应回款合计；不按订单或业务类型拆成多笔</td>
+</tr>
+<tr>
+<td>临客订单转长期伙伴</td>
+<td>显示原“调账-往来”记录，金额取本批净迁移金额；不计实际收款</td>
+</tr>
+</tbody></table></div>
+<p>申请人／售票员、窗口、支付日期及实际时间沿用原字段规则；迁移没有实际支付，相关支付字段沿原规则展示。列表筛选及处理操作名称沿用原功能，与B04、B03使用同一记录。</p>
+<p>长期伙伴普通充值沿用原流程。临客回款成功后，售票窗口账户充值记录与后台B04账户充值均展示同一笔充值记录，单号、账户及金额一致，不重复生成。</p>
+<p>点击查看进入W18，展示本笔记录关联的门票、内导订单及各单金额。</p>
+<p>原型入口：<a href="prototype/index.html?area=partner&partnerPage=account">合作伙伴 → 账户充值记录</a>。</p>
+<h3 id="W18">W18 账户充值记录详情</h3>
+<p>路径：W17查看、回款记录链接、资金流水单号。</p>
+<p><a href="W18-逐项核对.html">逐项检查全部场景、修改依据及截图</a>。</p>
+<p>沿用原充值详情两列带边框表格、字段顺序及关闭操作。本次在原“挂帐回款处理结果”中接入内导订单；售票窗口W18与后台B05读取同一笔充值记录及关联明细；同一场景的展示内容、字段名称、关联单号、金额和展示格式保持一致，单号均可查看对应详情。</p>
+<h4>展示规则</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>区域</th>
+<th>显示规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>通用字段</td>
+<td>单号、合作类型、伙伴名称、账户号、处理操作、账户类型、金额、支付信息、操作人、时间、售票窗口、备注及资料沿用原详情</td>
+</tr>
+<tr>
+<td>长期伙伴充值</td>
+<td>沿用原充值详情；原“其他收入充值记录单号”独立行保留，不是本次新增。长期伙伴充值不按订单平账</td>
+</tr>
+<tr>
+<td>仅门票回款</td>
+<td>沿用原门票回款详情，无改动</td>
+</tr>
+<tr>
+<td>内导回款</td>
+<td>与门票一样逐单文字展示，不用表格；显示内导订单笔数及明细：内导订单号、开单押金、补收金额、退款金额、本次回款金额；无补收、退款时为0.00</td>
+</tr>
+<tr>
+<td>内导订单号</td>
+<td>点击在当前页叠加打开W05内导订单详情，查看本单开单、补收、退款交易；关闭订单详情后保留充值详情</td>
+</tr>
+<tr>
+<td>混合回款</td>
+<td>同一笔充值中，门票与内导分别展示；本次平帐金额为全部关联订单实际回款金额之和</td>
+</tr>
+<tr>
+<td>金额来源</td>
+<td>展示本次回款时的金额及关联结果；每单回款金额为开单押金＋补收－成功退款，不取整批总额代替单笔金额</td>
+</tr>
+<tr>
+<td>关联单号</td>
+<td>按原方案W13/B08放置来源、转出、目标关联，保留原其他收入单号独立行及查看／复制功能；QA2偏差另列开发问题</td>
+</tr>
+</tbody></table></div>
+<p>本节共列22个场景。标题标注“本期修改”的，仅修改标明的内导回款或迁移关联部分；标注“本期不改动”的，仅为梳理整体详情页逻辑而展示。QA2存量偏差另见开发整改清单，不作为本期新增需求。</p>
+<p>下面按业务场景核对显示。原有区域保持原有字段位置，不把一类记录的格式套给另一类。内导只增加订单笔数、订单号、押金、补收、退款及回款金额。下方截图均为本地审阅示例，不是QA2截图；QA2核查记录及原方案证据见<a href="W18-逐项核对.html">W18逐项核对清单</a>。</p>
+<h4>执行依据与线上偏差</h4>
+<p>按原方案及本次内导增量执行；QA2当前显示不作为改写原方案的依据。原方案要求的来源／转出／目标关联放回备注／关联处理区，原“其他收入充值记录单号”独立行保留。门票回款保留消费总额、退款总额及关联售后单；内导退款仍在内导订单详情查看，不另设内导售后单区。</p>
+<p><a href="qa/R12-充值详情开发整改对照.html">开发整改对照：原方案要求、QA2实际、具体修改及复测标准</a>。</p>
+<h4>一、长期伙伴充值及待认领款关联（为梳理整体详情页逻辑而展示，本期不改动）</h4>
+<p><strong>1. 长期伙伴普通充值（为梳理整体详情页逻辑而展示，本期不改动）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th>详情显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加内导前</td>
+<td>通用详情及人工备注，无订单平账区。</td>
+</tr>
+<tr>
+<td>加内导后</td>
+<td>相同。</td>
+</tr>
+</tbody></table></div>
+<p>示例：充值200元；备注“12月账户充值”。</p>
+<p>原型操作入口：<a href="prototype/index.html?area=partner&partnerPage=account">长期伙伴普通充值</a>。</p>
+<details class="prototype-shot"><summary>查看W18－长期伙伴普通充值</summary><div class="shot-content"><a href="assets/page-screenshots/W18-long-plain-20261208.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-long-plain-20261208.jpg" alt="W18－长期伙伴普通充值"></a></div></details>
+<p><strong>2. 长期伙伴普通充值＋其他收入（为梳理整体详情页逻辑而展示，本期不改动）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th>详情显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加内导前</td>
+<td>伙伴充值与其他收入分别生成记录；原窗口充值详情在备注后、资料前独立显示“其他收入充值记录单号”。</td>
+</tr>
+<tr>
+<td>加内导后</td>
+<td>保留原独立关联行、查看及复制，不因内导改动位置。</td>
+</tr>
+</tbody></table></div>
+<p>示例：收款250元，伙伴充值200元，其他收入50元。</p>
+<p>原型操作入口：<a href="prototype/index.html?area=partner&partnerPage=account">长期伙伴普通充值＋其他收入</a>。</p>
+<details class="prototype-shot"><summary>查看W18－长期伙伴普通充值＋其他收入</summary><div class="shot-content"><a href="assets/page-screenshots/W18-long-extra-20261208.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-long-extra-20261208.jpg" alt="W18－长期伙伴普通充值＋其他收入"></a></div></details>
+<p><strong>3. 待认领款全部充值长期伙伴（为梳理整体详情页逻辑而展示，本期不改动）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th>详情显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加内导前</td>
+<td>目标充值关联来源入款及认领款转出记录。</td>
+</tr>
+<tr>
+<td>加内导后</td>
+<td>相同。</td>
+</tr>
+</tbody></table></div>
+<p>示例：待认领250元全额给伙伴充值250元，来源转出－250元。</p>
+<p>原型操作入口：<a href="prototype/index.html?area=partner&partnerPage=account">待认领款全部充值长期伙伴</a>。</p>
+<details class="prototype-shot"><summary>查看W18－待认领款全部充值长期伙伴</summary><div class="shot-content"><a href="assets/page-screenshots/W18-long-claim-20261208.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-long-claim-20261208.jpg" alt="W18－待认领款全部充值长期伙伴"></a></div></details>
+<p><strong>4. 待认领款分配为伙伴充值＋其他收入（为梳理整体详情页逻辑而展示，本期不改动）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th>详情显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加内导前</td>
+<td>来源、转出、目标充值、其他收入相互关联。</td>
+</tr>
+<tr>
+<td>加内导后</td>
+<td>相同。</td>
+</tr>
+</tbody></table></div>
+<p>示例：来源250元，伙伴充值200元，其他收入50元，转出－250元。</p>
+<p>原型示例：<a href="prototype/index.html?area=partner&partnerPage=account&recordNo=RGWL1796783824481-5fc51">待认领款分配为伙伴充值＋其他收入</a>。</p>
+<details class="prototype-shot"><summary>查看W18－待认领款分配为伙伴充值＋其他收入</summary><div class="shot-content"><a href="assets/page-screenshots/W18-long-split-20261209.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-long-split-20261209.jpg" alt="W18－待认领款分配为伙伴充值＋其他收入"></a></div></details>
+<details class="prototype-shot"><summary>查看B05－待认领款分配为伙伴充值＋其他收入（后台同笔记录）</summary><div class="shot-content"><a href="assets/page-screenshots/B05-long-split-20261209.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/B05-long-split-20261209.jpg" alt="B05－待认领款分配为伙伴充值＋其他收入（后台同笔记录）"></a></div></details>
+<p><strong>5. 原待认领入款尚未使用（为梳理整体详情页逻辑而展示，本期不改动）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th>详情显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加内导前</td>
+<td>显示原入款及未使用状态，尚无使用结果。</td>
+</tr>
+<tr>
+<td>加内导后</td>
+<td>相同。</td>
+</tr>
+</tbody></table></div>
+<p>示例：原待认领入款250元，未使用。</p>
+<p>原型操作入口：<a href="prototype/index.html?area=partner&partnerPage=account">原待认领入款尚未使用</a>。</p>
+<details class="prototype-shot"><summary>查看W18－原待认领入款尚未使用</summary><div class="shot-content"><a href="assets/page-screenshots/W18-source-unused-20261208.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-source-unused-20261208.jpg" alt="W18－原待认领入款尚未使用"></a></div></details>
+<p><strong>6. 原待认领入款已使用（为梳理整体详情页逻辑而展示，本期不改动）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th>详情显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加内导前</td>
+<td>显示已使用；备注关联依次为客户充值、其他收入、调账－认领款转出记录。</td>
+</tr>
+<tr>
+<td>加内导后</td>
+<td>相同。</td>
+</tr>
+</tbody></table></div>
+<p>示例：原入款250元；关联－250元转出、200元伙伴充值及50元其他收入。</p>
+<p>原型示例：<a href="prototype/index.html?area=partner&partnerPage=account&recordNo=RGU1796783799260-rxhbo">原待认领入款已使用</a>。</p>
+<details class="prototype-shot"><summary>查看W18－原待认领入款已使用</summary><div class="shot-content"><a href="assets/page-screenshots/W18-source-used-20261209.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-source-used-20261209.jpg" alt="W18－原待认领入款已使用"></a></div></details>
+<details class="prototype-shot"><summary>查看B05－原待认领入款已使用（后台同笔记录）</summary><div class="shot-content"><a href="assets/page-screenshots/B05-source-used-20261209.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/B05-source-used-20261209.jpg" alt="B05－原待认领入款已使用（后台同笔记录）"></a></div></details>
+<p><strong>7. 调账－认领款转出记录（为梳理整体详情页逻辑而展示，本期不改动）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th>详情显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加内导前</td>
+<td>负数转出记录关联来源、客户充值及其他收入记录。</td>
+</tr>
+<tr>
+<td>加内导后</td>
+<td>相同。</td>
+</tr>
+</tbody></table></div>
+<p>示例：调账－认领款转出－250元，表示从待认领账户扣出，不是退款给客户。</p>
+<p>原型示例：<a href="prototype/index.html?area=partner&partnerPage=account&recordNo=RGOUTRGWL1796783824481-5fc51-1">调账－认领款转出记录</a>。</p>
+<details class="prototype-shot"><summary>查看W18－调账－认领款转出记录</summary><div class="shot-content"><a href="assets/page-screenshots/W18-claim-transfer-20261209.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-claim-transfer-20261209.jpg" alt="W18－调账－认领款转出记录"></a></div></details>
+<details class="prototype-shot"><summary>查看B05－调账－认领款转出记录（后台同笔记录）</summary><div class="shot-content"><a href="assets/page-screenshots/B05-claim-transfer-20261209.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/B05-claim-transfer-20261209.jpg" alt="B05－调账－认领款转出记录（后台同笔记录）"></a></div></details>
+<p><strong>8. 独立其他收入记录（为梳理整体详情页逻辑而展示，本期不改动）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th>详情显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加内导前</td>
+<td>显示公司其他收入及来源／目标充值关联。</td>
+</tr>
+<tr>
+<td>加内导后</td>
+<td>相同。</td>
+</tr>
+</tbody></table></div>
+<p>示例：公司其他收入50元；查看相应来源、转出、伙伴充值。</p>
+<p>原型示例：<a href="prototype/index.html?area=partner&partnerPage=account&recordNo=QTSRL1796783824481-5fc51">独立其他收入记录</a>。</p>
+<details class="prototype-shot"><summary>查看W18－独立其他收入记录</summary><div class="shot-content"><a href="assets/page-screenshots/W18-income-linked-20261209.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-income-linked-20261209.jpg" alt="W18－独立其他收入记录"></a></div></details>
+<details class="prototype-shot"><summary>查看B05－独立其他收入记录（后台同笔记录）</summary><div class="shot-content"><a href="assets/page-screenshots/B05-income-linked-20261209.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/B05-income-linked-20261209.jpg" alt="B05－独立其他收入记录（后台同笔记录）"></a></div></details>
+<p><strong>9. 款项全部计公司其他收入（为梳理整体详情页逻辑而展示，本期不改动）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th>详情显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加内导前</td>
+<td>无零元伙伴充值记录，在其他收入详情查看。</td>
+</tr>
+<tr>
+<td>加内导后</td>
+<td>相同。</td>
+</tr>
+</tbody></table></div>
+<p>示例：待认领400元全部计其他收入，关联来源及－400元转出。</p>
+<p>原型操作入口：<a href="prototype/index.html?area=partner&partnerPage=income">款项全部计公司其他收入</a>。</p>
+<details class="prototype-shot"><summary>查看W18－款项全部计公司其他收入</summary><div class="shot-content"><a href="assets/page-screenshots/W18-income-all-20261208.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-income-all-20261208.jpg" alt="W18－款项全部计公司其他收入"></a></div></details>
+<h4>二、临客回款明细</h4>
+<p><strong>10. 仅门票订单，无退款（为梳理整体详情页逻辑而展示，本期不改动）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th>详情显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加内导前</td>
+<td>显示平帐金额、关联订单笔数、订单号及各单金额。</td>
+</tr>
+<tr>
+<td>加内导后</td>
+<td>沿用原门票回款详情，无改动。</td>
+</tr>
+</tbody></table></div>
+<p>示例：门票DD202610240006回款150元。</p>
+<p>原型操作入口：<a href="prototype/index.html?area=partner&partnerPage=account">仅门票订单，无退款</a>。</p>
+<details class="prototype-shot"><summary>查看W18－仅门票订单，无退款</summary><div class="shot-content"><a href="assets/page-screenshots/W18-ticket-20261208.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-ticket-20261208.jpg" alt="W18－仅门票订单，无退款"></a></div></details>
+<p><strong>11. 仅门票订单，回款前部分退款（为梳理整体详情页逻辑而展示，本期不改动）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th>详情显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加内导前</td>
+<td>原方案显示平账金额、关联订单笔数及消费总额、关联售后单笔数及退款总额；单号可查看、复制。</td>
+</tr>
+<tr>
+<td>加内导后</td>
+<td>沿用原门票回款详情，无改动。</td>
+</tr>
+</tbody></table></div>
+<p>示例：门票消费200元、退款50元，本次回款150元。</p>
+<p>原型操作入口：<a href="prototype/index.html?area=partner&partnerPage=account">仅门票订单，回款前部分退款</a>。</p>
+<details class="prototype-shot"><summary>查看W18－仅门票订单，回款前部分退款</summary><div class="shot-content"><a href="assets/page-screenshots/W18-ticket-refund-20261208.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-ticket-refund-20261208.jpg" alt="W18－仅门票订单，回款前部分退款"></a></div></details>
+<p><strong>12. 仅内导订单，押金直接结清（本期修改：增加内导回款明细）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th>详情显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加内导前</td>
+<td>无内导回款明细。</td>
+</tr>
+<tr>
+<td>加内导后</td>
+<td>逐单展示内导回款明细。</td>
+</tr>
+</tbody></table></div>
+<p>示例：开单押金200元、补收0元、退款0元，本次回款200元；固定收费、计时等额结账采用同一格式。</p>
+<p>本次平帐金额：<strong>200.00元</strong>；内导订单：<strong>1笔</strong>。</p>
+<pre><code class="language-text">NG202612080101　回款 200.00 元
+开单押金 200.00 元；补收 0.00 元；退款 0.00 元
+</code></pre>
+<p>内导订单号可点击查看W05详情。</p>
+<p>原型操作入口：<a href="prototype/index.html?area=partner&partnerPage=account">仅内导订单，押金直接结清</a>。</p>
+<details class="prototype-shot"><summary>查看W18－仅内导订单，押金直接结清</summary><div class="shot-content"><a href="assets/page-screenshots/W18-guide-plain-20261208.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-guide-plain-20261208.jpg" alt="W18－仅内导订单，押金直接结清"></a></div></details>
+<p><strong>13. 仅内导订单，结账补收（本期修改：增加内导回款明细）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th>详情显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加内导前</td>
+<td>无内导回款明细。</td>
+</tr>
+<tr>
+<td>加内导后</td>
+<td>逐单展示内导回款明细，同一订单计1笔。</td>
+</tr>
+</tbody></table></div>
+<p>示例：开单押金200元、补收50元、退款0元，本次回款250元。</p>
+<p>本次平帐金额：<strong>250.00元</strong>；内导订单：<strong>1笔</strong>。</p>
+<pre><code class="language-text">NG202612080102　回款 250.00 元
+开单押金 200.00 元；补收 50.00 元；退款 0.00 元
+</code></pre>
+<p>内导订单号可点击查看W05详情。</p>
+<p>原型操作入口：<a href="prototype/index.html?area=partner&partnerPage=account">仅内导订单，结账补收</a>。</p>
+<details class="prototype-shot"><summary>查看W18－仅内导订单，结账补收</summary><div class="shot-content"><a href="assets/page-screenshots/W18-guide-supplement-20261208.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-guide-supplement-20261208.jpg" alt="W18－仅内导订单，结账补收"></a></div></details>
+<p><strong>14. 仅内导订单，结账退款后仍有欠款（本期修改：增加内导回款明细）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th>详情显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加内导前</td>
+<td>无内导回款明细。</td>
+</tr>
+<tr>
+<td>加内导后</td>
+<td>逐单展示内导回款明细，退款交易在内导订单详情查看，不另列内导退款单区块。</td>
+</tr>
+</tbody></table></div>
+<p>示例：开单押金200元、补收0元、退款50元，本次回款150元。</p>
+<p>本次平帐金额：<strong>150.00元</strong>；内导订单：<strong>1笔</strong>。</p>
+<pre><code class="language-text">NG202612080103　回款 150.00 元
+开单押金 200.00 元；补收 0.00 元；退款 50.00 元
+</code></pre>
+<p>内导订单号可点击查看W05详情。</p>
+<p>原型操作入口：<a href="prototype/index.html?area=partner&partnerPage=account">仅内导订单，结账退款后仍有欠款</a>。</p>
+<details class="prototype-shot"><summary>查看W18－仅内导订单，结账退款后仍有欠款</summary><div class="shot-content"><a href="assets/page-screenshots/W18-guide-refund-20261208.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-guide-refund-20261208.jpg" alt="W18－仅内导订单，结账退款后仍有欠款"></a></div></details>
+<p><strong>15. 多笔内导订单，不同结账分支（本期修改：增加内导回款明细）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th>详情显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加内导前</td>
+<td>无内导回款明细。</td>
+</tr>
+<tr>
+<td>加内导后</td>
+<td>逐单列押金、补收、退款及回款，并合计。</td>
+</tr>
+</tbody></table></div>
+<p>示例：三单回款200、250、150元，合计600元；每单开单押金200元，其中一单补50元、一单退50元。</p>
+<p>本次平帐金额：<strong>600.00元</strong>；内导订单：<strong>3笔</strong>。</p>
+<pre><code class="language-text">NG202612080101　回款 200.00 元
+开单押金 200.00 元；补收 0.00 元；退款 0.00 元
+
+NG202612080102　回款 250.00 元
+开单押金 200.00 元；补收 50.00 元；退款 0.00 元
+
+NG202612080103　回款 150.00 元
+开单押金 200.00 元；补收 0.00 元；退款 50.00 元
+</code></pre>
+<p>内导订单号可点击查看W05详情。</p>
+<p>原型操作入口：<a href="prototype/index.html?area=partner&partnerPage=account">多笔内导订单，不同结账分支</a>。</p>
+<details class="prototype-shot"><summary>查看W18－多笔内导订单，不同结账分支</summary><div class="shot-content"><a href="assets/page-screenshots/W18-guide-multi-20261208.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-guide-multi-20261208.jpg" alt="W18－多笔内导订单，不同结账分支"></a></div></details>
+<p><strong>16. 门票＋内导一起回款，无退款（本期修改：增加内导回款明细）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th>详情显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加内导前</td>
+<td>只有门票订单关联。</td>
+</tr>
+<tr>
+<td>加内导后</td>
+<td>同一充值中分门票、内导展示。</td>
+</tr>
+</tbody></table></div>
+<p>示例：门票150元＋内导200元，平帐350元。</p>
+<p>本次平帐金额：<strong>350.00元</strong>；内导订单：<strong>1笔</strong>。</p>
+<pre><code class="language-text">NG202612080101　回款 200.00 元
+开单押金 200.00 元；补收 0.00 元；退款 0.00 元
+</code></pre>
+<p>内导订单号可点击查看W05详情。</p>
+<p>原型操作入口：<a href="prototype/index.html?area=partner&partnerPage=account">门票＋内导一起回款，无退款</a>。</p>
+<details class="prototype-shot"><summary>查看W18－门票＋内导一起回款，无退款</summary><div class="shot-content"><a href="assets/page-screenshots/W18-mixed-20261208.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-mixed-20261208.jpg" alt="W18－门票＋内导一起回款，无退款"></a></div></details>
+<p><strong>17. 门票＋内导一起回款，存在退款（本期修改：增加内导回款明细）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th>详情显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加内导前</td>
+<td>门票订单及各单净回款金额（按QA2现有展示）。</td>
+</tr>
+<tr>
+<td>加内导后</td>
+<td>门票保留原方案的消费、退款及售后汇总。内导与门票一样逐单文字展示：订单号、回款金额及押金、补收、退款构成。</td>
+</tr>
+</tbody></table></div>
+<p>示例：门票200退50，回款150元；内导押金200退50，回款150元；合计300元。</p>
+<p>本次平帐金额：<strong>300.00元</strong>；内导订单：<strong>1笔</strong>。</p>
+<pre><code class="language-text">NG202612080103　回款 150.00 元
+开单押金 200.00 元；补收 0.00 元；退款 50.00 元
+</code></pre>
+<p>内导订单号可点击查看W05详情。</p>
+<p>原型操作入口：<a href="prototype/index.html?area=partner&partnerPage=account">门票＋内导一起回款，存在退款</a>。</p>
+<details class="prototype-shot"><summary>查看W18－门票＋内导一起回款，存在退款</summary><div class="shot-content"><a href="assets/page-screenshots/W18-mixed-refund-20261208.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-mixed-refund-20261208.jpg" alt="W18－门票＋内导一起回款，存在退款"></a></div></details>
+<h4>三、回款来源、差额及人工确认</h4>
+<p><strong>18. 回款超收，差额计其他收入（本期修改：增加内导回款明细）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th>详情显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加内导前</td>
+<td>回款充值与独立其他收入记录互相关联。</td>
+</tr>
+<tr>
+<td>加内导后</td>
+<td>相同，回款明细纳入内导。</td>
+</tr>
+</tbody></table></div>
+<p>示例：收款300元，平帐250元，另记其他收入50元；50元不分摊到订单回款。</p>
+<p>本次平帐金额：<strong>250.00元</strong>＝门票100.00元＋内导150.00元；另记其他收入<strong>50.00元</strong>。</p>
+<pre><code class="language-text">本次平帐金额：250.00 元；关联订单：2 笔
+门票订单：1 笔，消费 100.00 元
+DD1796796632292lhr　100.00 元
+关联售后单：0 笔，退款 0.00 元
+—
+
+内导订单：1 笔
+NG2026120942274670　回款 150.00 元
+开单押金 200.00 元；补收 0.00 元；退款 50.00 元
+其他收入：50.00 元；QTSR1796796711579-1rb0k
+</code></pre>
+<p>内导订单号可点击查看W05详情。</p>
+<p>原型示例：<a href="prototype/index.html?area=partner&partnerPage=account&recordNo=RGW1796796711579-1rb0k">回款超收，差额计其他收入</a>。</p>
+<details class="prototype-shot"><summary>查看W18－回款超收，差额计其他收入</summary><div class="shot-content"><a href="assets/page-screenshots/W18-mixed-current-20261209.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-mixed-current-20261209.jpg" alt="W18－回款超收，差额计其他收入"></a></div></details>
+<details class="prototype-shot"><summary>查看后台混合回款超收详情（同一笔记录）</summary><div class="shot-content"><a href="assets/page-screenshots/B05-mixed-current-20261209.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/B05-mixed-current-20261209.jpg" alt="后台混合回款超收详情（同一笔记录）"></a></div></details>
+<p><strong>19. 待认领款用于临客回款（本期修改：增加内导回款明细）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th>详情显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加内导前</td>
+<td>显示原来源、负转出、回款充值及差额其他收入关联。</td>
+</tr>
+<tr>
+<td>加内导后</td>
+<td>相同，回款明细纳入内导。</td>
+</tr>
+</tbody></table></div>
+<p>示例：来源400元：门票回款150元＋内导回款200元＋其他收入50元；本笔回款充值350元，来源转出－400元。</p>
+<p>本次平帐金额：<strong>350.00元</strong>；内导订单：<strong>1笔</strong>。</p>
+<pre><code class="language-text">NG202612080101　回款 200.00 元
+开单押金 200.00 元；补收 0.00 元；退款 0.00 元
+</code></pre>
+<p>内导订单号可点击查看W05详情。</p>
+<p>原型操作入口：<a href="prototype/index.html?area=partner&partnerPage=account">待认领款用于临客回款</a>。</p>
+<details class="prototype-shot"><summary>查看W18－待认领款用于临客回款</summary><div class="shot-content"><a href="assets/page-screenshots/W18-repay-claim-20261208.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-repay-claim-20261208.jpg" alt="W18－待认领款用于临客回款"></a></div></details>
+<p><strong>20. 多订单客户／负责人不一致，人工确认继续（本期修改：增加内导回款明细）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th>详情显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加内导前</td>
+<td>沿用普通充值详情及关联订单，无独立人工确认信息展示行（已核对QA2）。</td>
+</tr>
+<tr>
+<td>加内导后</td>
+<td>相同，内导纳入原确认操作及订单关联。</td>
+</tr>
+</tbody></table></div>
+<p>示例：门票负责人李晨、内导负责人张敏，确认属于同一客户后一起回款350元；详情的对接负责人显示这两位负责人，仍无独立人工确认展示行。</p>
+<p>本次平帐金额：<strong>350.00元</strong>；内导订单：<strong>1笔</strong>。</p>
+<pre><code class="language-text">NG202612080101　回款 200.00 元
+开单押金 200.00 元；补收 0.00 元；退款 0.00 元
+</code></pre>
+<p>内导订单号可点击查看W05详情。</p>
+<p>原型操作入口：<a href="prototype/index.html?area=partner&partnerPage=account">多订单客户／负责人不一致，人工确认继续</a>。</p>
+<details class="prototype-shot"><summary>查看W18－多订单客户／负责人不一致，人工确认继续</summary><div class="shot-content"><a href="assets/page-screenshots/W18-mismatch-20261208.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-mismatch-20261208.jpg" alt="W18－多订单客户／负责人不一致，人工确认继续"></a></div></details>
+<h4>四、调账记录详情：退款调账与迁移调账</h4>
+<p>查看入口：售票窗口“账户充值记录”或后台“充值申请”，打开对应调账记录的详情。以下说明这两类调账详情的展示；迁移时的账户及资金流水处理见W16。</p>
+<p><strong>21. 门票已回款后退款调账（为梳理整体详情页逻辑而展示，本期不改动）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对照</th>
+<th>详情显示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加内导前</td>
+<td>独立调账记录显示调整金额、已回款订单及退款售后单；原回款充值详情不追加退款。</td>
+</tr>
+<tr>
+<td>加内导后</td>
+<td>门票沿用；内导结账后不能退款、退单，无对应新增场景。</td>
+</tr>
+</tbody></table></div>
+<p>示例：门票回款120元后退款20元，生成＋20元退款流水和－20元退款调账记录；原120元回款记录保持不变。</p>
+<p>原型示例：<a href="prototype/index.html?area=partner&partnerPage=account&recordNo=RG1796799279821b6c">售票窗口退款调账详情</a>。</p>
+<details class="prototype-shot"><summary>查看售票窗口退款调账详情</summary><div class="shot-content"><a href="assets/page-screenshots/W18-paid-refund-20261209.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-paid-refund-20261209.jpg" alt="售票窗口退款调账详情"></a></div></details>
+<details class="prototype-shot"><summary>查看后台退款调账详情（同一笔记录）</summary><div class="shot-content"><a href="assets/page-screenshots/B05-paid-refund-20261209.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/B05-paid-refund-20261209.jpg" alt="后台退款调账详情（同一笔记录）"></a></div></details>
+<p><strong>22. 临客订单迁移长期伙伴（本期修改：增加内导迁移关联，按W16执行）</strong></p>
+<p>本节展示<strong>迁移全部处理成功后，生成的“调账－往来”记录详情</strong>。从窗口“账户充值记录”或后台“充值申请”查看；通用详情及原门票展示沿用，增加内导关联。</p>
+<p>原门票依据：原《散客合作伙伴管理》PRD第8.1.5节，详情包含调账原因、调整金额、目标合作伙伴、关联订单及订单总额、关联售后单及退款金额；单号支持查看、复制及超5笔展开／收起。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>详情内容</th>
+<th>展示及取值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>通用字段</td>
+<td>记录单号、公共临客账户、处理操作“调账－往来”、账户类型“挂帐”、申请人、申请时间和完成时间等沿用原调账详情；成功后状态为“充值成功”</td>
+</tr>
+<tr>
+<td>调账原因</td>
+<td>沿用“临时客户转合作伙伴往来调账”</td>
+</tr>
+<tr>
+<td>调整金额</td>
+<td>本批成功迁移的门票及内导净额合计，显示正数；内导单笔净额为开单押金＋成功补收－成功退款</td>
+</tr>
+<tr>
+<td>目标合作伙伴</td>
+<td>本次承接迁移的目标伙伴名称及合作类型，按成功结果读取</td>
+</tr>
+<tr>
+<td>门票订单与售后</td>
+<td>原订单笔数、订单总额、订单号及各单金额；原售后单笔数、退款总额及售后单号沿用。混合迁移时明确为门票部分，保留原查看／复制功能</td>
+</tr>
+<tr>
+<td>内导订单</td>
+<td>显示笔数、净迁移金额合计；逐单文字显示订单号、该单净迁移金额、开单押金、补收及退款构成，不使用明细表格</td>
+</tr>
+<tr>
+<td>内导订单号</td>
+<td>点击查看对应W05订单详情及其中的开单、补收、退款交易；关闭订单详情后保留调账详情</td>
+</tr>
+<tr>
+<td>单号较多</td>
+<td>沿用原默认展示前5笔、展开全部及收起；门票订单、售后单及新增内导订单按各自分组处理</td>
+</tr>
+<tr>
+<td>窗口与后台</td>
+<td>同一笔成功迁移读取同一份关联结果；调账处理结果的字段名称、金额、业务分组及逐单内容一致</td>
+</tr>
+</tbody></table></div>
+<p>账户扣减／返还、分笔资金流水及迁移关联按W16执行；本详情读取成功结果。具体存储及关联实现仍由开发结合现有逻辑确定。</p>
+<p><strong>示例一：仅内导迁移成功</strong></p>
+<p>原内导押金200元、退款50元，净迁移150元。详情展示：</p>
+<pre><code class="language-text">调账－往来处理结果
+调账原因：临时客户转合作伙伴往来调账
+调整金额：+150.00 元
+目标合作伙伴：三亚山海旅行服务有限公司（企业）
+内导订单：1 笔，净迁移金额：150.00 元
+NG202612080201　净迁移 150.00 元
+开单押金 200.00 元；补收 0.00 元；退款 50.00 元
+</code></pre>
+<p>原型：<a href="prototype/index.html?area=partner&partnerPage=account">仅内导迁移成功详情</a>。</p>
+<details class="prototype-shot"><summary>查看W18－仅内导迁移成功后的调账详情</summary><div class="shot-content"><a href="assets/page-screenshots/W18-migration-20261208.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-migration-20261208.jpg" alt="W18－仅内导迁移成功后的调账详情"></a></div></details>
+<p><strong>示例二：门票＋内导混合迁移成功</strong></p>
+<p>门票订单200元、退款50元，净迁移150元；内导押金200元、退款50元，净迁移150元；本批调整金额为300元。</p>
+<pre><code class="language-text">调账－往来处理结果
+调账原因：临时客户转合作伙伴往来调账
+调整金额：+300.00 元
+目标合作伙伴：三亚山海旅行服务有限公司（企业）
+门票订单：1 笔，订单总金额：200.00 元
+DD202610240006　200.00 元
+关联售后单：1 笔，退款金额：50.00 元
+LS-DD202610240006
+内导订单：1 笔，净迁移金额：150.00 元
+NG202612080201　净迁移 150.00 元
+开单押金 200.00 元；补收 0.00 元；退款 50.00 元
+</code></pre>
+<p>原型：<a href="prototype/index.html?area=partner&partnerPage=account">窗口混合迁移成功详情</a> · <a href="prototype/admin/index.html?area=partner&partnerPage=account">后台同笔迁移成功详情</a>。</p>
+<details class="prototype-shot"><summary>查看售票窗口详情截图</summary><div class="shot-content"><a href="assets/page-screenshots/W18-migration-mixed-20261208.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W18-migration-mixed-20261208.jpg" alt="售票窗口详情截图"></a></div></details>
+<details class="prototype-shot"><summary>查看后台详情截图（同一笔记录）</summary><div class="shot-content"><a href="assets/page-screenshots/B05-migration-mixed-20261208.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/B05-migration-mixed-20261208.jpg" alt="后台详情截图（同一笔记录）"></a></div></details>
+<h4>五、不生成本单回款充值详情的情况</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>内导开单后直接退单，押金全部返还成功</td>
+<td>回款标识为空，不进入回款；在W05订单详情及对应资金流水查看</td>
+</tr>
+<tr>
+<td>内导零元结账，押金全部返还成功</td>
+<td>回款标识为空，不进入回款；在W05订单详情查看退款结果</td>
+</tr>
+<tr>
+<td>尚未结账的内导订单</td>
+<td>在待回款列表显示订单状态、不可勾选；不产生本单回款充值记录</td>
+</tr>
+<tr>
+<td>回款取消或未成功</td>
+<td>不展示为本次回款成功；沿用原取消、支付结果处理</td>
+</tr>
+</tbody></table></div>
+<p>这些场景没有对应的成功回款充值详情，不配置虚构充值截图。</p>
+<h4>长期伙伴备注／关联明细对照（为梳理整体详情页逻辑而展示，本期不改动）</h4>
+<p>以待认领250元、伙伴充值200元、其他收入50元为例；按原方案的备注／关联处理区显示，保留原其他收入单号独立行。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>记录</th>
+<th>备注及关联内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>伙伴充值200元</td>
+<td>备注内：人工备注、来源充值记录单号、调账－认领款转出记录单号；原独立行：其他收入充值记录单号</td>
+</tr>
+<tr>
+<td>原待认领入款250元</td>
+<td>使用状态“已使用”；备注内：原备注、客户充值记录单号、其他收入充值记录单号、调账－认领款转出记录单号</td>
+</tr>
+<tr>
+<td>调账－认领款转出－250元</td>
+<td>备注内：本次备注、来源充值记录单号、客户充值记录单号、其他收入充值记录单号</td>
+</tr>
+<tr>
+<td>其他收入50元</td>
+<td>备注内保留正文及来源充值记录单号、来源客户充值记录单号、调账-认领款转出记录单号</td>
+</tr>
+</tbody></table></div>
+<p>普通充值只保留原备注和原有其他收入关联，不自动附加内导订单。来源、转出、充值、其他收入分别保留各自金额，不能把来源整笔金额当作目标充值金额。</p>
+<h3 id="W19">W19 售票窗口合作伙伴充值报表（本期不新增统计规则）</h3>
+<p>路径：售票窗口 → 合作伙伴 → 充值报表。</p>
+<p>展示规则：银行卡、扫码付各汇总为一列；一个分组仅一条明细时不显示小计，多条明细时显示小计，总计仅累计明细一次。</p>
+<p>沿用原增补方案“W16 窗口充值报表”的页面及统计规则。内导回款按W12生成原有类型的充值记录，与门票回款、长期伙伴充值等一起进入原统计范围；无需按内导订单另加统计分支。</p>
+<details class="prototype-shot"><summary>查看W19 售票窗口合作伙伴充值报表</summary><div class="shot-content"><a href="assets/page-screenshots/W19-report-current-20261209.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/W19-report-current-20261209.jpg" alt="W19 售票窗口合作伙伴充值报表"></a></div></details>
+<h2 id="section-5">5. 后台页面增量</h2>
+<h3 id="B01">B01 支付配置列表</h3>
+<p>路径：后台 → 配置中心 → 支付配置。</p>
+<ol>
+<li>“长期合作伙伴”改名为“长期合作伙伴售票/内导”。原配置只管控售票窗口 → 售票 → 临时/长期合作伙伴中的长期伙伴售票；本次增加管控售票窗口 → 内导 → 导游开单 → 长期合作伙伴。两处共用原配置，保留原已选支付方式。原内导开单和补收共用“内导售票”配置，补收可从配置候选中选择支付方式；本次长期伙伴内导开单改用该共用场景，并按伙伴账户默认方式确定唯一支付。后续补收不再从配置候选中选择，固定沿用本单开单方式，取消支付方式下拉选择，见W08。</li>
+<li>“内导售票”拆成“散客内导售票”“团队内导售票”两个可分别配置的场景，分别管控内导 → 导游开单中的“散客”“团队”标签。窗口切换标签时，按对应场景加载已启用的支付方式，见W01。</li>
+<li>内导 → 导游开单 → 临时客户固定使用挂帐，不读取散客或团队内导支付配置，不新增独立的“临时客户内导”配置场景；补收、退款和退单均沿原开单挂帐方式。</li>
+<li>列表“适用场景”显示调整后的已选标签。排序、启用、资源归属等其余字段及原操作沿用。</li>
+</ol>
+<p>原型入口：<a href="prototype/admin/index.html#/payment">统一后台支付配置</a>。</p>
+<p>页面截图：<a href="assets/confirmed-screenshots/B01-payment-list-20261202.jpg" target="_blank" rel="noopener">支付配置列表 · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看B01 支付配置列表页面截图</summary><div class="shot-content"><a href="assets/confirmed-screenshots/B01-payment-list-20261202.jpg" target="_blank" rel="noopener"><img src="assets/confirmed-screenshots/B01-payment-list-20261202.jpg" alt="B01 支付配置列表页面截图"></a></div></details>
+<h3 id="B02">B02 配置支付方式弹窗</h3>
+<p>路径：B01行内配置。</p>
+<p>“适用场景”下拉同步上述改名及拆分，散客内导、团队内导可分别勾选。长期伙伴场景沿用原已选值，并增加覆盖内导长期伙伴售票。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>支付方式</th>
+<th>散客内导售票</th>
+<th>团队内导售票</th>
+<th>长期合作伙伴售票/内导</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>现金、扫码付、银行卡、微信、支付宝、聚合支付</td>
+<td>可配置，上线勾选</td>
+<td>可配置，上线勾选</td>
+<td>不可配置</td>
+</tr>
+<tr>
+<td>挂帐</td>
+<td>保留可配，上线不勾选</td>
+<td>不可配置</td>
+<td>可配置，保留原选择</td>
+</tr>
+<tr>
+<td>预付款</td>
+<td>保留可配，上线不勾选</td>
+<td>可配置，上线勾选</td>
+<td>可配置，保留原选择</td>
+</tr>
+<tr>
+<td>授信签单</td>
+<td>不可配置</td>
+<td>可配置，上线勾选</td>
+<td>不可配置</td>
+</tr>
+</tbody></table></div>
+<p>沿原支付配置方案，仅提供该支付方式允许的场景选项；保存或停用后，每个业务场景仍须有至少一种已启用支付方式，散客内导不能只剩账户支付。原覆盖检查为五场景，本次拆分内导后调整为六场景。其他原场景、排序、资源配置及保存/取消操作沿用。</p>
+<p>历史配置兼容：原“内导售票”场景及其已选支付方式由“散客内导售票”承接；“团队内导售票”须单独配置，不自动继承散客配置。窗口散客、团队标签分别读取各自场景。若未配置团队场景，团队支付方式下拉可能为空，不能选择支付方式完成开单，也不回退读取散客配置。上线前必须补齐新场景配置并确认生效，不能将原有统一内导配置视为已覆盖团队。</p>
+<p>配置控制开单方式是否可用：窗口长期伙伴按“长期合作伙伴售票/内导”配置及其账户默认方式取唯一支付；临客固定挂帐，不单独配置。长期伙伴、临客内导补收均固定原开单方式，不再读取可选支付列表，也不另设补收场景；普通散客、团队内导的开单及补收仍分别使用各自场景配置。窗口对应关系见W01、W03、W08。</p>
+<p>原型入口：<a href="prototype/admin/index.html#/payment">支付配置 → 行内配置</a>。</p>
+<p>页面截图：<a href="assets/confirmed-screenshots/B02-payment-config-20261202.jpg" target="_blank" rel="noopener">配置支付方式弹窗（预付款） · 单独打开原图</a></p>
+<details class="prototype-shot"><summary>查看B02 配置支付方式弹窗（预付款）页面截图</summary><div class="shot-content"><a href="assets/confirmed-screenshots/B02-payment-config-20261202.jpg" target="_blank" rel="noopener"><img src="assets/confirmed-screenshots/B02-payment-config-20261202.jpg" alt="B02 配置支付方式弹窗（预付款）页面截图"></a></div></details>
+<h3 id="B03">B03 合作伙伴资金流水</h3>
+<p>路径：后台 → 合作伙伴管理 → 资金流水。类型：原资金页增加独立可识别的内导业务处理。</p>
+<h4>内导流水展示</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>分类及处理操作</td>
+<td>沿用“消费”“退款”分类及处理操作；通过单据编号中的“内导订单号”区分内导业务</td>
+</tr>
+<tr>
+<td>逐笔金额</td>
+<td>开单押金、补收分别生成消费负数流水；结账退款、退单分别生成退款正数流水，保留原消费流水</td>
+</tr>
+<tr>
+<td>单据编号</td>
+<td>内导消费及退款均显示本内导订单号，支持查看及复制；点击在当前页叠加打开W05内导订单详情，关闭后保留原流水列表及筛选条件。每笔仍关联各自交易、支付或退款记录，退款追溯原扣款流水</td>
+</tr>
+<tr>
+<td>发生时间</td>
+<td>取该笔账户扣款／退款实际成功时间；补收、退款按各自成功时间展示。业务统计日期沿用本方案口径</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>普通消费、退款无备注时显示“—”；回款充值沿用原售票员、售票窗口备注。目标伙伴迁移生成的各笔内导消费、退款显示“临时客户转合作伙伴生成，来源公共临时客户，内导订单号：{内导订单号}”；订单号可查看对应内导订单详情。不展示MG转移单号、原消费或退款流水号；各笔原交易及原流水关联在内部保留，具体存储由开发确定</td>
+</tr>
+<tr>
+<td>回款及迁移</td>
+<td>回款沿用原充值流水及消费回款状态规则；迁移按W16逐笔承接消费、退款，公共临客按同批净额生成“调账－往来”</td>
+</tr>
+</tbody></table></div>
+<h4>迁移流水及备注</h4>
+<p>目标长期伙伴按原消费、退款逐笔重建流水；公共临客按同一批全部订单的净迁移金额生成一笔“调账－往来”。原公共临客消费、退款流水继续保留。</p>
+<p>目标伙伴重建流水备注按业务单据展示，不展示MG转移单号或原流水号：门票消费写订单号，门票退款写售后单号；内导消费及退款写内导订单号。各笔与原交易、原流水的对应关系内部保留，具体存储由开发确定。</p>
+<p>例如同批迁移门票DD001（消费360元、售后LS001退款60元）、内导NG001（押金200元、补收50元）、内导NG002（押金200元、退款50元），净迁移700元。</p>
+<p><strong>目标长期伙伴新增6笔：</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>金额</th>
+<th>单据编号</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>消费</td>
+<td>−360元</td>
+<td>【订单号】DD001</td>
+<td>临时客户转合作伙伴生成，来源公共临时客户，订单号：DD001</td>
+</tr>
+<tr>
+<td>退款</td>
+<td>＋60元</td>
+<td>【售后单号】LS001</td>
+<td>临时客户转合作伙伴生成，来源公共临时客户，售后单号：LS001</td>
+</tr>
+<tr>
+<td>消费</td>
+<td>−200元</td>
+<td>【内导订单号】NG001</td>
+<td>临时客户转合作伙伴生成，来源公共临时客户，内导订单号：NG001</td>
+</tr>
+<tr>
+<td>消费</td>
+<td>−50元</td>
+<td>【内导订单号】NG001</td>
+<td>临时客户转合作伙伴生成，来源公共临时客户，内导订单号：NG001</td>
+</tr>
+<tr>
+<td>消费</td>
+<td>−200元</td>
+<td>【内导订单号】NG002</td>
+<td>临时客户转合作伙伴生成，来源公共临时客户，内导订单号：NG002</td>
+</tr>
+<tr>
+<td>退款</td>
+<td>＋50元</td>
+<td>【内导订单号】NG002</td>
+<td>临时客户转合作伙伴生成，来源公共临时客户，内导订单号：NG002</td>
+</tr>
+</tbody></table></div>
+<p>**公共临客新增1笔：**处理操作“调账－往来”，金额＋700元，单据编号为本次调账的充值记录单号；备注显示：</p>
+<blockquote>
+<p>临时客户转合作伙伴-三亚山海旅行服务有限公司 往来调账，订单号：DD001；售后单号：LS001；内导订单号：NG001、NG002</p>
+</blockquote>
+<p>订单、售后单号均指原有业务单据，可查看对应详情。内导同单的押金、补收、退款逐笔保留，汇总调账备注内的订单号去重；没有门票、售后或内导的类型不显示该段，不显示空占位。</p>
+<p>原型入口：<a href="prototype/admin/index.html#/flows">合作伙伴资金流水</a>。</p>
+<details class="prototype-shot"><summary>查看合作伙伴资金流水</summary><div class="shot-content"><a href="assets/page-screenshots/B03-flows-current-20261209.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/B03-flows-current-20261209.jpg" alt="合作伙伴资金流水"></a></div></details>
+<h3 id="B04">B04 后台账户充值记录列表</h3>
+<p>路径：合作伙伴管理 → 充值申请 → 账户充值。类型：原列表读取窗口内导回款/混合回款。</p>
+<p>沿用原账户充值列表、字段和筛选，不新增内导专用列或分类。</p>
+<p>仅内导回款、门票与内导混合回款，均显示W12回款成功后生成的同一笔公共临客挂帐账户充值记录，与售票窗口W17的记录单号、金额、支付信息及操作人信息一致；混合回款不按门票、内导拆成两笔充值，也不因在后台展示再次生成收款。</p>
+<p>订单迁移显示原“调账－往来”记录，金额为同次迁移全部订单的净额合计，不作为实际充值收款。长期伙伴普通充值、待认领款及其他收入沿用原方案。</p>
+<p>点击“查看”打开B05对应记录详情；回款和迁移关联明细与售票窗口W18一致。列表筛选、排序、支付日期及真实操作时间沿用原增补规则。</p>
+<p>原型入口：<a href="prototype/admin/index.html#/recharge">后台账户充值记录列表</a>。</p>
+<details class="prototype-shot"><summary>查看B04 后台账户充值记录列表</summary><div class="shot-content"><a href="assets/page-screenshots/B04-list-current-20261209.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/B04-list-current-20261209.jpg" alt="B04 后台账户充值记录列表"></a></div></details>
+<h3 id="B05">B05 后台账户充值详情</h3>
+<p>路径：B04查看，或B03充值单号。类型：共用原详情接内导关联。</p>
+<p>与W18同笔金额、方式及编号快照；原有回款关联订单展示增加内导订单号及各单回款金额，读取W12保存的同一份关联明细；门票与内导混合、仅内导回款均须正常展示。单号各开对应详情。沿原申请/完成时间、负责人、售票员、窗口及备注位置。同一场景的字段名称、金额、关联单号及明细格式与窗口W18保持一致；迁移成功后的调账详情按W18第22项展示。</p>
+<p>原型入口：<a href="prototype/admin/index.html#/recharge">后台充值详情</a>。</p>
+<details class="prototype-shot"><summary>查看B05 后台充值详情</summary><div class="shot-content"><a href="assets/page-screenshots/B05-mixed-current-20261209.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/B05-mixed-current-20261209.jpg" alt="B05 后台充值详情"></a></div></details>
+<h3 id="B06">B06 合作伙伴对帐单：按日</h3>
+<p>路径：后台 → 报表中心 → 合作伙伴对帐单 → 按日对帐统计。类型：原六列表纳入内导消费/回款。</p>
+<p>消费合并门票和内导，不增内导消费列；内导游客不增加门票人数。回款是对应充值到款，不能再算消费；其他收入不入客户到款，迁移/待认领沿原增补。合计余额取查询时当前账户余额，非所选区间期末余额。消费按对应消费流水实际发生日期统计，退款按退款实际发生日期统计；原表头按真实页面还原，不自改名字。</p>
+<p>原型入口：<a href="prototype/admin/index.html#/partner-statement">按日/按月对帐单</a>。</p>
+<details class="prototype-shot"><summary>查看B06 合作伙伴按日对帐单</summary><div class="shot-content"><a href="assets/page-screenshots/B06-enterprise-day-20261209.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/B06-enterprise-day-20261209.jpg" alt="B06 合作伙伴按日对帐单"></a></div></details>
+<h3 id="B07">B07 合作伙伴对帐单：按月</h3>
+<p>路径：B06 → 按月对帐统计。类型：原同页统计状态。</p>
+<p>与按日同一分类和金额口径，切为月份聚合，原人数、到款、当前余额规则保持。消费、退款分别按各自实际发生日期归入对应月份，充值按原支付日期累计；月合计与同范围日合计一致。</p>
+<p>原型入口：<a href="prototype/admin/index.html#/partner-statement">按月对帐单（切换“按月对帐统计”）</a>。</p>
+<details class="prototype-shot"><summary>查看B07 合作伙伴按月对帐单</summary><div class="shot-content"><a href="assets/page-screenshots/B07-enterprise-month-20261209.jpg" target="_blank" rel="noopener"><img src="assets/page-screenshots/B07-enterprise-month-20261209.jpg" alt="B07 合作伙伴按月对帐单"></a></div></details>
+<h2 id="section-6">6. 复用和保护范围</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>原页面/能力</th>
+<th>本次处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原伙伴档案、挂帐/预付款账户管理</td>
+<td>复用同一资料、默认账户及余额；不新增内导专用档案或第二账户。是否确有字段/跳转改动须有讨论依据，不先列成重做页面</td>
+</tr>
+<tr>
+<td>内导交易记录及查看</td>
+<td>保持原功能不变，本次不改</td>
+</tr>
+<tr>
+<td>原普通散客、团队内导</td>
+<td>支付场景按本次适配，原收费、游客、开单、结账、交易与报表流程保护，不套新增伙伴延后记账</td>
+</tr>
+<tr>
+<td>选择内导、游客导入</td>
+<td>原组件及非强制实名、人数能力沿用；不为本需求重做，字段差异有据再补</td>
+</tr>
+<tr>
+<td>窗口内导报表统计</td>
+<td>不新增统计逻辑；继续原交易和方式，不重复累加伙伴流水。页面及原统计规则保持不变</td>
+</tr>
+<tr>
+<td>其他收入列表/详情</td>
+<td>超额回款关联沿原规则；如果仅增加内导来源展示，具体增量在相关详情页确认后补入，不先重做菜单</td>
+</tr>
+<tr>
+<td>原门票订单详情、售后</td>
+<td>原逻辑保留；混合回款中的门票单号仍开门票详情，不把门票售后逻辑套到已结算内导</td>
+</tr>
+<tr>
+<td>打印及外设</td>
+<td>沿用原打印逻辑及模板，本期不改动</td>
+</tr>
+<tr>
+<td>支付资源、设备、角色、冲红</td>
+<td>原支付配置方案保护；本次未因场景改名新增这些页的独立改造</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-7">7. 方案来源</h2>
+<ul>
+<li><a href="../2026-v3.2-partner-management-20260805/index.html">原散客合作伙伴方案</a>：原伙伴、账户、充值、流水、窗口及详情规则。</li>
+<li><a href="../2026-v3.2-partner-management-supplement-20261011/index.html">原散客伙伴增补方案</a>：窗口回款、待认领、迁移、记录、后台和对帐单增量。</li>
+<li><a href="../2026-v3.6-payment-configuration-20261019/index.html">支付配置方案</a>：配置、资源和场景原规则；本次只承接内导及伙伴相关变化。</li>
+</ul>
+</article></main><button class="quick" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="返回顶部">↑</button><script>const links=[...document.querySelectorAll('.sidebar a[href^="#"]')];const headings=links.map(a=>({a,h:document.getElementById(a.hash.slice(1))})).filter(x=>x.h);let pending=false;function highlight(){pending=false;let active=headings[0];for(const x of headings){if(x.h.getBoundingClientRect().top<=160)active=x;}for(const x of headings)x.a.classList.toggle('current',x===active);}addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(highlight);}});addEventListener('hashchange',()=>requestAnimationFrame(highlight));requestAnimationFrame(highlight);</script></body></html>
