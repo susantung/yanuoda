@@ -1,0 +1,20 @@
+[
+  {
+    "file": "退票明细导出样例.xls",
+    "columns": 18,
+    "records": 5,
+    "formatChecks": "passed"
+  },
+  {
+    "file": "售票明细导出样例.xls",
+    "columns": 15,
+    "records": 14,
+    "formatChecks": "passed"
+  },
+  {
+    "file": "汇总导出样例.xls",
+    "columns": 19,
+    "records": 112,
+    "formatChecks": "passed"
+  }
+]
