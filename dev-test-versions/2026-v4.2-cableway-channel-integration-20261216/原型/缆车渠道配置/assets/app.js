@@ -68,14 +68,13 @@ function openEditor(record){const g=record?.group||query.group||groups[0];setMod
 async function save(){let values;try{values=await editForm.validateFields()}catch(e){return}const channelSnapshot=snapshotChannels(values.sources||[]);const sources=channelSnapshot.filter(n=>n.state==='full').map(n=>n.path);const editId=modal.record?.id;if(values.name.trim().length>15){api.message.error('缆车二级渠道名称最多15个字符');return}if(rows.some(r=>r.id!==editId&&r.name.trim()===values.name.trim())){api.message.error('当前业务线内缆车二级渠道名称不能重复');return}let conflict=null;const selectedIds=new Set(sources);for(const r of rows){if(r.id===editId)continue;for(const id of coveredPaths(r))if(selectedIds.has(id)){conflict={row:r,source:id};break;}if(conflict)break;}if(conflict){api.message.error('来源渠道已被“'+conflict.row.group+' / '+conflict.row.name+'”映射：'+conflict.source.replaceAll('/',' → '),5);return}setSaving(true);const item={id:editId||'local-'+Date.now(),group:values.group,name:values.name.trim(),sources,channelSnapshot,...Model.prepareView(channelSnapshot),updatedBy:'西瓜',updatedAt:dayjs().format('YYYY-MM-DD HH:mm:ss')};setRows(prev=>editId?prev.map(r=>r.id===editId?item:r):[...prev,item]);setSaving(false);setModal(null);api.message.success('保存成功');}
 // 本地交互演示：票型引用来自演示快照集合；正式引用检查由服务端完成。
 function deletionBlock(record){
- if(record.channelSnapshot.length||record.sources?.length)return '该渠道仍绑定景区渠道，请先解除绑定';
  if((D.ticketSnapshots||[]).some(ticket=>ticket.cablewayLevel2Id===record.id))return '该渠道仍被票型使用，请先调整相关票型';
  return '';
 }
 function showDeletionBlock(record,reason){api.modal.warning({title:'无法删除二级渠道',content:h('div',null,h('p',null,record.group+' / '+record.name),h('p',{style:{marginBottom:0}},reason)),okText:'知道了'});}
 function requestDelete(record){
  const reason=deletionBlock(record);if(reason){showDeletionBlock(record,reason);return;}
- api.modal.confirm({title:'删除二级渠道',content:h('div',null,h('p',null,'确定删除“'+record.name+'”？'),h('p',{style:{color:'#8c8c8c',marginBottom:0}},'所属一级：'+record.group)),okText:'删除',okButtonProps:{danger:true},cancelText:'取消',onOk:()=>{
+ api.modal.confirm({title:'删除二级渠道',content:h('div',null,h('p',null,'确定删除“'+record.name+'”？'),h('p',null,'所属一级：'+record.group),h('p',{style:{color:'#8c8c8c',marginBottom:0}},'删除后将同时解除该渠道与景区管理渠道的全部映射关系')),okText:'删除',okButtonProps:{danger:true},cancelText:'取消',onOk:()=>{
   const latest=rows.find(row=>row.id===record.id);
   if(!latest){api.message.error('该渠道不存在，请刷新后重试');return;}
   const blocked=deletionBlock(latest);if(blocked){showDeletionBlock(latest,blocked);return;}
@@ -83,7 +82,7 @@ function requestDelete(record){
   setRows(remaining);
   const count=remaining.filter(row=>(!query.group||row.group===query.group)&&(!query.name||row.name.includes(query.name))&&(!query.source?.trim()||row.channelSnapshot.some(n=>n.title.includes(query.source.trim())))).length;
   setPage(current=>Math.min(current,Math.max(1,Math.ceil(count/pageSize))));
-  api.message.success('二级渠道已删除');
+  api.message.success('二级渠道已删除，景区渠道映射已解除');
  }});
 }
 const columns=[{title:'缆车一级渠道',dataIndex:'group',key:'group',width:110},{title:'缆车二级渠道',dataIndex:'name',key:'name',width:120},{title:'景区管理渠道',key:'sources',width:380,render:(_,r)=>h('div',null,r.displaySummary.map(n=>h('div',{className:'sourcePath sourcePathRow',key:n.path},h(Tooltip,{title:formatChannelPath(n)},h('span',{className:'sourcePathText'},formatChannelPath(n))),h('span',{className:'sourcePathState'},'〔全部选中〕'))),h('div',{className:'rangeSummaryActions'},h(Button,{type:'link',size:'small',style:{padding:0},onClick:()=>setRangeRecord(r)},'查看范围'))) },{title:'结算价格',key:'price',width:100,align:'center',render:(_,row)=>h(Button,{type:'link',style:{padding:'0 4px'},onClick:()=>{setPriceGroup(row.group);setPriceReadOnly(true);setPriceOpen(true)}},'查看价格')},{title:'最近修改人',dataIndex:'updatedBy',key:'updatedBy',width:100},{title:'最近修改时间',dataIndex:'updatedAt',key:'updatedAt',width:160},{title:'操作',key:'action',fixed:'right',width:120,render:(_,r)=>h(Space,{size:8},h(Button,{type:'link',style:{padding:'0 4px'},onClick:()=>openEditor(r)},'修改'),h(Button,{type:'link',danger:true,style:{padding:'0 4px'},'aria-label':'删除二级渠道'+r.name,onClick:()=>requestDelete(r)},'删除'))}];
